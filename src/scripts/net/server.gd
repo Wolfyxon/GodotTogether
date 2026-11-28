@@ -48,10 +48,22 @@ func _process(_delta: float) -> void:
 func _peer_connected(id: int) -> void:
 	if not multiplayer.is_server(): 
 		return
-
-	var now = Time.get_unix_time_from_system()
+	
 	var peer = server_peer.get_peer(id)
+	
+	if not peer:
+		kick(id, GDTUser.DisconnectReason.SERVER_ERROR)
+		GDTUtils.printerr_stack("Peer %s connected, but their peer was not found" % id)
+		return
+	
 	var user = GDTUser.new(id, peer, main)
+	
+	if not user:
+		kick(id, GDTUser.DisconnectReason.SERVER_ERROR)
+		GDTUtils.printerr_stack("Unable to create user for peer %s" % id)
+		return
+	
+	var now = Time.get_unix_time_from_system()
 	var ip = user.get_address()
 	
 	print("New connection from %s ID: %d" % [ip, id])
@@ -110,6 +122,26 @@ func _user_authenticated(user: GDTUser) -> void:
 func close_connection() -> void:
 	if server_peer:
 		server_peer.close()
+
+# NOTE: This function should only be used when kicking peers without a configured user
+func kick(id: int, reason := GDTUser.DisconnectReason.KICKED) -> void:
+	if not server_peer:
+		GDTUtils.printerr_stack("Can't kick. server_peer is null")
+		return
+	
+	var user = main.dual.get_user_by_id(id)
+	var tree = get_tree()
+	
+	if user:
+		user.authenticated = false
+	
+	main.client._s2c_receive_kick_reason(reason)
+	await tree.process_frame
+	
+	server_peer.disconnect_peer(id)
+	
+	await tree.process_frame
+	server_peer.disconnect_peer(id, true)
 
 func create_server_user() -> GDTUser:
 	var user = GDTUser.new(1, null)
