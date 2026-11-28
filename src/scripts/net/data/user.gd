@@ -27,7 +27,8 @@ enum DisconnectReason {
 	
 	# Can reorder. Not yet released
 	USERNAME_TOO_LONG,
-	USERNAME_EMPTY
+	USERNAME_EMPTY,
+	SERVER_ERROR
 }
 
 var id: int = -1
@@ -292,6 +293,8 @@ static func disconnect_reason_to_string(reason: DisconnectReason) -> String:
 			return "Your username is too long"
 		DisconnectReason.USERNAME_EMPTY:
 			return "Your username is empty"
+		DisconnectReason.SERVER_ERROR:
+			return "Server encountered an unknown error. This is a bug."
 	
 	return "Disconnected. Unknown status: %s" % reason
 
