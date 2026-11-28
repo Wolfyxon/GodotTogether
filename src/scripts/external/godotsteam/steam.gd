@@ -176,9 +176,10 @@ func setup_project_settings() -> void:
 		GDTUtils.printerr_stack("Steam settings singleton not available")
 		return
 	
-	if settings.max_channels < GDTDual.NetChannel.size() + 1:
-		settings.max_channels = GDTDual.NetChannel.size() + 1
-
+	var min_channels = GDTDual.NetChannel.size() + 2
+	
+	if settings.max_channels < min_channels:
+		settings.max_channels = min_channels
 
 func setup_steam_api() -> SetupStatus:
 	if not is_installed_enabled(): 
