@@ -77,18 +77,16 @@ func _peer_connected(id: int) -> void:
 	
 	if ip in ip_join_times:
 		var last_join = ip_join_times[ip]
-		prints(last_join, now, last_join + JOIN_DELAY, JOIN_DELAY)
-
+		
 		if now < last_join + JOIN_DELAY:
 			print("User joined too quickly, refusing connection")
-			user.kick(GDTUser.DisconnectReason.JOINING_TOO_FAST)
-
 			ip_join_times[ip] = now
+			user.kick(GDTUser.DisconnectReason.JOINING_TOO_FAST)
+			
 			return
 	
 	ip_join_times[ip] = now
 	
-	# The user needs to be added early
 	main.dual.users.append(user)
 	
 func _peer_disconnected(id: int) -> void:
