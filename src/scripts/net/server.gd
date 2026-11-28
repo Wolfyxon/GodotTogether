@@ -49,6 +49,8 @@ func _peer_connected(id: int) -> void:
 	if not multiplayer.is_server(): 
 		return
 	
+	main.client._s2c_connection_ack.rpc_id(id)
+ 	
 	var peer = server_peer.get_peer(id)
 	
 	if not peer:
@@ -83,14 +85,12 @@ func _peer_connected(id: int) -> void:
 
 			ip_join_times[ip] = now
 			return
-		
+	
 	ip_join_times[ip] = now
 	
 	# The user needs to be added early
 	main.dual.users.append(user)
 	
-	main.client._s2c_connection_ack.rpc_id(id)
- 
 func _peer_disconnected(id: int) -> void:
 	if not multiplayer.is_server(): return
 
