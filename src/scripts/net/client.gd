@@ -16,6 +16,7 @@ var last_received_ping: float = 0.0
 var last_sent_ping: float = 0.0
 var ignore_alive_ping := false
 
+var connection_id := 0
 var connection_is_ack = false
 var connection_cancelled := false
 var disconnect_reason: GDTUser.DisconnectReason = GDTUser.DisconnectReason.UNKNOWN
@@ -61,14 +62,26 @@ func _connected() -> void:
 
 	var tree = get_tree()
 	
+	var current_id = connection_id
+	
 	await tree.physics_frame
 	await tree.physics_frame
 	await tree.physics_frame
+	
+	if connection_id != current_id:
+		return
+	if connection_cancelled:
+		return
 	
 	if not is_active():
 		push_warning("Peer does not report connectivity. Waiting before auth.")
 		
 		while not is_active():
+			if current_id != connection_id:
+				return
+			if connection_cancelled:
+				return
+			
 			await tree.physics_frame
 		
 		print("Waiting for peer activity complete")
@@ -109,6 +122,8 @@ func _connecting_finished(success: bool) -> void:
 		main.session_start()
 
 func _handle_connecting() -> void:
+	connection_id += 1
+	
 	if not current_join_data:
 		GDTUtils.printerr_stack("current_join_data is null")
 		return
