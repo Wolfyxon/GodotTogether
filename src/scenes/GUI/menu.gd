@@ -22,6 +22,8 @@ var gui: GodotTogetherGUI
 @onready var join_enet_port_input =  $sessionInit/start/join/enet/address/port
 @onready var join_enet_password_input = $sessionInit/start/join/enet/password
 
+@onready var join_steam_password_input = $sessionInit/start/join/steam/password
+
 @onready var users: GDTUserList = $session/tabs/Users
 @onready var server_settings_tab = $"session/tabs/Server settings"
 
@@ -141,7 +143,15 @@ func _host_enet() -> void:
 
 func _prepare_connection() -> void:
 	main.client.current_join_data.username = username_input.text
-	main.client.current_join_data.password = join_enet_password_input.text
+	
+	var passwd = ""
+	
+	if main.connection_method == GodotTogether.ConnectionMethod.ENET:
+		passwd = join_enet_password_input.text
+	elif main.connection_method == GodotTogether.ConnectionMethod.STEAM:
+		passwd = join_steam_password_input.text
+		
+	main.client.current_join_data.password = passwd
 	session_cancel.visible = true
 
 func _handle_connecting() -> void:
