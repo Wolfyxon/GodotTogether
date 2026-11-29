@@ -300,13 +300,19 @@ func is_installed_enabled() -> bool:
 
 func get_local_username() -> String:
 	var steam = get_singleton()
-	if not steam: return ""
+	
+	if not steam: 
+		GDTUtils.printerr_stack("Trying to get local username when Steam isn't available")
+		return ""
 	
 	return steam.getFriendPersonaName(steam.current_steam_id)
 
 func get_username(steam_id: int) -> String:
 	var steam = get_singleton()
-	if not steam: return ""
+	
+	if not steam:
+		GDTUtils.printerr_stack("Trying to get username when Steam isn't available")
+		return ""
 	
 	return steam.getFriendPersonaName(steam_id)
 
