@@ -65,6 +65,11 @@ func _peer_connected(id: int) -> void:
 		GDTUtils.printerr_stack("Unable to create user for peer %s" % id)
 		return
 	
+	if user.is_steam() and not main.steam.is_friend(user.get_steam_id()):
+		GDTUtils.printerr_stack("Steam user %s tried to join despite not being a friend" % user.get_steam_id())
+		kick(id, GDTUser.DisconnectReason.REJECTED)
+		return
+	
 	var now = Time.get_unix_time_from_system()
 	var ip = user.get_address()
 	

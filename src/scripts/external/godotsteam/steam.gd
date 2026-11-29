@@ -355,6 +355,17 @@ func get_friend_lobbies() -> Array:
 	
 	return res
 
+func is_friend(steam_id: int) -> bool:
+	var steam = get_singleton()
+	
+	if not steam:
+		GDTUtils.printerr_stack("Can't check friend relationship. Steam not available")
+		return false
+	
+	var rel = steam.getFriendRelationship(steam_id)
+	
+	return rel in [steam.FRIEND_RELATION_FRIEND, steam.FRIEND_RELATION_IGNORED]
+
 static func setup_status_to_string(status: SetupStatus) -> String:
 	if status < 0 or status > SetupStatus.size():
 		return "Unknown error"
