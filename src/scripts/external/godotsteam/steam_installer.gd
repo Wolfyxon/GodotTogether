@@ -4,6 +4,7 @@ extends Node
 
 # The asset store doesn't provide a proper API to get latest version
 # Hardcoding seems the safest for now
+# v.4.24 https://store.godotengine.org/asset/godotsteam/godotsteam-gdextension/
 const DOWNLOAD_URL = "https://store.godotengine.org/asset/godotsteam/godotsteam-gdextension/download/8276/"
 const DOWNLOAD_SHA256 = "d4358888959a03f4df0c71aafbcdca8f34b8cb9d4522aa5c8454f0e9e3debbf7"
 const DOWNLOAD_FILE = "godotsteam.zip"
