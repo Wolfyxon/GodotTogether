@@ -274,7 +274,7 @@ func join_lobby_async(lobby_id: int) -> JoinResult:
 	var join_response = res[3]
 	
 	if join_response != JoinResult.OK:
-		printerr("Steam error: %s" % join_response)
+		GDTUtils.printerr_stack("Steam error: %s" % join_response)
 		return join_response
 	
 	print("Joined successfully, starting peer")
@@ -282,7 +282,7 @@ func join_lobby_async(lobby_id: int) -> JoinResult:
 	var peer_err = peer.connect_to_lobby(lobby_id)
 	
 	if peer_err != OK:
-		printerr("Peeer error: %s" % peer_err)
+		GDTUtils.printerr_stack("Peeer error: %s" % peer_err)
 		leave_lobby()
 		return JoinResult.ERROR
 	
