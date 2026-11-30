@@ -15,6 +15,7 @@ const LOCALHOST := [
 ]
 
 var server_peer: MultiplayerPeer = null
+var crypto: Crypto = Crypto.new()
 
 var ip_join_times = {}
 var last_alive_ping: float = 0.0
@@ -316,10 +317,13 @@ func _c2s_receive_join_data(data_dict: Dictionary) -> void:
 		user.kick(GDTUser.DisconnectReason.INVALID)
 		return
 	
-	var server_password = main.get_settings().get_setting("server/password")
+	var server_password: String = main.get_settings().get_setting("server/password")
 	var rpc_checksum = main.get_global_rpc_checksum()
 	
-	if data.password != server_password:
+	var user_pass_buf = data.password.sha256_buffer()
+	var server_pass_buf = server_password.sha256_buffer()
+	
+	if not crypto.constant_time_compare(server_pass_buf, user_pass_buf):
 		print("Invalid password for user %d" % id)
 		user.kick(GDTUser.DisconnectReason.PASSWORD_INVALID)
 		return
