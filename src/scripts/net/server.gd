@@ -325,6 +325,10 @@ func _c2s_receive_join_data(data_dict: Dictionary) -> void:
 	
 	if not crypto.constant_time_compare(server_pass_buf, user_pass_buf):
 		print("Invalid password for user %d" % id)
+		
+		# Noise to prevent timing attacks + annoyance 
+		await get_tree().create_timer(randf_range(0.1, 1.5)).timeout
+		
 		user.kick(GDTUser.DisconnectReason.PASSWORD_INVALID)
 		return
 
