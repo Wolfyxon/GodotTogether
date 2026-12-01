@@ -56,6 +56,7 @@ var debug = GDTDebug.new(self, "debug")
 var extras = GDTExtras.new(self, "extras")
 var steam = GDTSteam.new(self, "steam")
 
+var crypto: GDTCrypto = GDTCrypto.new(self, "crypto")
 var logger: GDTLogger = null
 var mp_override: GDTMultiplayerExtension = null
 var editor_node := GDTEditorNode.new()
