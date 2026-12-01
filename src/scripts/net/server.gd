@@ -50,7 +50,7 @@ func _peer_connected(id: int) -> void:
 		return
 	
 	var init_server_data = GDTInitServerJoinResponse.create(main)
-	main.client._s2c_connection_ack.rpc_id(id, init_server_data)
+	main.client._s2c_connection_ack.rpc_id(id, init_server_data.to_dict())
  	
 	var peer = server_peer.get_peer(id)
 	
