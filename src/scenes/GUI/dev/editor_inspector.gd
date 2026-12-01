@@ -17,6 +17,9 @@ func _ready() -> void:
 	register_loadable_node(EditorInterface.get_script_editor(), "Script editor")
 	register_loadable_node(EditorInterface.get_file_system_dock(), "FS dock")
 	register_loadable_node(EditorInterface.get_inspector(), "Inspector")
+	register_loadable_node(EditorInterface.get_editor_viewport_2d(), "2D editor viewport")
+	register_loadable_node(EditorInterface.get_editor_viewport_3d(), "3D editor viewport")
+
 
 func register_loadable_node(node: Node, display_name: String) -> void:
 	tree_selector.add_item(display_name)
