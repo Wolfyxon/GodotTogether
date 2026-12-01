@@ -2281,6 +2281,9 @@ static func is_user_node(node: Node) -> bool:
 	
 	var parent = node.get_parent()
 	
+	if node in EditorInterface.get_open_scene_roots():
+		return true
+	
 	if parent and not parent.is_queued_for_deletion():
 		if not parent.find_child(node.name, false):
 			return false
