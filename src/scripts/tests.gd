@@ -1476,6 +1476,10 @@ func test_runaway_keys() -> bool:
 	var tree = GDTFiles.get_file_tree("res://addons/GodotTogether", true)
 	var extensions = ["gd", "txt", "json", "md", "res", "tres", "tscn"]
 	
+	if not tree:
+		printerr("Got empty tree")
+		return false
+	
 	# Private key header encoded as bytes to not activate the detection
 	var header = PackedByteArray(
 		[
