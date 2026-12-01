@@ -131,11 +131,12 @@ func _exit_tree() -> void:
 	if logger:
 		logger.detach()
 	
+	if mp_override:
+		get_tree().set_multiplayer(SceneMultiplayer.new(), GDTMultiplayerExtension.ROOT_PATH)
+		mp_override.cleanup()
+	
 	cleanup_components()
 	release_lock()
-	
-	if ENABLE_MULTIPLAYER_OVERRIDE:
-		get_tree().set_multiplayer(SceneMultiplayer.new(), GDTMultiplayerExtension.ROOT_PATH)
 
 func _error_spam() -> void:
 	var msg = GDTUtils.join([

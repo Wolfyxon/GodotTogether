@@ -9,6 +9,8 @@ var base: MultiplayerAPI = null
 var polls_per_frame := 0
 var recent_poll_count := 0
 
+var signal_connections = {}
+
 func _init(_main: GodotTogether, base_api: MultiplayerAPI) -> void:
 	if not _main:
 		GDTUtils.printerr_stack("main is null")
@@ -25,22 +27,23 @@ func _init(_main: GodotTogether, base_api: MultiplayerAPI) -> void:
 	if base is SceneMultiplayer:
 		base.root_path = NodePath("/root")
 	
-	setup_signals()
-
-func setup_signals() -> void:
-	GDTUtils.try_connect_bulk({
+	signal_connections = {
 		main.get_tree().process_frame: _process,
-		
 		base.connected_to_server: func(): connected_to_server.emit(),
 		base.connection_failed: func(): connection_failed.emit(),
 		base.server_disconnected: func(): server_disconnected.emit(),
 		base.peer_connected: func(id): peer_connected.emit(id),
-		base.peer_disconnected: func(id): peer_disconnected.emit(id),
-	})
+		base.peer_disconnected: func(id): peer_disconnected.emit(id)
+	}
+	
+	GDTUtils.try_connect_bulk(signal_connections)
 
 func _process():
 	polls_per_frame = recent_poll_count
 	recent_poll_count = 0
+
+func cleanup() -> void:
+	GDTUtils.disconnect_bulk(signal_connections)
 
 # Function overrides
 
