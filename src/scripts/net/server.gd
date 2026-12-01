@@ -49,7 +49,8 @@ func _peer_connected(id: int) -> void:
 	if not multiplayer.is_server(): 
 		return
 	
-	main.client._s2c_connection_ack.rpc_id(id)
+	var init_server_data = GDTInitServerJoinResponse.create(main)
+	main.client._s2c_connection_ack.rpc_id(id, init_server_data)
  	
 	var peer = server_peer.get_peer(id)
 	

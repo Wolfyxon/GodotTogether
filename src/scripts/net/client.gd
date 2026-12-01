@@ -11,6 +11,7 @@ var client_peer: MultiplayerPeer = null
 
 var current_join_data := GDTJoinData.new()
 var server_data: GDTServerAuthResponse = null
+var init_server_data: GDTInitServerJoinResponse = null
 
 var last_received_ping: float = 0.0
 var last_sent_ping: float = 0.0
@@ -155,6 +156,7 @@ func get_timeout_seconds() -> float:
 
 func reset() -> void:
 	server_data = null
+	init_server_data = null
 	connection_is_ack = false
 	is_fully_synced = false
 	connection_cancelled = false
@@ -305,7 +307,7 @@ func _s2c_receive_kick_reason(reason: GDTUser.DisconnectReason) -> void:
 	disconnect_reason = reason
 
 @rpc("authority", "reliable")
-func _s2c_connection_ack() -> void:
+func _s2c_connection_ack(data_dict: Dictionary) -> void:
 	if connection_is_ack:
 		GDTUtils.printerr_stack("Connection already acknowledged")
 		return
@@ -313,6 +315,13 @@ func _s2c_connection_ack() -> void:
 	connection_is_ack = true
 	last_received_ping = Time.get_unix_time_from_system()
 	connection_acknowledged.emit()
+	
+	init_server_data = GDTInitServerJoinResponse.from_dict(data_dict)
+	
+	if not init_server_data:
+		GDTUtils.printerr_stack("Unable to decode initial server data: %s" % data_dict)
+		leave_with_error(GDTUser.DisconnectReason.SERVER_ERROR)
+		return
 
 @rpc("authority", "unreliable", "call_remote", GDTDual.NetChannel.MISC)
 func _s2c_connection_alive() -> void:
