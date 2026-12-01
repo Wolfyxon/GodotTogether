@@ -7,7 +7,10 @@ func get_encodable_fields() -> Array
 
 func to_dict() -> Dictionary:
 	var fields = get_encodable_fields()
-	var dict = {}
+	
+	var dict = {
+		"_gdt_object": 1
+	}
 
 	for field in fields:
 		dict[field] = self[field]
