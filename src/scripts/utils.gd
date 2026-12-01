@@ -226,6 +226,21 @@ static func get_tree() -> SceneTree:
 static func get_root() -> Node:
 	return get_tree().root
 
+static func disconnect_bulk(dict: Dictionary) -> void:
+	for sig in dict.keys():
+		var fn = dict[sig]
+		
+		if typeof(sig) != TYPE_SIGNAL:
+			printerr_stack("Expected Signal, got %s for key %s" % [type_string(typeof(sig)), sig])
+			continue
+			
+		if typeof(fn) != TYPE_CALLABLE:
+			printerr_stack("Expected Callable, got %s for value at key %s" % [type_string(typeof(fn)), sig])
+			continue
+		
+		if sig.is_connected(fn):
+			sig.disconnect(fn)
+
 static func try_connect(sig: Signal, fn: Callable) -> void:
 	if not sig.is_connected(fn):
 		sig.connect(fn)
