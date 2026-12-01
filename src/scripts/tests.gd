@@ -1383,8 +1383,14 @@ func test_updater() -> bool:
 	return true
 
 func test_updater_crypto() -> bool:
-	if not main.updater.get_key():
+	var key = main.updater.get_key()
+	
+	if not key:
 		printerr("Public key does not load")
+		return false
+	
+	if not key.is_public_only():
+		printerr("KEY SHOULD BE PUBLIC ONLY")
 		return false
 	
 	var data1 = "Hello there this is a test" # signed
