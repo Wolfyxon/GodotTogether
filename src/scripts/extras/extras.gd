@@ -14,9 +14,14 @@ func is_christmas() -> bool:
 	var date = Time.get_datetime_dict_from_system()
 	
 	return (
-		date["month"] == 12 and
-		date["day"] > 20 and
-		date["day"] < 30
+		(
+			date["month"] == 12 and
+			date["day"] >= 20
+		) or
+		(
+			date["month"] == 1 and
+			date["day"] <= 6
+		)
 	)
 
 func is_halloween() -> bool:
