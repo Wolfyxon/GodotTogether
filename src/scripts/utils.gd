@@ -229,6 +229,34 @@ static func get_root() -> Node:
 static func get_2d_zoom() -> float:
 	return EditorInterface.get_editor_viewport_2d().get_final_transform().x.x
 
+static func get_canvas_item_editor_viewport() -> Control:
+	return EditorInterface.get_base_control().find_child("@CanvasItemEditorViewport*", true, false)
+
+# editor/gui/editor_zoom_widget.cpp
+static func get_editor_zoom_widget(canvas_editor_viewport: Control = null) -> Control:
+	if not canvas_editor_viewport:
+		canvas_editor_viewport = get_canvas_item_editor_viewport()
+
+	return canvas_editor_viewport.find_child("@EditorZoomWidget*", true, false)
+
+static func set_2d_editor_position(pos: Vector2, zoom: float = 0) -> void:
+	if zoom <= 0:
+		zoom = get_2d_zoom()
+	
+	var vp = get_canvas_item_editor_viewport()
+	var zoomer = get_editor_zoom_widget(vp)
+	
+	zoomer.set_zoom(zoom)
+	zoomer.zoom_changed.emit(zoom)
+	
+	pos -= (vp.size / zoom) / 2.0
+	
+	var hscroll: HScrollBar = vp.find_child("@HScrollBar*", true, false)
+	var vscroll: VScrollBar = vp.find_child("@VScrollBar*", true, false)
+	
+	hscroll.value = pos.x
+	vscroll.value = pos.y
+
 static func disconnect_bulk(dict: Dictionary) -> void:
 	for sig in dict.keys():
 		var fn = dict[sig]
