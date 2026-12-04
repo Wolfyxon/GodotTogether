@@ -226,6 +226,9 @@ static func get_tree() -> SceneTree:
 static func get_root() -> Node:
 	return get_tree().root
 
+static func get_2d_zoom() -> float:
+	return EditorInterface.get_editor_viewport_2d().get_final_transform().x.x
+
 static func disconnect_bulk(dict: Dictionary) -> void:
 	for sig in dict.keys():
 		var fn = dict[sig]
