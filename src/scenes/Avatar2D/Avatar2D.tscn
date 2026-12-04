@@ -3,12 +3,22 @@
 [ext_resource type="Script" uid="uid://c0xq7s6u5sxa5" path="res://addons/GodotTogether/src/scenes/Avatar2D/avatar_2d.gd" id="1_sptkx"]
 [ext_resource type="Texture2D" uid="uid://btimsnam5ve1r" path="res://addons/GodotTogether/src/img/mouse.svg" id="2_8nie3"]
 
+[sub_resource type="SystemFont" id="SystemFont_2yir3"]
+font_names = PackedStringArray("Sans-Serif", "Serif", "Monospace")
+multichannel_signed_distance_field = true
+
 [sub_resource type="LabelSettings" id="LabelSettings_8nie3"]
+font = SubResource("SystemFont_2yir3")
 font_size = 24
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="SystemFont" id="SystemFont_8nie3"]
+font_names = PackedStringArray("Sans-Serif", "Serif", "Monospace")
+multichannel_signed_distance_field = true
+
 [sub_resource type="LabelSettings" id="LabelSettings_2yir3"]
+font = SubResource("SystemFont_8nie3")
 font_size = 15
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
