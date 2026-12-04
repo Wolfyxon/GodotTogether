@@ -11,6 +11,12 @@ func _process(_delta: float) -> void:
 	var user = get_user()
 	if not user: return
 	
+	global_position = user.position_2d
+	
+	var zoom = GDTUtils.get_2d_zoom()
+	var s = (1 / zoom)
+	scale = Vector2(s, s)
+	
 	var scene = EditorInterface.get_edited_scene_root()
 	if not scene: return
 	if scene.is_queued_for_deletion(): return

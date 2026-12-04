@@ -48,6 +48,10 @@ var current_script: String = ""
 var current_script_line: int = 0
 var current_script_column: int = 0
 
+var position_2d := Vector2()
+var position_3d := Vector3()
+var rotation_3d := Vector3()
+
 var _last_address: String = ""
 
 var permissions: Array[GodotTogether.Permission] = [

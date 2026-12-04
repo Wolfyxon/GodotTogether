@@ -202,13 +202,21 @@ func test_internals() -> bool:
 		gui.scene_editor_tabs,
 		gui.scene_tree_editor,
 		gui.external_file_change_dialog,
-		gui.external_script_change_dialog
+		gui.external_script_change_dialog,
+		
+		GDTUtils.get_canvas_item_editor_viewport(),
+		GDTUtils.get_editor_zoom_widget()
 	]
 	
-	for i: GDTNodeWrapper in node_wrappers:
-		if not i.get_wrapped_node():
-			printerr("Wrapper %s failed" % i)
+	for i in node_wrappers:
+		if not i:
+			printerr("Node %s is null" % i)
 			return false
+		
+		if i is GDTNodeWrapper:
+			if not i.get_wrapped_node():
+				printerr("Wrapper %s failed" % i)
+				return false
 	
 	return true
 

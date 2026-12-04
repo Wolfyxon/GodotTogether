@@ -90,6 +90,14 @@ func _user_goto(user: GDTUser) -> void:
 	if user.current_scene:
 		EditorInterface.open_scene_from_path(user.current_scene)
 	
+		GDTUtils.set_2d_editor_position(user.position_2d)
+	
+		var cam3d = EditorInterface.get_editor_viewport_3d().get_camera_3d()
+		
+		if cam3d:
+			cam3d.position = user.position_3d
+			cam3d.rotation = user.rotation_3d
+	
 	if user.current_script:
 		var script = load(user.current_script)
 		

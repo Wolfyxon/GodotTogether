@@ -10,23 +10,23 @@ Stay calm and don't engage in arguments.
 
 Show empathy towards those who are confused.
 
-If someone doesn't exactly follow some instructions, guide them through.
+If someone is confused, guide them through.
 
 ### Treat everyone equally
-Do not discriminate against any individuals or groups of people, but do not favorize them either.
+Do not discriminate or favorize any individuals or groups of people.
 Contributions shall be rated by their quality and achieved task, instead of the characteristics of their author.
 
 ### No politics
 Please don't engage in politics in any way, as that goes against the project's goal of neutrality.
-Such software is not a right place for politics.
+Such software is not the right place for politics.
 
-### Don't troll
-Simply respect everyone's time and don't say things that are misleading.
+### No trolling
+Simply don't waste anyone's time or mislead anyone.
 
-Don't open joke issues like "GodotTogether should support smart microwaves" and
-pull requests like "prefixed every function and variable with `the_`".
+Don't open joke issues like *GodotTogether should support smart microwaves* or
+pull requests like *prefixed every function and variable with `the_`*.
 
-Easte eggs are allowed, but only in small amount.
+Easter eggs are allowed, but only in small amounts.
 
 ## Enforcement
 If you violate a rule, you may:
