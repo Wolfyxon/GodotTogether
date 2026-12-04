@@ -237,12 +237,6 @@ func validate_c2s() -> bool:
 	
 	return true
 
-func get_calling_user() -> GDTUser:
-	var id = multiplayer.get_remote_sender_id()
-	if id < 1: return
-	
-	return main.dual.get_user_by_id(id)
-
 func caller_has_permission(permission: GodotTogether.Permission) -> bool:
 	var id = multiplayer.get_remote_sender_id()
 	
@@ -384,7 +378,7 @@ func _c2s_connection_alive() -> void:
 	if main.settings.get_setting("dev/log_incoming_alive_pings"):
 		print("Connectiong ping from peer %s" % id )
 	
-	var user = get_calling_user()
+	var user = main.dual.get_calling_user()
 	if not user: return
 	
 	user.got_ping()

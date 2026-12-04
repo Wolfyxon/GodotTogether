@@ -255,6 +255,12 @@ func get_local_user() -> GDTUser:
 	
 	return
 
+func get_calling_user() -> GDTUser:
+	var id = multiplayer.get_remote_sender_id()
+	if id < 1: return
+	
+	return get_user_by_id(id)
+
 func get_avatar_2d(id: int) -> GDTAvatar2D:
 	for i in avatar_2d_markers:
 		if is_instance_valid(i) and i.id == id and i.is_inside_tree(): 
