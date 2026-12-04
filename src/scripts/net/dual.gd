@@ -360,20 +360,19 @@ func create_avatar_2d(user: GDTUser) -> GDTAvatar2D:
 func update_2d_avatar(position: Vector2) -> void:
 	if not main: return
 	
-	var marker = get_avatar_2d(multiplayer.get_remote_sender_id())
-	if not marker: return
+	var user = get_calling_user()
+	if not user: return
 	
-	marker.global_position = position
+	user.position_2d = position
 
 @rpc("any_peer", "unreliable_ordered", "call_remote", NetChannel.USER_STATE)
 func update_3d_avatar(position: Vector3, rotation: Vector3) -> void:
 	if not main: return
 	if position == Vector3.ZERO and rotation == Vector3.ZERO: return
 	
-	var marker = get_avatar_3d(multiplayer.get_remote_sender_id())
-	if not marker: return
-	
-	marker.receive_transform(position, rotation)
+	var user = get_calling_user()
+	user.position_3d = position
+	user.rotation_3d = rotation
 
 func user_color_to_selection_color(color: Color) -> Color:
 	return Color(

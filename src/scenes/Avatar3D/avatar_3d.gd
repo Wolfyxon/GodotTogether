@@ -40,6 +40,8 @@ func _update_visibility() -> void:
 	var user = get_user()
 	if not user: return
 	
+	receive_transform(user.position_3d, user.rotation_3d)
+	
 	var scene = EditorInterface.get_edited_scene_root()
 	if not scene: return
 	if scene.is_queued_for_deletion(): return
