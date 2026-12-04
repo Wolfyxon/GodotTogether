@@ -371,7 +371,12 @@ func setup_connection_method() -> bool:
 	if not main.steam.addon_exists():
 		set_session_init_cover()
 		
-		if await main.get_gui().confirm("GodotSteam needs to be installed. Install now?"):
+		if await main.get_gui().confirm(GDTUtils.join([
+			"GodotSteam needs to be installed. Install now?",
+			"",
+			"NOTE: No legitimate application that uses",
+			"Steam's online connectivity would ever ask for your password."
+		], "\n")):
 			main.steam.installer.install()
 		
 		return false
