@@ -1056,7 +1056,7 @@ stretch_mode = 4
 custom_minimum_size = Vector2(50, 10)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "The plugin is still under development. You may encounter bugs and half-working features. Please report the bugs you find."
+text = "The plugin is being actively developed. Please report any bugs you encounter."
 label_settings = SubResource("LabelSettings_doc2o")
 autowrap_mode = 2
 
