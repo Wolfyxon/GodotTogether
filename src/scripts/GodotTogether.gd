@@ -68,7 +68,10 @@ var components = []
 func _enter_tree() -> void:
 	await get_tree().process_frame
 	
-	init_scene_nodes()
+	if not init_scene_nodes():
+		printerr("GodotTogether can't run due to scene errors.")
+		printerr("Try restarting Godot and if it still doesn't work, file a bug report.")
+		return
 	
 	if not pre_start_check():
 		printerr("GodotTogether will not run.")
@@ -148,10 +151,25 @@ func _error_spam() -> void:
 	gui.alert(msg)
 	EditorInterface.get_editor_toaster().push_toast(msg, EditorToaster.SEVERITY_ERROR)
 
-func init_scene_nodes() -> void:
+func init_scene_nodes() -> bool:
+	var ok = true
+	
+	if not gui_scene:
+		printerr("Failed to load GUI scene")
+		ok = false
+		
+	if not chat_scene:
+		printerr("Failed to load chat scene")
+		ok = false
+	
+	if not ok:
+		return false
+	
 	# Possible mitigation for dumb Godot type errors may be to assign the values after waiting 
 	gui = gui_scene.instantiate() as GodotTogetherGUI
 	chat = chat_scene.instantiate() as GDTChat
+	
+	return true
 
 func init_components() -> void:
 	components = [
