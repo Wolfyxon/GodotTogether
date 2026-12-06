@@ -462,7 +462,7 @@ func _c2s_request_file_write(
 	if is_file_net_logging_enabled():
 		print("Got file from client: %s %s pos: %s len: %s" % [id, path, offset, buffer.size()])
 	
-	write_file(path, buffer, offset, true)
+	write_file(path, buffer, offset, truncate)
 	server_broadcast_file_write(path, buffer, offset, truncate, id)
 
 @rpc("any_peer", "reliable", "call_remote", GDTDual.NetChannel.FILES)
