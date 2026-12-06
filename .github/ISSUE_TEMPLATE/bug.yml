@@ -7,6 +7,7 @@ body:
     id: description
     attributes:
       label: Bug description
+      description: Describe the problem in as much detail as possible. Be precise. Make sure to include the console output. You can also attach screenshots and videos.
       placeholder: |
         example:
         When I do X, Y happens, instead of Z.
