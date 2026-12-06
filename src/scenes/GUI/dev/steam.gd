@@ -39,7 +39,7 @@ func _on_btn_start_pressed() -> void:
 	if status == GDTSteam.SetupStatus.OK:
 		_on_visibility_changed()
 	
-	main.gui.alert(status_str)
+	main.get_gui().alert(status_str)
 	
 func _on_btn_download_install_pressed() -> void:
 	if not await main.get_gui().confirm("Download and install GodotSteam?"):

@@ -270,7 +270,7 @@ func join_steam(lobby_id: int) -> void:
 		if main.client.connection_cancelled:
 			return
 		
-		main.gui.alert("Failed to establish connection in lobby.")
+		main.get_gui().alert("Failed to establish connection in lobby.")
 		main.steam.leave_lobby()
 		return
 	

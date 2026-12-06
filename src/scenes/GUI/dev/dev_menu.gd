@@ -121,7 +121,7 @@ func _on_btn_alert_spam_pressed() -> void:
 		main.get_gui().alert(str(i))
 
 func _on_btn_progress_pressed() -> void:
-	var prog = main.gui.progress()
+	var prog = main.get_gui().progress()
 	prog.set_max(100)
 	
 	var tree = get_tree()

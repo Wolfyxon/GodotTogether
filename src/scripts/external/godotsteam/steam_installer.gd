@@ -152,7 +152,7 @@ func unzip() -> String:
 	if not tree:
 		return "No scene tree"
 	
-	var prog = main.gui.progress("Unpacking...")
+	var prog = main.get_gui().progress("Unpacking...")
 	
 	prog.set_max(0)
 	for file_path in files:
