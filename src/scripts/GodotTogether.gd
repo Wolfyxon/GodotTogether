@@ -57,9 +57,9 @@ var extras = GDTExtras.new(self, "extras")
 var steam = GDTSteam.new(self, "steam")
 
 var crypto: GDTCrypto = GDTCrypto.new(self, "crypto")
+var editor_node: GDTEditorNode = GDTEditorNode.new()
 var logger: GDTLogger = null
 var mp_override: GDTMultiplayerExtension = null
-var editor_node := GDTEditorNode.new()
 
 var connection_method: ConnectionMethod = ConnectionMethod.ENET
 var plugin_started := false
