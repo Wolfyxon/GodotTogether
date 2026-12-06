@@ -27,6 +27,7 @@ const MIN_DISK_SPACE = 1024 * 1024 * 500 + 1 # 500 MB
 const ENABLE_MULTIPLAYER_OVERRIDE = true
 const ENABLE_CUSTOM_LOGGER = true
 
+const TARGET_PLUGIN_PATH = "res://addons/GodotTogether" 
 const _META_LOCK_NAME = "gdt_lock"
 
 var gui_scene = load("res://addons/GodotTogether/src/scenes/GUI/GUI.tscn")
@@ -68,12 +69,16 @@ var components = []
 func _enter_tree() -> void:
 	await get_tree().process_frame
 	
+	if not init_check():
+		printerr("GodotTogether will not run")
+		return
+	
 	if not init_scene_nodes():
 		printerr("GodotTogether can't run due to scene errors.")
 		printerr("Try restarting Godot and if it still doesn't work, file a bug report.")
 		return
 	
-	if not pre_start_check():
+	if not start_check():
 		printerr("GodotTogether will not run.")
 		return
 	
@@ -342,7 +347,80 @@ func setup_menu_button() -> void:
 	button.get_parent().move_child(button, 1)
 	button.pressed.connect(gui.open_menu)
 
-func pre_start_check() -> bool:
+func init_check() -> bool:
+	var plugin_path = get_plugin_path()
+	
+	if not plugin_path:
+		GDTUtils.printerr_stack("Failed to get plugin path. Ignoring path check.")
+		return true
+	
+	if(
+		(
+			OS.get_name() != "Windows" and
+			plugin_path != TARGET_PLUGIN_PATH
+		)
+		or
+		(
+			OS.get_name() == "Windows" and
+			plugin_path.to_lower() == TARGET_PLUGIN_PATH.to_lower()
+		)
+	):
+		var dir_name = plugin_path.get_file()
+		
+		printerr()
+		printerr("-------------------- GodotTogether ---------------------")
+		printerr("You named the plugin's directory wrong.")
+		printerr("It MUST be 'GodotTogether', not '%s'." % dir_name)
+		printerr("")
+		printerr("Current path: '%s'" % plugin_path)
+		printerr("Correct path: '%s'" % TARGET_PLUGIN_PATH)
+		printerr("")
+		printerr("Please fix the name, otherwise the plugin will not work.")
+		printerr("--------------------------------------------------------")
+		printerr()
+		return false
+	
+	return true
+
+func get_plugin_path() -> String:
+	var script = get_script()
+	
+	if not script:
+		GDTUtils.printerr_stack("Unable to get script")
+		return ""
+	
+	script = script as Script
+	
+	if not script.resource_path:
+		GDTUtils.printerr_stack("Script path is empty")
+		return ""
+	
+	var split = script.resource_path.split("/")
+	
+	if split.size() < 4:
+		GDTUtils.printerr_stack("Split path is too short: %s" % split)
+		return ""
+	
+	if split[0] != "res:":
+		GDTUtils.printerr_stack("1st path element is not 'res:' %s" % split)
+		return ""
+	
+	if split[1]:
+		GDTUtils.printerr_stack("2nd path element is not empty: %s" % split)
+		return ""
+	
+	if split[2] != "addons":
+		GDTUtils.printerr_stack("3rd path element is not 'addons': %s" % split)
+		return ""
+	
+	var last_idx = split.size() - 1
+	
+	if split[last_idx] == "":
+		split.remove_at(last_idx)
+	
+	return GDTUtils.join(split.slice(0, 4), "/")
+
+func start_check() -> bool:
 	if not gui:
 		printerr("GUI is not available. Try restarting Godot.")
 		return false
