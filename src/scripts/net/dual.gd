@@ -67,6 +67,15 @@ func _ready() -> void:
 	EditorInterface.get_selection().selection_changed.connect(broadcast_selection)
 	get_tree().multiplayer_poll = false
 	
+	if not avatar_2d_scene:
+		component_error("Failed to load avatar 2D scene")
+	
+	if not avatar_3d_scene:
+		component_error("Failed to load avatar 3D scene")
+	
+	if not avatar_2d_scene or not avatar_3d_scene:
+		return
+	
 	report_ready()
 	
 	await get_tree().process_frame
