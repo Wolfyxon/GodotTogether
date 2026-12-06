@@ -234,6 +234,15 @@ func test_plugin_version() -> bool:
 	
 	return true
 
+func test_plugin_path() -> bool:
+	var path = main.get_plugin_path()
+	
+	if path != main.TARGET_PLUGIN_PATH:
+		printerr("Plugin path '%s' != '%s'" % [path, main.TARGET_PLUGIN_PATH])
+		return false
+		
+	return true
+
 func test_rpc_checksum() -> bool:
 	var a = main.get_global_rpc_checksum()
 	var b = main.get_global_rpc_checksum()
