@@ -362,7 +362,7 @@ func init_check() -> bool:
 		or
 		(
 			OS.get_name() == "Windows" and
-			plugin_path.to_lower() == TARGET_PLUGIN_PATH.to_lower()
+			plugin_path.to_lower() != TARGET_PLUGIN_PATH.to_lower()
 		)
 	):
 		var dir_name = plugin_path.get_file()
