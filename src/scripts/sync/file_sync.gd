@@ -10,9 +10,10 @@ const CHUNK_SIZE = 1024 * 100 # 100 kB
 const MAX_SCRIPT_SIZE = 1024 * 1024 * 3 # 3 MB
 
 var scan_timer = Timer.new()
-var godot_scan_timer = Timer.new()
+var internal_scan_timer = Timer.new()
 
 var file_mod_times := {}
+var reimport_queue = []
 
 var total_received_bytes: int = 0
 var last_received_file: String = ""
@@ -25,9 +26,9 @@ func _ready() -> void:
 	add_child(scan_timer)
 	scan_timer.start()
 	
-	add_child(godot_scan_timer)
-	godot_scan_timer.timeout.connect(_force_godot_scan)
-	godot_scan_timer.start()
+	add_child(internal_scan_timer)
+	internal_scan_timer.timeout.connect(_internal_scan)
+	internal_scan_timer.start()
 	
 	EditorInterface.get_resource_filesystem().filesystem_changed.connect(scan_files)
 	main.get_gui().external_file_change_dialog.got_external_changes.connect(_gd_got_external_changes)
@@ -35,14 +36,44 @@ func _ready() -> void:
 	ignore_last_changes()
 	report_ready()
 
-func _force_godot_scan() -> void:
+func _internal_scan() -> void:
 	if not main: return
 	if not DisplayServer.window_is_focused(): return
 	
 	main.editor_node.force_filesystem_scan()
+	_release_import_queue()
+
+func _release_import_queue() -> void:
+	if not reimport_queue:
+		return
+	
+	var rfs = EditorInterface.get_resource_filesystem()
+	var tree = get_tree()
+	
+	rfs.scan()
+	
+	while rfs.is_importing() or rfs.is_scanning():
+		await tree.process_frame
+	
+	var files = []
+	
+	for i in reimport_queue:
+		if ResourceLoader.exists(i):
+			files.append(i)
+	
+	if files:
+		rfs.reimport_files(reimport_queue)
+	
+	reimport_queue.clear()
+
+func queue_reimport(path: String) -> void:
+	if path in reimport_queue:
+		return
+	
+	reimport_queue.append.call_deferred(path)
 
 func update_timer_wait_times() -> void:
-	godot_scan_timer.wait_time = 1
+	internal_scan_timer.wait_time = 1
 	scan_timer.wait_time = main.get_settings().get_setting("sync/file_scan_interval")
 
 func ignore_last_changes() -> void:
@@ -300,6 +331,7 @@ func write_file(
 	
 	file.store_buffer(buffer)
 	file.close()
+	queue_reimport(path)
 	
 	resume.call_deferred()
 	
@@ -308,6 +340,7 @@ func write_file(
 		main.script_security.check_for_tool_script(path, buffer)
 	else:
 		EditorInterface.get_resource_filesystem().scan.call_deferred()
+
 
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func delete_file(path: String) -> void:
