@@ -83,11 +83,11 @@ func _ready() -> void:
 	main.get_gui().script_editor_mgr.script_position_changed.connect(broadcast_selection)
 
 func _process(_delta: float) -> void:
-	for i in 128:
+	for i in 256:
 		multiplayer.poll()
 
 func _physics_process(_delta: float) -> void:
-	for i in 128:
+	for i in 256:
 		multiplayer.poll()
 
 func _update() -> void:
