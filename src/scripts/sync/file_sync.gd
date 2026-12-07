@@ -52,17 +52,26 @@ func _release_import_queue() -> void:
 	
 	rfs.scan()
 	
+	await tree.process_frame
+	
 	while rfs.is_importing() or rfs.is_scanning():
 		await tree.process_frame
 	
 	var files = []
 	
 	for i in reimport_queue:
+		# Fixes error message:
+		# "BUG: File queued for import, but can't be imported, importer for type '' not found."
+		if not FileAccess.file_exists(i + ".import"):
+			continue
+		
 		if ResourceLoader.exists(i):
-			files.append(i)
+			continue
+			
+		files.append(i)
 	
 	if files:
-		rfs.reimport_files(reimport_queue)
+		rfs.reimport_files(files)
 	
 	reimport_queue.clear()
 
@@ -70,7 +79,7 @@ func queue_reimport(path: String) -> void:
 	if path in reimport_queue:
 		return
 	
-	reimport_queue.append.call_deferred(path)
+	reimport_queue.append(path)
 
 func update_timer_wait_times() -> void:
 	internal_scan_timer.wait_time = 1
@@ -331,7 +340,7 @@ func write_file(
 	
 	file.store_buffer(buffer)
 	file.close()
-	queue_reimport(path)
+	queue_reimport.call_deferred(path)
 	
 	resume.call_deferred()
 	
