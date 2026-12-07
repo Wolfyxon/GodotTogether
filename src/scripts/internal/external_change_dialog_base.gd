@@ -97,11 +97,6 @@ func ignore_without_saving() -> void:
 	node.hide()
 
 func reload() -> void:
-	push_warning("[GodotTogether] Reloading external changes. This can cause a crash!")
-	
-	for i in get_paths():
-		push_warning("- ", i)
-	
 	last_reload_time = Time.get_unix_time_from_system()
 	await node.get_tree().process_frame
 	node.confirmed.emit()
