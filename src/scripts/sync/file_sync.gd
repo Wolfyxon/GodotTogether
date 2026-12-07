@@ -351,6 +351,9 @@ func delete_file(path: String) -> void:
 		printerr("Server tried to delete file at unsafe location: %s" % path)
 		return
 	
+	if is_file_net_logging_enabled():
+		print("Received file delete: %s" % path)
+	
 	var dir = DirAccess.open("res://")
 	
 	if not dir:
