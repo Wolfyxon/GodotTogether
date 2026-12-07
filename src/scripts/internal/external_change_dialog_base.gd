@@ -40,6 +40,9 @@ func _check_dialog(dialog: ConfirmationDialog) -> bool
 #	<Confirm>: Reload
 #	"resave"
 func _check_and_use(dialog: ConfirmationDialog) -> bool:
+	if not dialog or dialog.is_queued_for_deletion():
+		return false
+	
 	# Do not check strings. Will break with other languages than English.
 	
 	if dialog.get_child_count() != 1:
@@ -91,17 +94,34 @@ func _reloaded():
 	changes_reloaded.emit()
 
 func ignore_and_resave() -> void:
+	if not node or node.is_queued_for_deletion():
+		GDTUtils.printerr_stack("Cannot reload and resave. Node null or deleted")
+		return
+	
 	node.custom_action.emit("resave")
 
 func ignore_without_saving() -> void:
+	if not node or node.is_queued_for_deletion():
+		GDTUtils.printerr_stack("Cannot ignore changes. Node null or deleted")
+		return
+	
 	node.hide()
 
 func reload() -> void:
 	last_reload_time = Time.get_unix_time_from_system()
+	
+	if not node or node.is_queued_for_deletion():
+		GDTUtils.printerr_stack("Cannot reload. Node null or deleted")
+		return
+	
 	await node.get_tree().process_frame
 	node.confirmed.emit()
 
 func get_raw_paths() -> Array:
+	if not tree or tree.is_queued_for_deletion():
+		GDTUtils.printerr_stack("Cannot get paths. Tree node null or deleted")
+		return []
+	
 	var res = []
 	var root = tree.get_root()
 	
