@@ -33,14 +33,6 @@ func to_dict_encrypted(crypto: GDTCrypto, key: CryptoKey) -> Dictionary:
 		ENCRYPTED_CHUNKS_KEY: chunks
 	}
 
-func decrypt_dict(crypto: GDTCrypto, key: CryptoKey, encrypted: Dictionary) -> Dictionary:
-	if not is_dict_encrypted(encrypted):
-		GDTUtils.printerr_stack("Dict not encrypted")
-		return encrypted
-	
-	var dict = crypto.decrypt_dict(key, encrypted[ENCRYPTED_CHUNKS_KEY])
-	return dict
-
 func apply_dict(dict: Dictionary) -> bool:
 	if is_dict_encrypted(dict):
 		GDTUtils.printerr_stack("Data dict is encrypted")
@@ -55,6 +47,14 @@ func apply_dict(dict: Dictionary) -> bool:
 		self[field] = dict[field]
 	
 	return true
+
+static func decrypt_dict(crypto: GDTCrypto, key: CryptoKey, encrypted: Dictionary) -> Dictionary:
+	if not is_dict_encrypted(encrypted):
+		GDTUtils.printerr_stack("Dict not encrypted")
+		return encrypted
+	
+	var dict = crypto.decrypt_dict(key, encrypted[ENCRYPTED_CHUNKS_KEY])
+	return dict
 
 static func is_data_dict(dict: Dictionary) -> bool:
 	return ID_KEY in dict
