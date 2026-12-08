@@ -106,7 +106,9 @@ func _enter_tree() -> void:
 	
 	await get_tree().process_frame
 	
-	if settings.get_setting("dev/run_tests_on_start"):
+	var is_test_mode = GDTCommandLine.is_test_mode()
+
+	if settings.get_setting("dev/run_tests_on_start") or is_test_mode:
 		tests.run_boot_tests()
 	
 	setup_chat()
@@ -117,6 +119,17 @@ func _enter_tree() -> void:
 	updater.conditional_check()
 	
 	post_check_components()
+	
+	if is_test_mode:
+		while tests.current_runs != 0:
+			await get_tree().process_frame
+		
+		var code = 0
+		
+		if tests.fail_count != 0:
+			code = 1
+		
+		get_tree().quit(code)
 
 func _exit_tree() -> void:
 	if not plugin_started:

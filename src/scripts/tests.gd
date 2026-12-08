@@ -2,17 +2,23 @@
 extends GDTComponent
 class_name GDTUnitTests
 
+const TEST_FLAG = "--gdt-run-tests"
+
 var success_count = 0
 var fail_count = 0
 
 var test_times = {}
 var longest_test_name = 0
 var running_on_start = false
+var current_runs = 0
 
 var scene_instance: Node = null
 var created_nodes = []
 
 func _ready() -> void:
+	if TEST_FLAG in OS.get_cmdline_user_args() and not EditorInterface.is_plugin_enabled("GodotTogether"):
+		EditorInterface.set_plugin_enabled("GodotTogether", true)
+	
 	report_ready()
 
 func run_boot_tests() -> void:
@@ -56,6 +62,8 @@ func cleanup_tests() -> void:
 			#printerr("%s is not a Node, but was added to created_nodes" % i)
 
 func run_tests() -> void:
+	reset()
+	
 	if not main:
 		printerr("Cannot run tests without main")
 		return
@@ -73,6 +81,8 @@ func run_tests() -> void:
 		return
 	
 	print("--- Running GodotTogether tests ---")
+	
+	current_runs += 1
 	
 	var test_names = []
 	var start = Time.get_unix_time_from_system()
@@ -98,13 +108,12 @@ func run_tests() -> void:
 		fail_str = "[color=red]%s[/color]" % fail_count
 	
 	print_rich("Successful: %s | Failed: %s" % [success_count, fail_str])
-	
-	reset()
-	
 	print("------------------------------------")
 	
 	if scene_instance and not scene_instance.is_queued_for_deletion():
 		scene_instance.queue_free()
+		
+	current_runs -= 1
 
 func reset() -> void:
 	success_count = 0
@@ -1227,7 +1236,7 @@ func test_setget_nullable_remove() -> bool:
 	if layer_count < 1:
 		printerr("Too much layers removed")
 		return false
-		
+	
 	if layer_count != 1:
 		printerr("Layers were added instead of removed")
 		return false
