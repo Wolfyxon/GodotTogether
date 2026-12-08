@@ -261,7 +261,7 @@ func send_join_data(obj: GDTJoinData = null) -> void:
 		return
 	
 	obj.id = multiplayer.get_unique_id()
-	obj.expires = init_server_data.timestamp + 10 * 1000
+	obj.expires = init_server_data.timestamp + 5 * 1000
 	
 	var dict = {}
 	
