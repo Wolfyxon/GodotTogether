@@ -20,7 +20,7 @@ jobs:
       run: curl -L "https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=linux.x86_64.zip&platform=linux.64" > godot.zip
   
     - name: Install Godot
-      run: unzip godot.zip -d . && sudo mv Godot_*.64 /usr/bin/godot
+      run: unzip godot.zip -d . && sudo mv Godot_*64 /usr/bin/godot
 
     - name: Ensure Godot works
       run: godot --version
