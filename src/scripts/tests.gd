@@ -16,9 +16,15 @@ func _ready() -> void:
 	report_ready()
 
 func run_boot_tests() -> void:
+	var tree = get_tree()
+	
+	if not tree:
+		GDTUtils.printerr_stack("Cannot run tests outside of tree")
+		return
+	
 	running_on_start = true
 	run_tests()
-	await get_tree().process_frame
+	await tree.process_frame
 	running_on_start = false
 
 func exec_test(f: Callable) -> void:
