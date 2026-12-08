@@ -471,9 +471,6 @@ func prepare_session() -> void:
 	crypto.reset()
 	file_sync.reset()
 	EditorInterface.save_all_scenes()
-	
-	if ENABLE_ENCRYPTION:
-		crypto.generate_key()
 
 func get_gui() -> GodotTogetherGUI:
 	return gui

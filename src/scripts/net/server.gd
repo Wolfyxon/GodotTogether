@@ -194,8 +194,14 @@ func get_authenticated_ids(include_server := true) -> Array[int]:
 
 	return res
 
-func start_hosting_enet(port: int, max_clients := 10) -> int:
+func prepare_host() -> void:
 	main.prepare_session()
+	
+	if main.ENABLE_ENCRYPTION:
+		main.crypto.generate_key()
+
+func start_hosting_enet(port: int, max_clients := 10) -> int:
+	prepare_host()
 	
 	server_peer = ENetMultiplayerPeer.new()
 	
@@ -214,7 +220,7 @@ func start_hosting_enet(port: int, max_clients := 10) -> int:
 	return err
 
 func start_hosting_steam_async(max_clients := 10) -> GDTSteam.Result:
-	main.prepare_session()
+	prepare_host()
 	
 	print("Requesting Steam lobby...")
 	var err = await main.steam.create_lobby_async(max_clients)
