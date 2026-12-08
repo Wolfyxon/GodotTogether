@@ -2,6 +2,9 @@
 extends GDTComponent
 class_name GDTCrypto
 
+# "Crypto" refers to "cryptography" (encryption and such)
+# Don't freak out.
+
 const KEY_SIZE: int = 2048
 const CHUNK_SIZE: int = 128
 
