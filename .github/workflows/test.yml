@@ -23,13 +23,13 @@ jobs:
       run: godot --version
 
     - name: Temporarily move plugin out
-      run: mkdir -p ../plugin && mv * ../plugin
+      run: mkdir -p /tmp/plugin && mv * ../plugin
 
     - name: Setup project
       run: touch project.godot && mkdir -p addons/GodotTogether
 
     - name: Install plugin
-      run: ../plugin/* addons/GodotTogether
+      run: /tmp/plugin/* addons/GodotTogether
 
     - name: Run tests
       run: make test
