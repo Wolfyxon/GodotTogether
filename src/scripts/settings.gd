@@ -58,6 +58,8 @@ const _DEFAULT_DATA = {
 			"show_other_app_lobbies": false
 		},
 		
+		"save_unchanged_settings": false,
+		
 		"menu_button": false,
 		"run_tests_on_start": false,
 		"restart_broadcast": false,
@@ -155,10 +157,39 @@ func save_settings() -> void:
 		GDTUtils.printerr_stack("Unable to open settings file for saving: %s" % err_str)
 		return
 	
-	f.store_string(JSON.stringify(data,"	"))
+	var dict = get_data_for_save()
+	f.store_string(JSON.stringify(dict,"	"))
 	is_unsaved = false
 	
 	save_mutex.unlock()
+
+func get_changed_paths() -> Array:
+	return GDTUtils.compare_dicts(data, _DEFAULT_DATA)
+
+func get_data_for_save() -> Dictionary:
+	var save_unchanged = get_setting("dev/save_unchanged_settings")
+	
+	if save_unchanged:
+		return data
+	
+	var dict = {
+		"dev": {
+			"save_unchanged_settings": save_unchanged
+		}
+	}
+	
+	var paths = get_changed_paths()
+	
+	for path in paths:
+		if not GDTUtils.has_nested(_DEFAULT_DATA, path):
+			continue
+		
+		GDTUtils.set_nested(dict, path, get_setting(path))
+		
+		if not GDTUtils.has_nested(dict, path):
+			GDTUtils.printerr_stack("Not set %s" % path)
+	
+	return dict
 
 func load_settings() -> bool:
 	error_message = ""
