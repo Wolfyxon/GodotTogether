@@ -2,7 +2,7 @@
 extends GDTComponent
 class_name GDTCrypto
 
-const KEY_SIZE: int = 4096
+const KEY_SIZE: int = 2048
 const CHUNK_SIZE: int = 128
 
 var own_key: CryptoKey = null
@@ -16,9 +16,29 @@ func _ready() -> void:
 func reset() -> void:
 	own_key = null
 
-func generate_key() -> void:
-	own_key = Crypto.new().generate_rsa(KEY_SIZE)
+func generate_rsa_async(size: int) -> CryptoKey:
+	var data = {
+		"key": null
+	}
 	
+	var fn = func():
+		data.key = Crypto.new().generate_rsa(size)
+	
+	var t = Thread.new()
+	t.start(fn)
+	
+	var tree = get_tree()
+	
+	while t.is_alive():
+		await tree.process_frame
+	
+	t.wait_to_finish()
+	
+	return data.key
+
+func generate_key() -> void:
+	own_key = await generate_rsa_async(KEY_SIZE)
+
 	if not own_key:
 		GDTUtils.printerr_stack("Failed to geneate RSA%s key" % KEY_SIZE)
 

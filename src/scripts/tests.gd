@@ -29,7 +29,7 @@ func run_boot_tests() -> void:
 
 func exec_test(f: Callable) -> void:
 	var start = Time.get_unix_time_from_system()
-	var res = f.call()
+	var res = await f.call()
 	var time = Time.get_unix_time_from_system() - start
 	
 	var test_name = str(f.get_method())
@@ -86,7 +86,7 @@ func run_tests() -> void:
 				longest_test_name = nm.length()
 	
 	for func_name in test_names:
-		exec_test(get(func_name))
+		await exec_test(get(func_name))
 	
 	print()
 	print("Testing complete. Took: %s s" % [Time.get_unix_time_from_system() - start])
@@ -1548,7 +1548,7 @@ func test_dict_encryption() -> bool:
 	}
 	
 	var crypto = Crypto.new()
-	var key = crypto.generate_rsa(1024)
+	var key = await main.crypto.generate_rsa_async(1024)
 	var encrypted = main.crypto.encrypt_dict(key, dict)
 	
 	if not encrypted:
@@ -1571,7 +1571,7 @@ func test_dict_encryption() -> bool:
 
 func test_data_encryption() -> bool:
 	var crypto = Crypto.new()
-	var key = crypto.generate_rsa(1024)
+	var key = await main.crypto.generate_rsa_async(1024)#crypto.generate_rsa(1024)
 	
 	var data = GDTJoinData.new()
 	data.password = "a" # keep it short
