@@ -344,6 +344,7 @@ func restart() -> void:
 
 func is_session_active() -> bool:
 	return (
+		multiplayer and
 		multiplayer.has_multiplayer_peer() and
 		Engine.is_editor_hint() and
 		(
