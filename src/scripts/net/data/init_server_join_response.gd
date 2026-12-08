@@ -10,6 +10,9 @@ func get_encodable_fields() -> Array:
 		"public_key_str"
 	]
 
+func uses_encryption() -> bool:
+	return not public_key_str.is_empty()
+
 func get_public_key() -> CryptoKey:
 	if not public_key_str:
 		GDTUtils.printerr_stack("Public key string is empty")

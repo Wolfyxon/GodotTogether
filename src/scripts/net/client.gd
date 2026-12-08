@@ -255,9 +255,13 @@ func send_join_data(obj: GDTJoinData = null) -> void:
 		GDTUtils.printerr_stack("Join data is null")
 		return
 	
+	if not init_server_data:
+		GDTUtils.printerr_stack("Attempt to send join data when init server data is null")
+		return
+	
 	var dict = {}
 	
-	if main.ENABLE_ENCRYPTION:
+	if main.ENABLE_ENCRYPTION and init_server_data.uses_encryption():
 		dict = obj.to_dict_encrypted(main.crypto, main.crypto.get_server_key())
 	else:
 		dict = obj.to_dict()
