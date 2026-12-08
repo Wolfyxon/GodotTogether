@@ -822,21 +822,8 @@ func _scene_root_replacing(old_scene: Node, _new_scene: Node) -> void:
 	
 	await get_tree().process_frame
 	
-	var err = EditorInterface.save_scene()
+	EditorInterface.save_scene()
 	
-	if err != OK:
-		printerr("Not broadcasting scene type change as the save failed")
-		return
-	
-	await main.file_sync.scan_started
-	await main.file_sync.scan_complete
-	await get_tree().process_frame
-	
-	if main.server.is_active():
-		server_broadcast_scene_reload(path)
-	else:
-		_c2s_request_scene_reload.rpc_id(1, path)
-
 @rpc("any_peer", "call_remote", "reliable")
 func _c2s_request_node_update(node_path: String, scene_path: String, property_dict: Dictionary) -> void:
 	if not main.server.validate_c2s(): 
@@ -966,22 +953,6 @@ func _c2s_request_node_class_change(
 	
 	server_broadcast_node_class_change(node_path, scene_path, new_class, property_dict, id)
 	change_node_class(node_path, scene_path, new_class, property_dict)
-
-@rpc("any_peer", "call_remote", "reliable")
-func _c2s_request_scene_reload(path: String) -> void:
-	if not main.server.validate_c2s(): 
-		return
-	
-	if not main.server.caller_has_permission(GodotTogether.Permission.EDIT_SCENES):
-		return
-	
-	if not GDTValidator.validate_existing_file_path(path):
-		return
-	
-	var id = multiplayer.get_remote_sender_id()
-	
-	server_broadcast_scene_reload(path, id)
-	reload_scene(path)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _c2s_request_signal_connections_update(
@@ -1287,46 +1258,6 @@ func update_node_signal_connections(
 	if node in node_data_dict:
 		node_data_dict[node]["signal_hashes"] = get_signal_hash_dict(node)
 
-@rpc("authority", "reliable")
-func reload_scene(path: String) -> void:
-	# EditorInterface.reload_scene() is not reliable
-	
-	if not GDTValidator.is_path_safe(path):
-		printerr("Server tried to reload scene at unsafe location: %s" % path)
-		return
-	
-	if not FileAccess.file_exists(path):
-		printerr("Attempt to reload nonexistent scene: %s" % path)
-		return
-	
-	var scene_paths = EditorInterface.get_open_scenes()
-	var current_scene_path = ""
-	var scene = EditorInterface.get_edited_scene_root()
-	
-	if not path in scene_paths:
-		return
-	
-	if scene and scene.scene_file_path:
-		current_scene_path = scene.scene_file_path
-	
-	EditorInterface.get_selection().clear()
-	
-	for i in scene_paths:
-		if not i: continue
-		
-		EditorInterface.open_scene_from_path(i)
-		
-		if i != path:
-			EditorInterface.save_scene()
-		
-		EditorInterface.close_scene()
-	
-	for i in scene_paths:
-		EditorInterface.open_scene_from_path(i)
-	
-	if current_scene_path:
-		EditorInterface.open_scene_from_path(current_scene_path)
-
 func server_broadcast_node_update(node_path: String, scene_path: String, property_dict: Dictionary, sender := 0) -> void:
 	main.server.auth_rpc(update_node_properties, [node_path, scene_path, property_dict], [sender])
 
@@ -1370,9 +1301,6 @@ func server_broadcast_node_class_change(
 	sender := 0
 ) -> void:
 	main.server.auth_rpc(change_node_class, [node_path, scene_path, new_class, property_dict], [sender])
-
-func server_broadcast_scene_reload(path: String, sender := 0) -> void:
-	main.server.auth_rpc(reload_scene, [path], [sender])
 
 func server_broadcast_node_signal_connections_update(
 	node_path: String,
