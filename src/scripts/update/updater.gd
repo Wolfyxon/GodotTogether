@@ -153,7 +153,7 @@ func is_time_to_check() -> bool:
 	
 	return now > last_check + interval
 
-func get_last_check_time() -> float:
+func get_last_check_time() -> int:
 	return main.get_settings().get_setting(LAST_CHECK_SETTING_PATH)
 
 func validate_github_asset(asset: Dictionary) -> bool:
@@ -225,7 +225,7 @@ func _check_from_api() -> GDTUpdateCheckResult:
 	
 	main.get_settings().set_setting(
 		LAST_CHECK_SETTING_PATH, 
-		Time.get_unix_time_from_system()
+		int(Time.get_unix_time_from_system())
 	)
 	
 	http.timeout = API_TIMEOUT
