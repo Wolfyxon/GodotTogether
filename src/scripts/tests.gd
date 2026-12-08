@@ -1531,7 +1531,37 @@ func test_runaway_keys() -> bool:
 		return false
 	
 	return true
+
+func test_dict_encryption() -> bool:
+	var dict = {
+		"a": "b",
+		
+		"hello": {
+			"hi": true
+		}
+	}
 	
+	var key = main.crypto.core.generate_rsa(1024)
+	var encrypted = main.crypto.encrypt_dict(key, dict)
+	
+	if not encrypted:
+		printerr("No chunks were encrypted")
+		return false
+	
+	var decrypted = main.crypto.decrypt_dict(key, encrypted)
+
+	if not decrypted:
+		printerr("Decryption failed")
+		return false
+	
+	var diff = GDTUtils.compare_dicts(dict, decrypted)
+	
+	if diff:
+		printerr("Mismatch. %s\n%s" % [dict, decrypted])
+		return false
+	
+	return true
+
 func test_root_finding() -> bool:
 	var data = {
 		"store_format": {

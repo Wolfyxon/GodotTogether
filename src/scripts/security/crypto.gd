@@ -3,6 +3,7 @@ extends GDTComponent
 class_name GDTCrypto
 
 const KEY_SIZE = 4096
+const CHUNK_SIZE = 256
 
 var core: Crypto = Crypto.new()
 var own_key: CryptoKey = null
@@ -55,3 +56,56 @@ func rotate_global_seed() -> void:
 		return
 	
 	seed(arr[0])
+
+func encrypt_dict(key: CryptoKey, dict: Dictionary) -> Array:
+	if not dict:
+		GDTUtils.printerr_stack("Empty dict not supported")
+		return []
+	
+	var chunks = []
+	
+	var json = JSON.stringify(dict, "", false)
+	var buf = json.to_utf8_buffer()
+	
+	if not buf:
+		GDTUtils.printerr_stack("Buffer is empty")
+		return []
+	
+	var chunk_count = max(buf.size() / CHUNK_SIZE, 1)
+	
+	for i in chunk_count:
+		var slice = buf.slice(i * CHUNK_SIZE, i * CHUNK_SIZE + CHUNK_SIZE)
+		var chunk = core.encrypt(key, slice)
+		
+		chunks.append(chunk)
+	
+	return chunks
+
+func decrypt_dict(key: CryptoKey, chunks: Array) -> Dictionary:
+	if key.is_public_only():
+		GDTUtils.printerr_stack("Cannot decrypt with public key")
+		return {}
+	
+	var json_buf: PackedByteArray = []
+	
+	for chunk in chunks:
+		var decrypted = core.decrypt(key, chunk)
+		
+		if not decrypted:
+			return {}
+			
+		json_buf.append_array(decrypted)
+	
+	var json = json_buf.get_string_from_utf8()
+	
+	if not json:
+		GDTUtils.printerr_stack("Got empty JSON")
+		return {}
+		
+	var res = JSON.parse_string(json)
+	
+	if typeof(res) != TYPE_DICTIONARY:
+		GDTUtils.printerr_stack("Got invalid type %s" % typeof(res))
+		return {}
+	
+	return res
