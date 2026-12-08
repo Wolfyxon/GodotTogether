@@ -467,8 +467,10 @@ func setup_chat() -> void:
 	chat_btn.tooltip_text = "Toggle GodotTogether chat"
 
 func prepare_session() -> void:
+	crypto.reset()
 	file_sync.reset()
 	EditorInterface.save_all_scenes()
+	crypto.generate_key()
 
 func get_gui() -> GodotTogetherGUI:
 	return gui
