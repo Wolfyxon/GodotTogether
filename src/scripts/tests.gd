@@ -739,6 +739,7 @@ func test_setget_nested() -> bool:
 		}
 	}
 	
+	# -- Has -- 
 	if not GDTUtils.has_nested(dict, "a/b"):
 		printerr("has_nested() should return true")
 		return false
@@ -747,6 +748,7 @@ func test_setget_nested() -> bool:
 		printerr("has_nested() should return false for nonexistent path")
 		return false
 	
+	# -- Basic set --
 	if not GDTUtils.set_nested(dict, "a/b", "c"):
 		printerr("set_nested() should return true")
 		return false
@@ -757,6 +759,25 @@ func test_setget_nested() -> bool:
 		printerr("Dict 'c' != '%s'" % dict_val)
 		return false
 	
+	# -- Set with nested creation -- 
+	
+	const DEEP_PATH = "a/deep/deeper/deepest"
+	
+	if not GDTUtils.set_nested(dict, DEEP_PATH, "hi"):
+		printerr("set_nested() should return true for deep path")
+		return  false
+	
+	if not GDTUtils.has_nested(dict, DEEP_PATH):
+		printerr("Nested creation failed for: %s: %s" % [DEEP_PATH, dict])
+		return false
+	
+	var deep_val = GDTUtils.get_nested(dict, DEEP_PATH)
+	
+	if deep_val != "hi":
+		printerr("Deep path mismatch '%s' != 'hi'" % deep_val)
+		return false
+	
+	# -- Erase --
 	if not GDTUtils.erase_nested(dict, "a/b"):
 		printerr("erase_nested() should return true")
 		return false
@@ -765,6 +786,7 @@ func test_setget_nested() -> bool:
 		printerr("erase_nested() failed at deleting the path")
 		return false
 	
+	# -- Objects --
 	var lbl = Label.new()
 	var lbl_settings = LabelSettings.new()
 	created_nodes.append(lbl)
