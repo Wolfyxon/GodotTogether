@@ -1541,7 +1541,8 @@ func test_dict_encryption() -> bool:
 		}
 	}
 	
-	var key = main.crypto.core.generate_rsa(1024)
+	var crypto = Crypto.new()
+	var key = crypto.generate_rsa(1024)
 	var encrypted = main.crypto.encrypt_dict(key, dict)
 	
 	if not encrypted:
@@ -1558,6 +1559,41 @@ func test_dict_encryption() -> bool:
 	
 	if diff:
 		printerr("Mismatch. %s\n%s" % [dict, decrypted])
+		return false
+	
+	return true
+
+func test_data_encryption() -> bool:
+	var crypto = Crypto.new()
+	var key = crypto.generate_rsa(1024)
+	
+	var data = GDTJoinData.new()
+	data.password = "a" # keep it short
+	
+	var encrypted_dict = data.to_dict_encrypted(main.crypto, key)
+	
+	if not encrypted_dict:
+		printerr("Encryption failed")
+		return false
+	
+	if not encrypted_dict[GDTEncodableData.ENCRYPTED_CHUNKS_KEY]:
+		printerr("Missing encrypted chunks")
+		return false
+	
+	var decrypted_dict = data.decrypt_dict(main.crypto, key, encrypted_dict)
+	
+	if not decrypted_dict:
+		printerr("Decryption failed")
+		return false
+	
+	var decrypted_data = GDTJoinData.from_dict(decrypted_dict)
+	
+	if not decrypted_data:
+		printerr("Failed to parse decrypted data")
+		return false
+	
+	if decrypted_data.password != data.password:
+		printerr("Password mismatch '%s' != '%s'" % [decrypted_data.password, data.password])
 		return false
 	
 	return true

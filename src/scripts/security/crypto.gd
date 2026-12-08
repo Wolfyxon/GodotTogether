@@ -3,10 +3,11 @@ extends GDTComponent
 class_name GDTCrypto
 
 const KEY_SIZE = 4096
-const CHUNK_SIZE = 256
+const CHUNK_SIZE = 128
 
-var core: Crypto = Crypto.new()
 var own_key: CryptoKey = null
+
+# NOTE: Reusing a Crypto object seems to cause more performance issues
 
 func _ready() -> void:
 	rotate_global_seed()
@@ -16,7 +17,7 @@ func reset() -> void:
 	own_key = null
 
 func generate_key() -> void:
-	own_key = core.generate_rsa(KEY_SIZE)
+	own_key = Crypto.new().generate_rsa(KEY_SIZE)
 	
 	if not own_key:
 		GDTUtils.printerr_stack("Failed to geneate RSA%s key" % KEY_SIZE)
@@ -46,10 +47,10 @@ func constant_time_compare_str(trusted_str: String, received_str: String) -> boo
 	var trusted_buf = trusted_str.to_utf8_buffer()
 	var received_buf = received_str.to_utf8_buffer()
 	
-	return core.constant_time_compare(trusted_buf, received_buf)
+	return Crypto.new().constant_time_compare(trusted_buf, received_buf)
 
 func rotate_global_seed() -> void:
-	var arr = core.generate_random_bytes(int(32.0 / 8.0)).to_int32_array()
+	var arr = Crypto.new().generate_random_bytes(int(32.0 / 8.0)).to_int32_array()
 	
 	if arr.size() != 1:
 		GDTUtils.printerr_stack("int array size %s != 1" % arr.size())
@@ -72,10 +73,11 @@ func encrypt_dict(key: CryptoKey, dict: Dictionary) -> Array:
 		return []
 	
 	var chunk_count = max(buf.size() / CHUNK_SIZE, 1)
+	var crypto = Crypto.new()
 	
 	for i in chunk_count:
 		var slice = buf.slice(i * CHUNK_SIZE, i * CHUNK_SIZE + CHUNK_SIZE)
-		var chunk = core.encrypt(key, slice)
+		var chunk = crypto.encrypt(key, slice)
 		
 		chunks.append(chunk)
 	
@@ -87,9 +89,10 @@ func decrypt_dict(key: CryptoKey, chunks: Array) -> Dictionary:
 		return {}
 	
 	var json_buf: PackedByteArray = []
+	var crypto = Crypto.new()
 	
 	for chunk in chunks:
-		var decrypted = core.decrypt(key, chunk)
+		var decrypted = crypto.decrypt(key, chunk)
 		
 		if not decrypted:
 			return {}
