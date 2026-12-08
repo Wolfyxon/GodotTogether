@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Godot
+      run: sudo apt install -y godot
+  
+    - name: Ensure Godot works
+      run: godot --version
+
+    - name: Setup project
+      run: cd .. && mkdir -r project/addons && touch project/project.godot
+
+    - name: Install plugin
+      run: cd .. && mv GodotTogether project/addons
+    
+    - name: Run tests
+      run: cd .. && make test
+  
