@@ -310,6 +310,21 @@ func _c2s_receive_join_data(data_dict: Dictionary) -> void:
 	
 	user.got_ping()
 	
+	if not data_dict:
+		GDTUtils.printerr_stack("Empty join data from %s" % id)
+		user.kick(GDTUser.DisconnectReason.INVALID)
+		return
+		
+	if GDTEncodableData.is_dict_encrypted(data_dict):
+		var decrypted = GDTEncodableData.decrypt_dict(main.crypto, main.crypto.get_server_key(), data_dict)
+		
+		if not decrypted:
+			GDTUtils.printerr_stack("Failed to decrypt join data from %s" % id)
+			user.kick(GDTUser.DisconnectReason.INVALID)
+			return
+		
+		data_dict = decrypted
+	
 	var data = GDTJoinData.from_dict(data_dict)
 	
 	if not data:

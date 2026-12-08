@@ -255,7 +255,17 @@ func send_join_data(obj: GDTJoinData = null) -> void:
 		GDTUtils.printerr_stack("Join data is null")
 		return
 	
-	var dict = obj.to_dict()
+	var dict = {}
+	
+	if main.ENABLE_ENCRYPTION:
+		dict = obj.to_dict_encrypted(main.crypto, main.crypto.get_server_key())
+	else:
+		dict = obj.to_dict()
+	
+	if not dict:
+		GDTUtils.printerr_stack("Attempt to send empty join data")
+		leave_with_error(GDTUser.DisconnectReason.INVALID)
+		return
 	
 	print("Sending join data")
 	main.server._c2s_receive_join_data.rpc_id(1, dict)
