@@ -1586,7 +1586,7 @@ func test_data_encryption() -> bool:
 		printerr("Missing encrypted chunks")
 		return false
 	
-	var decrypted_dict = data.decrypt_dict(main.crypto, key, encrypted_dict)
+	var decrypted_dict = GDTEncodableData.decrypt_dict(main.crypto, key, encrypted_dict)
 	
 	if not decrypted_dict:
 		printerr("Decryption failed")
