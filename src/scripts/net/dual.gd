@@ -380,6 +380,8 @@ func update_3d_avatar(position: Vector3, rotation: Vector3) -> void:
 	if position == Vector3.ZERO and rotation == Vector3.ZERO: return
 	
 	var user = get_calling_user()
+	if not user: return
+	
 	user.position_3d = position
 	user.rotation_3d = rotation
 
