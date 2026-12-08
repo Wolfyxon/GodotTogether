@@ -2,8 +2,8 @@
 extends GDTComponent
 class_name GDTCrypto
 
-const KEY_SIZE = 4096
-const CHUNK_SIZE = 128
+const KEY_SIZE: int = 4096
+const CHUNK_SIZE: int = 128
 
 var own_key: CryptoKey = null
 
@@ -72,7 +72,9 @@ func encrypt_dict(key: CryptoKey, dict: Dictionary) -> Array:
 		GDTUtils.printerr_stack("Buffer is empty")
 		return []
 	
-	var chunk_count = max(buf.size() / CHUNK_SIZE, 1)
+	
+	var chunk_count = max(ceil(float(buf.size()) / CHUNK_SIZE), 1)
+	
 	var crypto = Crypto.new()
 	
 	for i in chunk_count:
@@ -106,6 +108,10 @@ func decrypt_dict(key: CryptoKey, chunks: Array) -> Dictionary:
 		return {}
 		
 	var res = JSON.parse_string(json)
+	
+	if not res:
+		GDTUtils.printerr_stack("Failed to parse decrypted JSON: %s" % json)
+		return {}
 	
 	if typeof(res) != TYPE_DICTIONARY:
 		GDTUtils.printerr_stack("Got invalid type %s" % typeof(res))
