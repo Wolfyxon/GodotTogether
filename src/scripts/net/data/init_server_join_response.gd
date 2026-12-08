@@ -1,12 +1,14 @@
 extends GDTEncodableData
 class_name GDTInitServerJoinResponse
 
+var timestamp: int = 0
 var public_key_str: String = ""
 
 var _public_key: CryptoKey = null
 
 func get_encodable_fields() -> Array:
 	return [
+		"timestamp",
 		"public_key_str"
 	]
 
@@ -34,6 +36,7 @@ func get_public_key() -> CryptoKey:
 static func create(main: GodotTogether) -> GDTInitServerJoinResponse:
 	var res = GDTInitServerJoinResponse.new()
 	
+	res.timestamp = Time.get_unix_time_from_system()
 	res.public_key_str = main.crypto.get_public_key_string()
 	
 	return res

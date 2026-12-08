@@ -355,9 +355,19 @@ func _c2s_receive_join_data(data_dict: Dictionary) -> void:
 		user.kick(GDTUser.DisconnectReason.SERVER_OUTDATED)
 		return
 	
-	if rpc_checksum != data.rpc_checksum:
+	if data.rpc_checksum != rpc_checksum:
 		printerr("RPC checksum mismatch. %s != %s" % [data.rpc_checksum, rpc_checksum])
 		user.kick(GDTUser.DisconnectReason.RPC_CHECKSUM_MISMATCH)
+		return
+	
+	if data.id != id: # Possible replay attack or sending data from a previous session
+		printerr("ID mismatch from %s. Got: %s" % [id, data.id])
+		user.kick(GDTUser.DisconnectReason.INVALID)
+		return
+	
+	if Time.get_unix_time_from_system() > data.expires:
+		printerr("Expired session from %s" % id)
+		user.kick(GDTUser.DisconnectReason.EXPIRED)
 		return
 	
 	if main.connection_method == GodotTogether.ConnectionMethod.STEAM:

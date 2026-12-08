@@ -7,6 +7,8 @@ var password: String
 var engine_version: String = ""
 var protocol_version := GodotTogether.PROTOCOL_VERSION
 var rpc_checksum := -1
+var expires := 0
+var id := 0
 
 func _init() -> void:
 	engine_version = GDTUtils.get_engine_version_str()
@@ -17,7 +19,9 @@ func get_encodable_fields() -> Array:
 		"password",
 		"engine_version",
 		"protocol_version",
-		"rpc_checksum"
+		"rpc_checksum",
+		"expires",
+		"id"
 	]
 
 static func from_dict(dict: Dictionary) -> GDTJoinData:

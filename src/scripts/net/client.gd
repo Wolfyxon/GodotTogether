@@ -144,6 +144,7 @@ func _handle_connecting() -> void:
 	var timeout = start + get_timeout_seconds()
 
 	last_received_ping = Time.get_unix_time_from_system()
+	
 	current_join_data.rpc_checksum = main.get_global_rpc_checksum()
 	
 	while (status == -1 or status != success) and Time.get_unix_time_from_system() < timeout and not connection_cancelled:
@@ -258,6 +259,9 @@ func send_join_data(obj: GDTJoinData = null) -> void:
 	if not init_server_data:
 		GDTUtils.printerr_stack("Attempt to send join data when init server data is null")
 		return
+	
+	obj.id = multiplayer.get_unique_id()
+	obj.expires = init_server_data.timestamp + 10 * 1000
 	
 	var dict = {}
 	
