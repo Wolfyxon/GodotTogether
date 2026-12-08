@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b8tqo5inh7rj1" path="res://addons/GodotTogether/src/img/copy.svg" id="7_m2sb3"]
 [ext_resource type="Script" uid="uid://2uditk4px1x2" path="res://addons/GodotTogether/src/scenes/GUI/dev/steam.gd" id="10_51x1g"]
 [ext_resource type="Script" uid="uid://b2og2jjnxise3" path="res://addons/GodotTogether/src/scenes/GUI/dev/errors.gd" id="10_udkrs"]
+[ext_resource type="Script" uid="uid://uasebdvhv56" path="res://addons/GodotTogether/src/scenes/GUI/dev/security.gd" id="10_wlqda"]
 
 [sub_resource type="GDScriptSyntaxHighlighter" id="GDScriptSyntaxHighlighter_usb8t"]
 
@@ -41,10 +42,10 @@ theme = ExtResource("1_o4f5c")
 script = ExtResource("1_2xnq5")
 
 [node name="main" type="VBoxContainer" parent="." unique_id=1379330167]
-offset_left = 25.0
-offset_top = 25.0
-offset_right = 825.0
-offset_bottom = 775.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 838.0
+offset_bottom = 788.0
 
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
@@ -260,9 +261,11 @@ text = "Print files included in scanning"
 
 [node name="inspector" type="FoldableContainer" parent="main/scroll/vbox" unique_id=138168918]
 layout_mode = 2
+folded = true
 title = "Editor inspector"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/inspector" unique_id=1122064923]
+visible = false
 layout_mode = 2
 script = ExtResource("4_37caa")
 
@@ -548,6 +551,24 @@ text = "Is dev (source code) version: error"
 layout_mode = 2
 text = "Supports disk space check: error"
 
+[node name="security" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1217932342]
+layout_mode = 2
+title = "Security"
+
+[node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/security" unique_id=701493536]
+layout_mode = 2
+script = ExtResource("10_wlqda")
+
+[node name="lblServerKey" type="Label" parent="main/scroll/vbox/security/vbox" unique_id=873892924]
+layout_mode = 2
+text = "Server public key:"
+
+[node name="serverKey" type="TextEdit" parent="main/scroll/vbox/security/vbox" unique_id=1116369605]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+placeholder_text = "None..."
+editable = false
+
 [node name="errors" type="FoldableContainer" parent="main/scroll/vbox" unique_id=735572529]
 layout_mode = 2
 folded = true
@@ -734,6 +755,7 @@ icon = ExtResource("2_qe0lv")
 [connection signal="pressed" from="main/scroll/vbox/tests/vbox/btnTestChunkToolScript" to="." method="_on_btn_test_chunk_tool_script_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/tests/vbox/btnDeath" to="." method="_on_btn_death_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/tests/vbox/btnCaret" to="." method="_on_btn_caret_pressed"]
+[connection signal="visibility_changed" from="main/scroll/vbox/security/vbox" to="main/scroll/vbox/security/vbox" method="_on_visibility_changed"]
 [connection signal="visibility_changed" from="main/scroll/vbox/steam/vbox" to="main/scroll/vbox/steam/vbox" method="_on_visibility_changed"]
 [connection signal="pressed" from="main/scroll/vbox/steam/vbox/btnStart" to="main/scroll/vbox/steam/vbox" method="_on_btn_start_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/steam/vbox/btnDownloadInstall" to="main/scroll/vbox/steam/vbox" method="_on_btn_download_install_pressed"]

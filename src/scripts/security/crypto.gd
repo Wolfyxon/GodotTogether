@@ -26,7 +26,7 @@ func get_public_key_string() -> String:
 	
 	return own_key.save_to_string(true)
 
-func get_server_public_key() -> CryptoKey:
+func get_server_key() -> CryptoKey:
 	if not main:
 		return
 		

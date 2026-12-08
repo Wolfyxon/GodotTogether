@@ -26,6 +26,7 @@ const MIN_DISK_SPACE = 1024 * 1024 * 500 + 1 # 500 MB
 
 const ENABLE_MULTIPLAYER_OVERRIDE = true
 const ENABLE_CUSTOM_LOGGER = true
+const ENABLE_ENCRYPTION = true
 
 const TARGET_PLUGIN_PATH = "res://addons/GodotTogether" 
 const _META_LOCK_NAME = "gdt_lock"
@@ -470,7 +471,9 @@ func prepare_session() -> void:
 	crypto.reset()
 	file_sync.reset()
 	EditorInterface.save_all_scenes()
-	crypto.generate_key()
+	
+	if ENABLE_ENCRYPTION:
+		crypto.generate_key()
 
 func get_gui() -> GodotTogetherGUI:
 	return gui
