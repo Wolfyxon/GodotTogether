@@ -26,11 +26,11 @@ jobs:
       run: mkdir -p ../plugin && mv * ../plugin
 
     - name: Setup project
-      run: touch project.godot && mkdir addons/GodotTogether
+      run: touch project.godot && mkdir -p addons/GodotTogether
 
     - name: Install plugin
       run: ../plugin/* addons/GodotTogether
 
     - name: Run tests
-      run: cd .. && make test
+      run: make test
   
