@@ -23,7 +23,7 @@ jobs:
       run: godot --version
 
     - name: Temporarily move plugin out
-      run: mkdir -p /tmp/plugin && mv * /tmp/plugin
+      run: shopt -s dotglob && mkdir -p /tmp/plugin && mv * /tmp/plugin
 
     - name: Setup project
       run: touch project.godot && mkdir -p addons/GodotTogether
