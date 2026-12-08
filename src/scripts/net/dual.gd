@@ -333,7 +333,6 @@ func broadcast_avatars() -> void:
 		var mouse_pos = viewport_2d.get_mouse_position()
 		update_2d_avatar.rpc(mouse_pos)
 
-@rpc("authority", "call_remote", "reliable")
 func create_avatar_3d(user: GDTUser) -> GDTAvatar3D:
 	var avatar = avatar_3d_scene.instantiate()
 	
@@ -349,7 +348,6 @@ func create_avatar_3d(user: GDTUser) -> GDTAvatar3D:
 	
 	return avatar
 
-@rpc("authority", "call_remote", "reliable")
 func create_avatar_2d(user: GDTUser) -> GDTAvatar2D:
 	var avatar = avatar_2d_scene.instantiate()
 	
