@@ -13,6 +13,9 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Refresh apt
+      run: sudo apt-get update
+
     - name: Install Godot
       run: sudo apt install -y godot
   
