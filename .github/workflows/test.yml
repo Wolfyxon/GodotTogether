@@ -26,7 +26,7 @@ jobs:
       run: godot --version
 
     - name: Setup project
-      run: cd .. && mkdir -r project/addons && touch project/project.godot
+      run: cd .. && mkdir -p project/addons && touch project/project.godot
 
     - name: Install plugin
       run: cd .. && mv GodotTogether project/addons
