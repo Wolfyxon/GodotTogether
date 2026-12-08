@@ -6,7 +6,7 @@ class_name GDTCrypto
 # Don't freak out.
 
 const KEY_SIZE: int = 2048
-const CHUNK_SIZE: int = 128
+const CHUNK_SIZE: int = 64
 
 var own_key: CryptoKey = null
 
@@ -95,14 +95,16 @@ func encrypt_dict(key: CryptoKey, dict: Dictionary) -> Array:
 		GDTUtils.printerr_stack("Buffer is empty")
 		return []
 	
-	
 	var chunk_count = max(ceil(float(buf.size()) / CHUNK_SIZE), 1)
-	
 	var crypto = Crypto.new()
 	
 	for i in chunk_count:
 		var slice = buf.slice(i * CHUNK_SIZE, i * CHUNK_SIZE + CHUNK_SIZE)
 		var chunk = crypto.encrypt(key, slice)
+		
+		if not chunk:
+			GDTUtils.printerr_stack("Failed to encrypt chunk")
+			return []
 		
 		chunks.append(chunk)
 	
