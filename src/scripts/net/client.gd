@@ -87,6 +87,14 @@ func _connected() -> void:
 		
 		print("Waiting for peer activity complete")
 	
+	while current_id == connection_id and not connection_is_ack and is_active():
+		await tree.process_frame
+	
+	if current_id != connection_id:
+		return
+	if not is_active():
+		return
+	
 	send_join_data()
 
 func _disconnected() -> void:
