@@ -172,9 +172,6 @@ static func set_nested(
 		
 		current = current[level]
 	
-	if not current:
-		return false
-	
 	if not levels[-1]:
 		return false
 	
