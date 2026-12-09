@@ -5,6 +5,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_2yir3"]
 font_names = PackedStringArray("Sans-Serif", "Serif", "Monospace")
+subpixel_positioning = 0
 multichannel_signed_distance_field = true
 
 [sub_resource type="LabelSettings" id="LabelSettings_8nie3"]
@@ -15,6 +16,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="SystemFont" id="SystemFont_8nie3"]
 font_names = PackedStringArray("Sans-Serif", "Serif", "Monospace")
+subpixel_positioning = 0
 multichannel_signed_distance_field = true
 
 [sub_resource type="LabelSettings" id="LabelSettings_2yir3"]
@@ -23,7 +25,7 @@ font_size = 15
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
-[node name="Avatar2D" type="Control" unique_id=1395508630]
+[node name="Avatar2D2" type="Control" unique_id=1395508630]
 z_index = 4096
 layout_mode = 3
 anchors_preset = 15
@@ -64,6 +66,7 @@ text = "Username"
 label_settings = SubResource("LabelSettings_8nie3")
 
 [node name="class" type="Label" parent="txt" unique_id=1137606886]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
