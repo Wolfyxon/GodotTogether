@@ -124,7 +124,7 @@ func is_running() -> bool:
 	return current_runs > 0
 	
 func wait_for_finish(timeout := 10) -> void:
-	var tree = get_tree()
+	var tree = GDTUtils.get_tree()
 	var start = Time.get_unix_time_from_system()
 	
 	if not tree:

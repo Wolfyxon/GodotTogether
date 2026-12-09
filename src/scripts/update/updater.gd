@@ -45,6 +45,8 @@ var latest_result: GDTUpdateCheckResult = null
 func _ready() -> void:
 	add_child(http)
 	report_ready()
+	
+	conditional_check()
 
 func get_key() -> CryptoKey:
 	if _release_key:
@@ -223,6 +225,8 @@ func _check_from_api() -> GDTUpdateCheckResult:
 		printerr("Unable to check for updates: main is null")
 		return
 	
+	await main.tests.wait_for_finish()
+	
 	print("[GodotTogether] Checking for updates...")
 	
 	main.get_settings().set_setting(
@@ -242,6 +246,8 @@ func _check_from_api() -> GDTUpdateCheckResult:
 	var code: int = params[1]
 	var body_buf: PackedByteArray = params[3]
 	var body_str = body_buf.get_string_from_utf8()
+	
+	await main.tests.wait_for_finish()
 	
 	if code == 0:
 		return GDTUpdateCheckResult.err("No internet connection")

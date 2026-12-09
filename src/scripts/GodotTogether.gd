@@ -116,14 +116,10 @@ func _enter_tree() -> void:
 	GDTSceneWarning.new(self).add(CONTAINER_CANVAS_EDITOR_MENU)
 	GDTSceneWarning.new(self).add(CONTAINER_SPATIAL_EDITOR_MENU)
 	
-	updater.conditional_check()
-	
 	post_check_components()
 	
 	if is_test_mode:
-		while tests.current_runs != 0:
-			await get_tree().process_frame
-		
+		await tests.wait_for_finish()
 		var code = 0
 		
 		if tests.fail_count != 0:
