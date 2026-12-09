@@ -6,6 +6,13 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nfqxi"]
 shader = ExtResource("1_nfqxi")
 
+[sub_resource type="SystemFont" id="SystemFont_vf330"]
+font_names = PackedStringArray("Sans-Serif")
+subpixel_positioning = 0
+multichannel_signed_distance_field = true
+msdf_pixel_range = 8
+msdf_size = 512
+
 [node name="UserCaret" type="Node2D" unique_id=828342245]
 script = ExtResource("1_56dfi")
 
@@ -34,6 +41,7 @@ offset_top = -1.5
 offset_right = 48.0
 offset_bottom = 2.5
 grow_vertical = 2
+theme_override_fonts/font = SubResource("SystemFont_vf330")
 theme_override_font_sizes/font_size = 11
 text = "Error"
 vertical_alignment = 2
