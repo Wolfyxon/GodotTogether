@@ -6,6 +6,8 @@ A plugin for real-time collaboration over the network for Godot Engine.
 [Report bugs](https://github.com/wolfyxon/godotTogether/issues/) |
 [Feature TODO list](https://github.com/wolfyxon/godotTogether/issues/1)
 
+![](.github/media/3d.gif)
+
 > [!CAUTION]
 > This plugin **may allow** for **remote code execution** or **someone could put malware in your game**.  
 > Make sure to **never collaborate** with **people you don't FULLY trust** and do not disable tool script sanitization unless you know what you're doing!
