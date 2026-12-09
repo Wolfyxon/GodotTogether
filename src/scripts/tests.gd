@@ -120,6 +120,20 @@ func reset() -> void:
 	fail_count = 0
 	test_times.clear()
 
+func is_running() -> bool:
+	return current_runs > 0
+	
+func wait_for_finish(timeout := 10) -> void:
+	var tree = get_tree()
+	var start = Time.get_unix_time_from_system()
+	
+	if not tree:
+		GDTUtils.printerr_stack("Cannot wait outside of tree")
+		return
+		
+	while is_running() and Time.get_unix_time_from_system() < start + timeout:
+		await tree.process_frame
+
 func get_by_slowest() -> Array:
 	var tests = test_times.keys()
 	
