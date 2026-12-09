@@ -4,7 +4,6 @@ A plugin for real-time collaboration over the network for Godot Engine.
 [Wiki & help](https://github.com/Wolfyxon/GodotTogether/wiki/) |
 [Troubleshooting](https://github.com/Wolfyxon/GodotTogether/wiki/Troubleshooting) |
 [Report bugs](https://github.com/wolfyxon/godotTogether/issues/) |
-[Feature TODO list](https://github.com/wolfyxon/godotTogether/issues/1)
 
 ![3D editing](.github/media/3d.gif)
 ![Script editing](.github/media/script.gif)
@@ -17,15 +16,13 @@ A plugin for real-time collaboration over the network for Godot Engine.
 > **always make backups** or/and **use version control** like **git**.
 
 ## Features
-- Node property and type sync
-- Tree changes (node add, remove, reparent)
-- File sync
-- Basic security via password, manual user approval and kicking
-- 2D and 3D Avatars showing where each user is on the scene
-- Optional auto updater (always asks for consent before installing and can be completely turned off)
-- Can make you a sandwich
-
-All sync features listed above happen constantly in real time!
+- **Full node sync**: you can edit, add, remove, rename, reorder, reparent and change the type of any node you wish, and others will see it immediately!
+- **2D and 3D support**: the type of a ndoe doesn't matter, it will be synced
+- **Script sync**: you can freely editing scripts together at the same time without any conflicts
+- **Full file sync**: the files in your project are synced in real time
+- **Security**: your session can be protected with a password or manual approval and users can be kicked.
+- **Optional auto update**: if enabled, the plugin will check for updates and then ask for your permission to install them
+- **Can make you a sandwich!**
 
 ## Installation
 First create a folder called `addons` in your project's directory.
@@ -50,16 +47,3 @@ yourProject
 4. Enable **Godot Together**
 
 You're now good to go!
-
-## Testing
-To run unit tests, enable the plugin,
-go to **settings** (inside the plugin) and use **run unit tests now** or **run unit tests on start**.
-
-You will see results in the output console.
-
-### Writing tests
-To create a test:
-1. Go to `src/scripts/tests.gd`.
-2. Create a function called `test_your_test_name` and typehint its return value as `bool`
-3. Return `true` or `false` based on if the test failed or succeeded, and use `printerr` to explain details of the error
-4. Your test should now run
