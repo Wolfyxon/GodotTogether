@@ -1364,6 +1364,9 @@ func get_node_data(node: Node) -> Dictionary:
 	}
 
 func unobserve_node(node: Node) -> void:
+	if not node: return
+	if node.is_queued_for_deletion(): return
+	
 	node_data_dict.erase(node)
 	supressed_nodes.erase(node)
 
