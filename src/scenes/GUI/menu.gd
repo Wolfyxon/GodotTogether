@@ -99,6 +99,9 @@ func _query_update() -> void:
 
 func _host() -> void:
 	if not main: return
+	
+	if not await pre_check_host():
+		return
 
 	set_session_init_cover("Starting server...")
 	
@@ -198,6 +201,9 @@ func _join_enet() -> void:
 		gui.alert("Enter a valid IP address or domain.", "Invalid address")
 		return
 	
+	if not await pre_check_join():
+		return
+	
 	_prepare_connection()
 	
 	set_session_init_cover("Trying to connect...")
@@ -250,6 +256,9 @@ func _join_enet() -> void:
 	_handle_connecting()
 
 func join_steam(lobby_id: int) -> void:
+	if not await pre_check_join():
+		return
+	
 	set_session_init_cover("Joining lobby via Steam...")
 	
 	_prepare_connection()
@@ -276,7 +285,7 @@ func join_steam(lobby_id: int) -> void:
 	
 	_handle_connecting()
 
-func _host_steam() -> void:
+func _host_steam() -> void:	
 	var max_clients = host_settings.max_users_input.value
 	
 	set_session_init_cover("Connecting to Steam...")
@@ -399,6 +408,40 @@ func setup_connection_method() -> bool:
 		return false
 		
 	set_session_init_cover()
+	return true
+
+func pre_check_join() -> bool:
+	if not main.get_settings().get_setting("seen/join_warning"):
+		if not await gui.confirm(GDTUtils.join([
+			"Make sure you trust the person you're joining!",
+			"Their project can contain malware.",
+			"",
+			"Also your current project will be OVERWRITTEN!",
+			"",
+			"Continue?",
+			"(you will not see this message again)"
+		], "\n")):
+			return false
+			
+		main.get_settings().set_setting("seen/join_warning", true)
+	
+	return true
+
+func pre_check_host() -> bool:
+	if not main.get_settings().get_setting("seen/host_warning"):
+		if not await gui.confirm(GDTUtils.join([
+			"Make sure you only let trusted people join!",
+			"They can ruin everything or put malware in your project!",
+			"",
+			"Also make sure to make a backup and store it outside of the project files.",
+			"",
+			"Continue?",
+			"(you will not see this message again)"
+		], "\n")):
+			return false
+			
+		main.get_settings().set_setting("seen/host_warning", true)
+	
 	return true
 
 func visuals_available() -> bool:

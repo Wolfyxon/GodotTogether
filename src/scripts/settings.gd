@@ -90,7 +90,9 @@ const _DEFAULT_DATA = {
 		"show_inspector_on_select_while_in_user_dock": true,
 	},
 	"seen" : {
-		"disclaimer": false
+		"disclaimer": false,
+		"host_warning": false,
+		"join_warning": false
 	}
 }
 
