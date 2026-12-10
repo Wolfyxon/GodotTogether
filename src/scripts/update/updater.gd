@@ -125,6 +125,7 @@ func conditional_check() -> GDTUpdateCheckResult:
 	if not settings.get_setting("update/auto_check_enabled"):
 		return
 	
+	await settings.wait_for_load()
 	await main.tests.wait_for_finish()
 	
 	if is_time_to_check():

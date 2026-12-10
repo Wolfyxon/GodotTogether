@@ -103,7 +103,9 @@ const RENAME_MAP := {
 
 var data := {}
 var is_unsaved := false
+var is_loaded := false
 var have_changed := false
+
 var error_message := ""
 var error_line := 0
 
@@ -193,12 +195,22 @@ func get_data_for_save() -> Dictionary:
 	
 	return dict
 
+func _loaded() -> void:
+	is_loaded = true
+
+func wait_for_load() -> void:
+	var tree = GDTUtils.get_tree()
+	
+	while not is_loaded:
+		await tree.process_frame
+
 func load_settings() -> bool:
 	error_message = ""
 	error_line = 0
 	
 	if not settings_exist():
 		load_default()
+		_loaded()
 		return true
 	
 	var f = FileAccess.open(FILE_PATH, FileAccess.READ)
@@ -216,6 +228,7 @@ func load_settings() -> bool:
 		error_message = json.get_error_message()
 		error_line = json.get_error_line()
 		load_default()
+		_loaded()
 		return false
 	
 	var parsed = json.data
@@ -234,6 +247,7 @@ func load_settings() -> bool:
 	
 	settings_changed.emit()
 	update_mutex.unlock()
+	_loaded()
 	
 	return true
 
