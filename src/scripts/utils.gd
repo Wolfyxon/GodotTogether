@@ -484,4 +484,4 @@ static func printerr_stack(message) -> void:
 	var stack_lines = get_stack_lines()
 	stack_lines.remove_at(0)
 	
-	printerr(message, "\n-- Traceback: --\n", GDTUtils.join(stack_lines, "\n"), "\n-----------")
+	printerr(message, "\n-- Traceback: --\n", GDTUtils.join(stack_lines, "\n"), "\n----------------")
