@@ -153,6 +153,8 @@ static func remove_dir_recursive(path: String, ignore := []) -> void:
 	if not dir:
 		printerr("Unable to delete %s: %s" % [path, error_string(DirAccess.get_open_error())])
 		return
+
+	dir.include_hidden = true
 	
 	for file in dir.get_files():
 		if file in ignore: 
@@ -164,6 +166,6 @@ static func remove_dir_recursive(path: String, ignore := []) -> void:
 		if sub_dir in ignore:
 			continue
 		
-		remove_dir_recursive(path + "/" + sub_dir)
+		remove_dir_recursive(path + "/" + sub_dir, ignore)
 	
 	dir.remove(".")
