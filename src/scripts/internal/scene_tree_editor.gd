@@ -108,6 +108,23 @@ func load_tree(root_node: Node, tree_root: TreeItem = null) -> void:
 		var item = tree_root.create_child()
 		load_tree(i, item)
 
+# editor/scene/scene_tree_editor.cpp line 1378
+# commit: 52535d7ab25322f0c8e19d59c4f39913ea9f297c
+func reload_tree() -> void:
+	var tree_root = get_tree_control().get_root()
+	if not tree_root: return
+	
+	clear_tree(tree_root)
+	
+	var scene_root = EditorInterface.get_edited_scene_root()
+	if not scene_root: return
+	
+	var proc_node = Node.new()
+	scene_root.add_child(proc_node)
+	proc_node.process_mode = Node.PROCESS_MODE_DISABLED
+	
+	proc_node.queue_free()
+	
 func clear_tree(tree: TreeItem) -> void:
 	for i in tree.get_children():
 		tree.remove_child(i)

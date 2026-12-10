@@ -36,3 +36,6 @@ func _on_btn_load_tree_pressed() -> void:
 
 func _on_btn_classes_pressed() -> void:
 	GDTDebug.dump_node_classes()
+
+func _on_btn_reload_tree_pressed() -> void:
+	main.get_gui().scene_tree_editor.reload_tree()
