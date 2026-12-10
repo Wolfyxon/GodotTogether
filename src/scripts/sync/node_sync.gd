@@ -668,7 +668,11 @@ func _node_child_entered_tree(child: Node, parent: Node) -> void:
 	
 	child.owner = scene # Godot isn't fast enough
 	
-	observe_node(child)
+	var node_data = observe_node(child)
+	
+	if not node_data:
+		GDTUtils.printerr_stack("Failed to observe new node: %s" % child)
+		return
 	
 	var prop_dict = get_property_dict(child)
 	var parent_path = scene.get_path_to(parent)
@@ -1034,6 +1038,13 @@ func add_node(
 		return
 	
 	if not GDTValidator.validate_existing_file_path(scene_path):
+		return
+	
+	if not property_dict:
+		GDTUtils.printerr_stack(
+			"Empty property dict for new %s in %s %s" % 
+			[node_class, parent_path, scene_path]
+		)
 		return
 	
 	var scene = GDTUtils.get_loaded_scene_root(scene_path)
