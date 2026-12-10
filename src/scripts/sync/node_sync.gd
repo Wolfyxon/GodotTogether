@@ -2217,9 +2217,6 @@ static func is_user_node(node: Node) -> bool:
 		if not node in parent.get_children():
 			return false
 		
-		if not parent.find_child(node.name, false):
-			return false
-		
 		if parent is GraphEdit and node.name == "_connection_layer":
 			return false
 	
