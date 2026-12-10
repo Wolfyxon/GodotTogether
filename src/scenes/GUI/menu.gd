@@ -94,6 +94,12 @@ func _update_available(update: GDTUpdateCheckResult) -> void:
 	update_btn.pressed.connect(_query_update)
 	
 func _query_update() -> void:
+	var alert = main.gui.alert("Ensuring this is the latest update...")
+	await main.updater.check()
+	
+	if alert and not alert.is_queued_for_deletion():
+		alert.queue_free()
+	
 	if await gui.confirm("Download and install the latest update?"):
 		main.updater.begin_update()
 
