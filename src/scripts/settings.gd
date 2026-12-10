@@ -319,6 +319,12 @@ func set_setting(path: String, value) -> void:
 	have_changed = true
 	
 	GDTUtils.set_nested(data, path, value)
+	
+	var res = get_setting(path)
+	
+	if res != value:
+		GDTUtils.printerr_stack("Failed to set setting '%s'" % [path])
+	
 	settings_changed.emit()
 	
 	update_mutex.unlock()
