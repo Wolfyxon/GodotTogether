@@ -17,7 +17,7 @@ A plugin for real-time collaboration over the network for Godot Engine.
 
 ## Features
 - **Full node sync**: you can edit, add, remove, rename, reorder, reparent and change the type of any node you wish, and others will see it immediately!
-- **2D and 3D support**: the type of a ndoe doesn't matter, it will be synced
+- **2D and 3D support**: the type of a node doesn't matter, it will be synced
 - **Script sync**: you can freely editing scripts together at the same time without any conflicts
 - **Full file sync**: the files in your project are synced in real time
 - **Security**: your session can be protected with a password or manual approval and users can be kicked.
