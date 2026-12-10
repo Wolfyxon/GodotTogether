@@ -216,7 +216,8 @@ func check() -> GDTUpdateCheckResult:
 	if not res or res.type == GDTUpdateCheckResult.ResultType.RunningLatest:
 		print("[GodotTogether] No updates available")
 	
-	main.get_settings().store_update_cache(latest_result)
+	if not res.is_err():
+		main.get_settings().store_update_cache(latest_result)
 	
 	return res
 
