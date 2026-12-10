@@ -648,14 +648,15 @@ func _node_child_entered_tree(child: Node, parent: Node) -> void:
 	# Do not check it here
 	if not can_sync_nodes(): return
 	if not is_node_valid(parent): return
-	if not is_user_node(child): return
+	
+	if not is_user_node(child): 
+		if is_change_logging_enabled():
+			print("Non-user node added: %s to %s" % [child, parent])
+		
+		return
 	
 	if not is_node_observed(parent): return
 	if is_node_observed(child): return
-	
-	# Check if node is internal (like _h_scroll in ScrollContainer)
-	if not child in parent.get_children():
-		return
 	
 	var scene = GDTUtils.get_node_scene(parent)
 	if not scene: return
@@ -2213,6 +2214,9 @@ static func is_user_node(node: Node) -> bool:
 		return true
 	
 	if parent and not parent.is_queued_for_deletion():
+		if not node in parent.get_children():
+			return false
+		
 		if not parent.find_child(node.name, false):
 			return false
 		
