@@ -38,11 +38,12 @@ script = ExtResource("1_sptkx")
 
 [node name="cursor" type="TextureRect" parent="." unique_id=469316447]
 layout_mode = 0
-offset_right = 39.0
-offset_bottom = 50.699997
+anchor_right = 0.03046875
+anchor_bottom = 0.07041666
 mouse_filter = 2
 texture = ExtResource("2_8nie3")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="txt" type="VBoxContainer" parent="." unique_id=808653309]
 layout_mode = 1
