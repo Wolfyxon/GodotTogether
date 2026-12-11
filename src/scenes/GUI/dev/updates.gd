@@ -9,6 +9,9 @@ const SIG_PATH = "res://addons/GodotTogether/build/release.gdsig"
 func _on_visibility_changed() -> void:
 	if not main: return
 	
+	$releaseApiUrl/value.text = main.updater.GITHUB_RELEASE_URL
+	$sourceUrl/value.text = main.updater.GITHUB_SOURCE_URL
+	
 	load_check_data()
 
 func load_check_data() -> void:
@@ -28,6 +31,22 @@ func load_check_data() -> void:
 	$lastCheck.text = "Last check time: %s" % last_check_str
 	$latestVersion.text = "Latest version: %s" % res.version
 	$url/value.text = res.download_url
+
+func _on_btn_source_pressed() -> void:
+	if not main: return
+	
+	if not await main.get_gui().confirm(GDTUtils.join([
+		"You are about to install an unstable not officially released",
+		"version of the plugin.",
+		"- It may contain errors that will require you to reinstall the plugin",
+		"- It may contain features that have not yet been documented",
+		"- Its authenticity will not be verified",
+		"",
+		"Continue?"
+	])):
+		return
+	
+	main.updater.begin_source_code_update()
 
 func _on_btn_sign_pressed() -> void:
 	var build_hash = FileAccess.get_sha256(BUILD_PATH)

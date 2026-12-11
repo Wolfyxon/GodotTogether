@@ -50,6 +50,7 @@ offset_bottom = 781.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
+scroll_vertical = 256
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -599,9 +600,11 @@ text = "Test error spam"
 
 [node name="steam" type="FoldableContainer" parent="main/scroll/vbox" unique_id=256812078]
 layout_mode = 2
+folded = true
 title = "Steam addon"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/steam" unique_id=183063328]
+visible = false
 layout_mode = 2
 script = ExtResource("10_51x1g")
 
@@ -662,16 +665,53 @@ text = "Install existing addon download"
 [node name="updates" type="FoldableContainer" parent="main/scroll/vbox" unique_id=83351936]
 layout_mode = 2
 size_flags_horizontal = 3
-folded = true
 title = "Updates"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/updates" unique_id=1835030861]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("2_usb8t")
 
 [node name="HSeparator" type="HSeparator" parent="main/scroll/vbox/updates/vbox" unique_id=1764135780]
+layout_mode = 2
+
+[node name="lblInfo" type="Label" parent="main/scroll/vbox/updates/vbox" unique_id=2098969232]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "General"
+
+[node name="releaseApiUrl" type="HBoxContainer" parent="main/scroll/vbox/updates/vbox" unique_id=1798568897]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="main/scroll/vbox/updates/vbox/releaseApiUrl" unique_id=1954464730]
+layout_mode = 2
+text = "Release API URL:"
+
+[node name="value" type="LineEdit" parent="main/scroll/vbox/updates/vbox/releaseApiUrl" unique_id=803149844]
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="sourceUrl" type="HBoxContainer" parent="main/scroll/vbox/updates/vbox" unique_id=377443002]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="main/scroll/vbox/updates/vbox/sourceUrl" unique_id=1260797932]
+layout_mode = 2
+text = "Source code URL:"
+
+[node name="value" type="LineEdit" parent="main/scroll/vbox/updates/vbox/sourceUrl" unique_id=104969308]
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="btnSource" type="Button" parent="main/scroll/vbox/updates/vbox" unique_id=1644419691]
+layout_mode = 2
+text = "Install latest source code"
+icon = ExtResource("6_ni5tw")
+icon_alignment = 2
+
+[node name="HSeparator3" type="HSeparator" parent="main/scroll/vbox/updates/vbox" unique_id=707302865]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
 [node name="lblCheckData" type="Label" parent="main/scroll/vbox/updates/vbox" unique_id=1155230558]
@@ -712,6 +752,7 @@ layout_mode = 2
 text = "Clear cached data"
 
 [node name="HSeparator2" type="HSeparator" parent="main/scroll/vbox/updates/vbox" unique_id=1951423531]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
 [node name="lblSign" type="Label" parent="main/scroll/vbox/updates/vbox" unique_id=234605363]
@@ -770,6 +811,7 @@ icon = ExtResource("2_qe0lv")
 [connection signal="pressed" from="main/scroll/vbox/steam/vbox/btnDownloadInstall" to="main/scroll/vbox/steam/vbox" method="_on_btn_download_install_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/steam/vbox/btnInstallExisting" to="main/scroll/vbox/steam/vbox" method="_on_btn_install_existing_pressed"]
 [connection signal="visibility_changed" from="main/scroll/vbox/updates/vbox" to="main/scroll/vbox/updates/vbox" method="_on_visibility_changed"]
+[connection signal="pressed" from="main/scroll/vbox/updates/vbox/btnSource" to="main/scroll/vbox/updates/vbox" method="_on_btn_source_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/updates/vbox/btnClearUpdateData" to="main/scroll/vbox/updates/vbox" method="_on_btn_clear_update_data_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/updates/vbox/btnSign" to="main/scroll/vbox/updates/vbox" method="_on_btn_sign_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/updates/vbox/btnVerify" to="main/scroll/vbox/updates/vbox" method="_on_btn_verify_pressed"]
