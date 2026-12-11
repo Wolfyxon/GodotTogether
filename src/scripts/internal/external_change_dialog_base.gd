@@ -45,12 +45,16 @@ func _check_and_use(dialog: ConfirmationDialog) -> bool:
 	
 	# Do not check strings. Will break with other languages than English.
 	
-	if dialog.get_child_count() != 1:
+	if dialog.get_child_count() == 0:
 		return false
 	
-	var vbox = dialog.get_child(0)
+	var vbox = null
 	
-	if not vbox is VBoxContainer: return false
+	for i in dialog.get_children():
+		if i is VBoxContainer:
+			vbox = i
+	
+	if not vbox: return false
 	if vbox.get_child_count() != 3: return false
 	
 	var file_tree = vbox.get_child(1)
