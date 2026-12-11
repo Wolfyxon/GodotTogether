@@ -40,7 +40,8 @@ func _on_btn_source_pressed() -> void:
 		"version of the plugin.",
 		"- It may contain errors that will require you to reinstall the plugin",
 		"- It may contain features that have not yet been documented",
-		"- Its authenticity will not be verified",
+		"- People you want to collaborate with will likely also install this version",
+		"- The authenticity of this version will not be verified",
 		"",
 		"Continue?"
 	])):
