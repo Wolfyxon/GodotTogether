@@ -56,10 +56,18 @@ git push origin name-of-your-branch
 ```
 
 ### Style
-todo
+Follow the [official GDScript style guide](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html).
+You'll make it out by just looking at the surrounding code.
+
+Extra rules:
+- All classes must be prefixed with `GDT` (example: `GDTMenu`) to prevent collisions with user class names
+- RPC functions that only run from one side to the other and are not called outside of RPC, should be prefixed with `_s2c_` (server to client) or `_c2s_` (client to server). Examples:
+  - `_s2c_auth_successful`
+  - `_c2s_receive_join_data`
 
 ### AI generated code
-You **may use AI for assistance** in your code, but **you must be the one who's writing it**.
+You **may use AI for assistance** in your code, but **you must be the one who's writing it**,
+so do not blindly copy paste or let the AI do the work for you.
 
 You have to be able to explain what your code does.
 
