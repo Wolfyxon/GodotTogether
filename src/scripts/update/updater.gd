@@ -12,7 +12,10 @@ const DOWNLOAD_FILE = "update.zip"
 const ZIP_PATH = ROOT + "/" + DOWNLOAD_DIR + "/" + DOWNLOAD_FILE
 
 const USER_AGENT = "GodotTogether Updater"
-const GITHUB_RELEASE_URL = "https://api.github.com/repos/Wolfyxon/GodotTogether/releases/latest"
+const GITHUB_REPO = "Wolfyxon/GodotTogether"
+const GITHUB_RELEASE_URL = "https://api.github.com/repos/%s/releases/latest" % GITHUB_REPO
+const GITHUB_SOURCE_URL = "https://github.com/%s/archive/refs/heads/main.zip" % GITHUB_REPO
+
 const GITHUB_AUTHOR_ID = 58263600
 
 # DO NOT TOUCH
@@ -441,6 +444,21 @@ func begin_update(update: GDTUpdateCheckResult = null) -> void:
 		return
 	
 	if not verify_update(update):
+		return
+	
+	apply_update()
+
+func begin_source_code_update() -> void:
+	if not main:
+		return
+	
+	var gui = main.get_gui()
+	if not gui: return
+	
+	var download_err = await download_update_zip(GITHUB_SOURCE_URL)
+	
+	if download_err:
+		gui.alert(download_err, "Error downloading source code")
 		return
 	
 	apply_update()

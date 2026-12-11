@@ -298,6 +298,12 @@ func addon_exists() -> bool:
 func is_installed_enabled() -> bool:
 	return Engine.has_singleton("Steam")
 
+func get_addon_version() -> String:
+	var steam = get_singleton()
+	if not steam: return ""
+	
+	return steam.get_godotsteam_version()
+
 func get_local_username() -> String:
 	var steam = get_singleton()
 	

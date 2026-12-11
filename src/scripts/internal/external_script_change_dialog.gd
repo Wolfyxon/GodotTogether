@@ -22,11 +22,17 @@ func _check_dialog(dialog: ConfirmationDialog) -> bool:
 	return true
 
 func _acquire_node() -> void:
-	var nodes = EditorInterface.get_script_editor().get_children()
 	
-	for i in nodes:
+	for i in EditorInterface.get_script_editor().get_children():
+		# Godot 4.7
 		if i is ConfirmationDialog and _check_and_use(i):
 			break
+	
+		# Godot 4.8
+		if i.get_class() == "DocumentEditorContainer":
+			for ii in i.get_children():
+				if ii is ConfirmationDialog and _check_and_use(ii):
+					break
 	
 	if not node:
 		GDTUtils.printerr_stack("Failed to find external script change window")

@@ -1142,11 +1142,17 @@ func test_object_setget_props() -> bool:
 	return true
 
 func test_node_change_applying_deep_setget() -> bool:
-	var texture = load("res://icon.svg")
+	const TEX_PATH = "res://icon.svg"
+	
+	if not FileAccess.file_exists(TEX_PATH):
+		push_warning("%s doesn't exist in project. The test cannot continue" % TEX_PATH)
+		return true
+	
+	var texture = load(TEX_PATH)
 	
 	if not texture:
-		push_warning("res://icon.svg doesn't exist in project. The test cannot continue")
-		return true
+		printerr("Failed to load %s" % TEX_PATH)
+		return false
 	
 	var tmap = TileMapLayer.new()
 	var tset = TileSet.new()

@@ -44,6 +44,7 @@ func wrapped_connect(sig: Signal, fn: Callable) -> void:
 		_connections[sig] = []
 		
 	_connections[sig].append(fn)
+	sig.connect(fn)
 
 func bind_property(object: Object, path: String) -> void:
 	if not path in object:
