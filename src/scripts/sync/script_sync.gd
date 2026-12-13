@@ -105,6 +105,7 @@ func is_change_logging_enabled() -> bool:
 
 func reset() -> void:
 	supressed_scripts.clear()
+	last_sources.clear()
 
 func setup_current_editor() -> void:
 	if not main: return
