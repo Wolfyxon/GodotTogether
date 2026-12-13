@@ -103,6 +103,9 @@ func is_change_logging_enabled() -> bool:
 		main.settings.get_setting("dev/log_script_changes")
 	)
 
+func reset() -> void:
+	supressed_scripts.clear()
+
 func setup_current_editor() -> void:
 	if not main: return
 	

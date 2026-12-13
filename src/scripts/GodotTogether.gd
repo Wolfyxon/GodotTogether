@@ -480,6 +480,10 @@ func setup_chat() -> void:
 func prepare_session() -> void:
 	crypto.reset()
 	file_sync.reset()
+	
+	node_sync.reset()
+	script_sync.reset()
+	
 	EditorInterface.save_all_scenes()
 
 func get_gui() -> GodotTogetherGUI:

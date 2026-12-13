@@ -388,6 +388,9 @@ func _got_changes() -> void:
 	last_change_time = Time.get_unix_time_from_system()
 	recent_change_count += 1
 
+func reset() -> void:
+	supressed_nodes.clear()
+
 func setup_timers() -> void:
 	change_timer.timeout.connect(_cycle)
 	add_child(change_timer)
