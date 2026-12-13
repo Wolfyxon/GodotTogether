@@ -18,7 +18,7 @@ var set_up_editor_ids = []
 var setup_timer := Timer.new()
 var update_mutex := Mutex.new()
 
-var supressed_scripts = {
+var suppressed_scripts = {
 	# [path]: bool
 }
 
@@ -92,7 +92,7 @@ func _gd_script_external_changes(_paths: Array) -> void:
 	main.get_gui().external_script_change_dialog.reload()
 
 func is_script_suppressed(path: String) -> bool:
-	return path in supressed_scripts
+	return path in suppressed_scripts
 
 func is_remote_logging_enabled() -> bool:
 	return (
@@ -107,7 +107,7 @@ func is_change_logging_enabled() -> bool:
 	)
 
 func reset() -> void:
-	supressed_scripts.clear()
+	suppressed_scripts.clear()
 	last_sources.clear()
 
 func setup_current_editor() -> void:
@@ -161,11 +161,11 @@ func editor_is_set_up(editor: ScriptEditorBase) -> bool:
 func set_last_source_code(path: String, code: String) -> void:
 	last_sources[path] = code
 
-func set_script_supressed(path: String, state: bool) -> void:
+func set_script_suppressed(path: String, state: bool) -> void:
 	if state:
-		supressed_scripts[path] = true
+		suppressed_scripts[path] = true
 	else:
-		supressed_scripts.erase(path)
+		suppressed_scripts.erase(path)
 
 
 func create_user_caret(user: GDTUser) -> void:
@@ -225,7 +225,7 @@ func apply_script_line_diff(path: String, diff: Array) -> void:
 	
 	update_mutex.lock()
 	
-	set_script_supressed(path, true)
+	set_script_suppressed(path, true)
 	
 	var applied = apply_line_diff(code_edit.text, diff)
 	var code = main.script_security.sanitize_gdscript(applied)
@@ -233,7 +233,7 @@ func apply_script_line_diff(path: String, diff: Array) -> void:
 	set_last_source_code(path, code)
 	gui.script_editor_mgr.update_text_edit(code_edit, code)
 	
-	set_script_supressed(path, false)
+	set_script_suppressed(path, false)
 	
 	update_mutex.unlock()
 

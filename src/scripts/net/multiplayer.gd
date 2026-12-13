@@ -6,8 +6,11 @@ const ROOT_PATH = NodePath("/root")
 var main: GodotTogether = null
 var base: MultiplayerAPI = null
 
-var polls_per_frame := 0
-var recent_poll_count := 0
+var polls_per_frame: int = 0
+var total_poll_count: int = 0
+var recent_poll_count: int = 0
+
+var debug_constant_loss_ratio: float = 0.0
 
 var signal_connections = {}
 
@@ -55,6 +58,12 @@ func _rpc(peer: int, object: Object, method: StringName, args: Array) -> Error:
 
 func _poll():
 	recent_poll_count += 1
+	total_poll_count += 1
+	
+	if debug_constant_loss_ratio != 0:
+		
+		if fmod(total_poll_count, 100.0 * debug_constant_loss_ratio) == 0:
+			return OK
 	
 	return base.poll()
 

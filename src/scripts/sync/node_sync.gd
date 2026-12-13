@@ -246,7 +246,7 @@ var node_data_dict = {
 var ignored_props_cache = {}
 var regex_cache = {}
 
-var supressed_nodes = {}
+var suppressed_nodes = {}
 var last_scene_path: String = ""
 
 var last_input_time: float = 0.0
@@ -389,7 +389,7 @@ func _got_changes() -> void:
 	recent_change_count += 1
 
 func reset() -> void:
-	supressed_nodes.clear()
+	suppressed_nodes.clear()
 
 func setup_timers() -> void:
 	change_timer.timeout.connect(_cycle)
@@ -748,7 +748,7 @@ func _node_tree_exiting(node: Node) -> void:
 func _node_child_order_changed(parent: Node) -> void:
 	if not can_sync_nodes(): return
 	if not is_node_valid(parent): return
-	if is_node_supressed(parent): return
+	if is_node_suppressed(parent): return
 	
 	_got_changes()
 	
@@ -780,7 +780,7 @@ func _node_child_order_changed(parent: Node) -> void:
 func _node_replacing_by(new_node: Node, current_node: Node) -> void:
 	#if not is_node_valid(current_node): return
 	if not can_sync_nodes(): return
-	if is_node_supressed(current_node): return
+	if is_node_suppressed(current_node): return
 	
 	unobserve_node(current_node)
 	
@@ -999,12 +999,12 @@ func update_node_properties(node_path: String, scene_path: String, property_dict
 		print("Got node update for: '%s' in scene: '%s'" % [node_path, scene_path])
 		print(property_dict)
 	
-	set_node_supressed(node, true)
+	set_node_suppressed(node, true)
 	
 	apply_property_dict(node, property_dict)
 	apply_node_data(node)
 	
-	set_node_supressed(node, false)
+	set_node_suppressed(node, false)
 
 @rpc("authority", "call_remote", "reliable")
 func rename_node(node_path: String, scene_path: String, new_name: String) -> void:
@@ -1021,14 +1021,14 @@ func rename_node(node_path: String, scene_path: String, new_name: String) -> voi
 		print("Got node rename '%s' in scene '%s'" % [node_path, scene_path])
 		print("New name: %s" % new_name)
 	
-	set_node_supressed(node, true)
+	set_node_suppressed(node, true)
 	
 	if node in node_data_dict:
 		node_data_dict[node]["property_hashes"]["name"] = hash(new_name)
 	
 	node.name = new_name
 	
-	set_node_supressed(node, false)
+	set_node_suppressed(node, false)
 	
 @rpc("authority", "call_remote", "reliable")
 func add_node(
@@ -1073,8 +1073,8 @@ func add_node(
 	var new_node = validate_and_create_node(node_class)
 	if not new_node: return
 	
-	set_node_supressed(parent, true)
-	set_node_supressed(new_node, true)
+	set_node_suppressed(parent, true)
+	set_node_suppressed(new_node, true)
 	
 	apply_property_dict(new_node, property_dict)
 	
@@ -1083,8 +1083,8 @@ func add_node(
 	
 	observe_node(new_node)
 	
-	set_node_supressed(parent, false)
-	set_node_supressed(new_node, false)
+	set_node_suppressed(parent, false)
+	set_node_suppressed(new_node, false)
 
 @rpc("authority", "call_remote", "reliable")
 func add_scene_node(
@@ -1140,9 +1140,9 @@ func add_scene_node(
 	
 	node.owner = scene
 	
-	set_node_supressed(node, true)
+	set_node_suppressed(node, true)
 	parent.add_child(node)
-	set_node_supressed(node, false)
+	set_node_suppressed(node, false)
 
 @rpc("authority", "call_remote", "reliable")
 func delete_node(node_path: String, scene_path: String) -> void:
@@ -1184,7 +1184,7 @@ func reorder_children(parent_path: String, scene_path: String, ordered_names: Ar
 	var parent = GDTUtils.get_node_in_scene(parent_path, scene_path)
 	if not parent: return
 	
-	set_node_supressed(parent, true)
+	set_node_suppressed(parent, true)
 	
 	for i in ordered_names.size():
 		var path = NodePath(ordered_names[i])
@@ -1196,7 +1196,7 @@ func reorder_children(parent_path: String, scene_path: String, ordered_names: Ar
 		
 		parent.move_child(child, i)
 		
-	set_node_supressed(parent, false)
+	set_node_suppressed(parent, false)
 
 @rpc("authority", "call_remote", "reliable")
 func change_node_class(
@@ -1240,7 +1240,7 @@ func change_node_class(
 		print("Got node class change %s in %s" % [node_path, scene_path])
 		print("New class: %s" % new_class)
 	
-	set_node_supressed(old_node, true)
+	set_node_suppressed(old_node, true)
 	
 	old_node.replace_by(new_node)
 	
@@ -1382,7 +1382,7 @@ func unobserve_node(node: Node) -> void:
 	if node.is_queued_for_deletion(): return
 	
 	node_data_dict.erase(node)
-	supressed_nodes.erase(node)
+	suppressed_nodes.erase(node)
 
 func observe_node(node: Node) -> Dictionary:
 	if not is_node_valid(node):
@@ -1409,14 +1409,14 @@ func is_node_observed(node: Node) -> bool:
 		
 	return node in node_data_dict
 
-func set_node_supressed(node: Node, state: bool) -> void:
+func set_node_suppressed(node: Node, state: bool) -> void:
 	if state:
-		supressed_nodes.get_or_add(node)
+		suppressed_nodes.get_or_add(node)
 	else:
-		supressed_nodes.erase(node)
+		suppressed_nodes.erase(node)
 
-func is_node_supressed(node: Node) -> bool:
-	return supressed_nodes.has(node)
+func is_node_suppressed(node: Node) -> bool:
+	return suppressed_nodes.has(node)
 
 func observe_node_recursive(node: Node) -> void:
 	observe_node(node)
@@ -1437,7 +1437,7 @@ func observe_current_scene() -> void:
 
 func clear() -> void:
 	node_data_dict.clear()
-	supressed_nodes.clear()
+	suppressed_nodes.clear()
 	
 func start() -> void:
 	clear()
