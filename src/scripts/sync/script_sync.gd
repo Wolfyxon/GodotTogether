@@ -15,6 +15,7 @@ var main_editor = EditorInterface.get_script_editor()
 var user_carets = []
 var set_up_editor_ids = []
 
+var setup_timer := Timer.new()
 var update_mutex := Mutex.new()
 
 var supressed_scripts = {
@@ -28,6 +29,12 @@ var last_sources = {
 func _ready() -> void:
 	main.get_gui().external_script_change_dialog.got_external_changes.connect(_gd_script_external_changes)
 	main_editor.editor_script_changed.connect(_script_changed)
+	
+	setup_timer.timeout.connect(setup_all_editors)
+	setup_timer.one_shot = false
+	setup_timer.wait_time = 2
+	add_child(setup_timer)
+	setup_timer.start()
 	
 	report_ready()
 	
