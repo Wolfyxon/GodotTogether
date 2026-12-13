@@ -24,6 +24,24 @@ func _process(_delta: float) -> void:
 	$nodeIgnoreCache.text = "Ignored property cache size: %s" % main.node_sync.ignored_props_cache.size()
 	$nodeCanSync.text = "Is allowed to run: %s" % main.node_sync.can_sync_nodes()
 	
+	var cur_editor = EditorInterface.get_script_editor().get_current_editor()
+	var cur_script = EditorInterface.get_script_editor().get_current_script()
+	var cur_script_text = "<none>"
+	
+	if cur_script:
+		if cur_script is Script:
+			cur_script_text = cur_script.resource_path
+			
+			if not GDTValidator.is_path_safe(cur_script.resource_path):
+				cur_script_text += " (unsafe)"
+		else:
+			cur_script_text = str(cur_script)
+	
+	$scriptCurrent.text = "Current script: %s" % cur_script_text
+	$scriptEditor.text = "Script editor: %s" % cur_editor
+	$scriptEditorSetUp.text = "Editor set up: %s" % main.script_sync.editor_is_set_up(cur_editor)
+	$scriptCodeEditor.text = "Script code editor: %s" % main.gui.script_editor_mgr.get_code_editor()
+	
 	$fileCount.text = "Total files: %s" % main.file_sync.file_mod_times.size()
 	$fileTime.text = "Avg file scan time: %s s" % GDTUtils.avg(file_scan_durations)
 	$fileCanSync.text = "Is allowed to run: %s" % main.file_sync.can_sync_files()

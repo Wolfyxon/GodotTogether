@@ -125,7 +125,7 @@ func setup_editor(editor: ScriptEditorBase, script: Script) -> void:
 	
 	if not script.resource_path: return
 	
-	if editor.get_instance_id() in set_up_editor_ids:
+	if editor_is_set_up(editor):
 		return
 	
 	var code_edit = main.get_gui().script_editor_mgr.get_code_editor(editor)
@@ -137,6 +137,12 @@ func setup_editor(editor: ScriptEditorBase, script: Script) -> void:
 	code_edit.text_changed.connect(_script_code_changed.bind(editor, code_edit))
 	
 	set_up_editor_ids.append(editor.get_instance_id())
+
+func editor_is_set_up(editor: ScriptEditorBase) -> bool:
+	if not editor:
+		return false
+	
+	return editor.get_instance_id() in set_up_editor_ids
 
 func set_last_source_code(path: String, code: String) -> void:
 	last_sources[path] = code
