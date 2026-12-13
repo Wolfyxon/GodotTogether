@@ -32,6 +32,9 @@ func _process(_delta: float) -> void:
 			
 			if not GDTValidator.is_path_safe(cur_script.resource_path):
 				cur_script_text += " (unsafe)"
+				
+			if main.script_sync.is_script_suppressed(cur_script):
+				cur_script_text += "(SUPPRESSED!)"
 		else:
 			cur_script_text = str(cur_script)
 	

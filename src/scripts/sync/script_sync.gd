@@ -55,7 +55,7 @@ func _script_code_changed(editor: ScriptEditorBase, code_edit: CodeEdit) -> void
 	if not script: return
 	if not script.resource_path: return
 	
-	if script.resource_path in supressed_scripts:
+	if is_script_suppressed(script.resource_path):
 		return
 	
 	if not GDTValidator.is_path_safe(script.resource_path):
@@ -90,6 +90,9 @@ func _gd_script_external_changes(_paths: Array) -> void:
 		return
 	
 	main.get_gui().external_script_change_dialog.reload()
+
+func is_script_suppressed(path: String) -> bool:
+	return path in supressed_scripts
 
 func is_remote_logging_enabled() -> bool:
 	return (
