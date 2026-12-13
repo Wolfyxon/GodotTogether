@@ -42,15 +42,15 @@ theme = ExtResource("1_o4f5c")
 script = ExtResource("1_2xnq5")
 
 [node name="main" type="VBoxContainer" parent="." unique_id=1379330167]
-offset_left = 19.0
-offset_top = 19.0
-offset_right = 831.0
-offset_bottom = 781.0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 824.0
+offset_bottom = 774.0
 
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 256
+scroll_vertical = 244
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -93,11 +93,9 @@ icon = ExtResource("3_kl0hy")
 
 [node name="logging" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1349864807]
 layout_mode = 2
-folded = true
 title = "Logging"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/logging" unique_id=658249290]
-visible = false
 layout_mode = 2
 
 [node name="HSeparator4" type="HSeparator" parent="main/scroll/vbox/logging/vbox" unique_id=1329406644]
@@ -147,6 +145,24 @@ text = "Log network file operations"
 metadata/setting = "dev/log_file_net"
 
 [node name="HSeparator" type="HSeparator" parent="main/scroll/vbox/logging/vbox" unique_id=544100602]
+layout_mode = 2
+
+[node name="lblScripts" type="Label" parent="main/scroll/vbox/logging/vbox" unique_id=1318601786]
+layout_mode = 2
+theme_type_variation = &"HeaderSmall"
+text = "Scripts"
+
+[node name="logScriptChanges" type="CheckButton" parent="main/scroll/vbox/logging/vbox" unique_id=549415898]
+layout_mode = 2
+text = "Log script changes"
+metadata/setting = "dev/log_script_changes"
+
+[node name="logScriptNet" type="CheckButton" parent="main/scroll/vbox/logging/vbox" unique_id=1353505087]
+layout_mode = 2
+text = "Log script network operations"
+metadata/setting = "dev/log_script_net"
+
+[node name="HSeparator5" type="HSeparator" parent="main/scroll/vbox/logging/vbox" unique_id=1172017414]
 layout_mode = 2
 
 [node name="lblNetwork" type="Label" parent="main/scroll/vbox/logging/vbox" unique_id=1677222004]
@@ -665,9 +681,11 @@ text = "Install existing addon download"
 [node name="updates" type="FoldableContainer" parent="main/scroll/vbox" unique_id=83351936]
 layout_mode = 2
 size_flags_horizontal = 3
+folded = true
 title = "Updates"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/updates" unique_id=1835030861]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("2_usb8t")

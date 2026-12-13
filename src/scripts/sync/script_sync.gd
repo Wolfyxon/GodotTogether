@@ -61,6 +61,8 @@ func _script_code_changed(editor: ScriptEditorBase, code_edit: CodeEdit) -> void
 	else:
 		diff = get_line_diff("", code_edit.text)
 	
+	print("Script changed %s %s" % [script.resource_path, diff])
+	
 	set_last_source_code(script.resource_path, code_edit.text)
 	
 	if main.server.is_active():
@@ -81,6 +83,18 @@ func _gd_script_external_changes(_paths: Array) -> void:
 		return
 	
 	main.get_gui().external_script_change_dialog.reload()
+
+func is_remote_logging_enabled() -> bool:
+	return (
+		main and main.settings and
+		main.settings.get_setting("dev/log_script_net")
+	)
+	
+func is_change_logging_enabled() -> bool:
+	return (
+		main and main.settings and
+		main.settings.get_setting("dev/log_script_changes")
+	)
 
 func setup_current_editor() -> void:
 	if not main: return
@@ -176,6 +190,9 @@ func clear_user_carets() -> void:
 func apply_script_line_diff(path: String, diff: Array) -> void:
 	if not main.client.validate_s2c(true): return
 	if not GDTValidator.is_path_safe(path): return
+	
+	if is_remote_logging_enabled():
+		print("Script update received %s %s" % [path, diff])
 	
 	var gui = main.get_gui()
 	

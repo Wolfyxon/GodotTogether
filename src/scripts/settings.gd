@@ -79,6 +79,9 @@ const _DEFAULT_DATA = {
 		"log_node_scans": false,
 		"log_node_remote_changes": false,
 		
+		"log_script_changes": false,
+		"log_script_net": false,
+		
 		"log_file_changes": false,
 		"log_file_scans": false,
 		"log_file_net": false
