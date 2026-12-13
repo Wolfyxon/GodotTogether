@@ -335,13 +335,6 @@ title = "Sync"
 layout_mode = 2
 script = ExtResource("5_govu4")
 
-[node name="enabled" type="CheckBox" parent="main/scroll/vbox/sync/vbox" unique_id=1410617470]
-layout_mode = 2
-text = "Enable change detection profiler"
-
-[node name="HSeparator" type="HSeparator" parent="main/scroll/vbox/sync/vbox" unique_id=92275987]
-layout_mode = 2
-
 [node name="nodeTitle" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=373811155]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
@@ -831,7 +824,6 @@ icon = ExtResource("2_qe0lv")
 [connection signal="pressed" from="main/scroll/vbox/inspector/vbox/btnLoadTree" to="main/scroll/vbox/inspector/vbox" method="_on_btn_load_tree_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/inspector/vbox/btnReloadTree" to="main/scroll/vbox/inspector/vbox" method="_on_btn_reload_tree_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/inspector/vbox/btnClasses" to="main/scroll/vbox/inspector/vbox" method="_on_btn_classes_pressed"]
-[connection signal="pressed" from="main/scroll/vbox/sync/vbox/enabled" to="main/scroll/vbox/sync/vbox" method="_on_enabled_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/sync/vbox/btnFiles" to="main/scroll/vbox/sync/vbox" method="_on_btn_files_pressed"]
 [connection signal="visibility_changed" from="main/scroll/vbox/net/vbox" to="main/scroll/vbox/net/vbox" method="_on_visibility_changed"]
 [connection signal="pressed" from="main/scroll/vbox/net/vbox/ignoreAlivePing" to="main/scroll/vbox/net/vbox" method="_on_ignore_alive_ping_pressed"]

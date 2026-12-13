@@ -4,8 +4,6 @@ class_name GDTDevMenuSync
 
 const MAX_TIME_RESOLUTION = 64
 
-@onready var check: CheckBox = $enabled
-
 var main: GodotTogether = null
 var first_run = true
 
@@ -15,7 +13,7 @@ var _last_file_scan_time = 0
 
 func _process(_delta: float) -> void:
 	if not main: return
-	if not check.button_pressed: return
+	if not is_visible_in_tree(): return
 	
 	$nodeCount.text = "Total nodes: %s" % main.node_sync.node_data_dict.size()
 	$nodeTime.text = "Avg node scan time: %s s" % main.node_sync.get_avg_scan_time()
