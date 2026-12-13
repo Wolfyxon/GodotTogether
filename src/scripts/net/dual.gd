@@ -83,12 +83,10 @@ func _ready() -> void:
 	main.get_gui().script_editor_mgr.script_position_changed.connect(broadcast_selection)
 
 func _process(_delta: float) -> void:
-	for i in 256:
-		multiplayer.poll()
+	poll()
 
 func _physics_process(_delta: float) -> void:
-	for i in 256:
-		multiplayer.poll()
+	poll()
 
 func _update() -> void:
 	if not main: return
@@ -190,6 +188,13 @@ func _users_listed(new_users: Array[GDTUser]) -> void:
 		create_avatar_2d(user)
 		create_avatar_3d(user)
 		main.script_sync.create_user_caret(user)
+
+func poll() -> void:
+	if not multiplayer: return
+	if not multiplayer.has_multiplayer_peer(): return
+	
+	for i in 256:
+		multiplayer.poll()
 
 func broadcast_selection() -> void:
 	if not main:
