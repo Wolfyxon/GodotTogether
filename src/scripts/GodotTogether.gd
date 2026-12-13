@@ -20,7 +20,7 @@ enum ConnectionMethod {
 }
 
 const PROTOCOL_VERSION = 6
-const SUPPORTED_ENGINE_VERSION = [4, 7, 2]
+const SUPPORTED_ENGINE_VERSION = [4, 8, 0]
 
 const MIN_DISK_SPACE = 1024 * 1024 * 500 + 1 # 500 MB
 
