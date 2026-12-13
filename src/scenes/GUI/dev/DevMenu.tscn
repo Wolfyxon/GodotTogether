@@ -50,7 +50,6 @@ offset_bottom = 774.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 100
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -329,9 +328,11 @@ text = "Dump node classes"
 
 [node name="sync" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1652322024]
 layout_mode = 2
+folded = true
 title = "Sync"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/sync" unique_id=786792079]
+visible = false
 layout_mode = 2
 script = ExtResource("5_govu4")
 
@@ -434,7 +435,11 @@ visible = false
 layout_mode = 2
 script = ExtResource("5_vk20n")
 
-[node name="disconnectReason" type="Label" parent="main/scroll/vbox/net/vbox" unique_id=404266751]
+[node name="sessionActive" type="Label" parent="main/scroll/vbox/net/vbox" unique_id=404266751]
+layout_mode = 2
+text = "Session active: <error>"
+
+[node name="disconnectReason" type="Label" parent="main/scroll/vbox/net/vbox" unique_id=990572838]
 layout_mode = 2
 text = "Last disconnect reason: N/A"
 

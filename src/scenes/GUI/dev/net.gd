@@ -16,6 +16,7 @@ func _process(_delta: float) -> void:
 	if reason_code < reason_strings.size():
 		reason_str = reason_strings[reason_code]
 	
+	$sessionActive.text = "Session active: %s" % main.is_session_active()
 	$disconnectReason.text = "last disconnect reason: %s (%s)" % [reason_code, reason_str]
 	$pingTime.text = "Time since ping from server: %s" % (now - main.client.last_received_ping)
 	
