@@ -1266,7 +1266,7 @@ layout_mode = 2
 text = "by Wolfyxon & contributors"
 
 [node name="description" type="Label" parent="mainMenu/about/main/scroll/vbox" unique_id=2113516241]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(100, 20)
 layout_mode = 2
 text = "GodotTogether is an open source plugin for live editing Godot projects with multiple people at the same time over the network.
 It's being constantly developed, so expect bugs!"
@@ -1277,7 +1277,7 @@ custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 
 [node name="credits" type="Label" parent="mainMenu/about/main/scroll/vbox" unique_id=654784212]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(100, 20)
 layout_mode = 2
 text = "Special thanks to: Zastinian, ImmortalOctogen"
 autowrap_mode = 3
