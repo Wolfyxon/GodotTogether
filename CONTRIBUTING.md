@@ -80,7 +80,7 @@ Extra rules:
 You **may use AI for assistance** in your code, but **you must be the one who's writing it**,
 so do not blindly copy paste or let the AI do the work for you.
 
-You have to fully understand be able to explain what your code does.
+You have to fully understand your code and be able to explain it.
 
 ### One pull request per feature
 Your pull requests must have one goal, and not combine irrelevant changes.
