@@ -2207,7 +2207,8 @@ func get_property_keys(obj: Object) -> Array[String]:
 
 	return res
 
-static func is_user_node(node: Node) -> bool:
+# No type because node may be freed
+static func is_user_node(node) -> bool:
 	var basic_check = (
 		node and 
 		is_instance_valid(node) and

@@ -156,6 +156,9 @@ func editor_is_set_up(editor: ScriptEditorBase) -> bool:
 	if not editor:
 		return false
 	
+	if editor.is_queued_for_deletion():
+		return false
+	
 	return editor.get_instance_id() in set_up_editor_ids
 
 func set_last_source_code(path: String, code: String) -> void:
