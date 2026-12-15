@@ -143,7 +143,7 @@ func _handle_connecting() -> void:
 	var start = Time.get_unix_time_from_system()
 	var timeout = start + get_timeout_seconds()
 
-	last_received_ping = Time.get_unix_time_from_system()
+	got_ping()
 	
 	current_join_data.rpc_checksum = main.get_global_rpc_checksum()
 	
@@ -328,6 +328,9 @@ func download_project() -> void:
 	if is_active():
 		_project_files_downloaded()
 
+func got_ping() -> void:
+	last_received_ping = Time.get_unix_time_from_system()
+
 @rpc("authority", "reliable")
 func _s2c_receive_kick_reason(reason: GDTUser.DisconnectReason) -> void:
 	disconnect_reason = reason
@@ -339,8 +342,8 @@ func _s2c_connection_ack(data_dict: Dictionary) -> void:
 		return
 	
 	connection_is_ack = true
-	last_received_ping = Time.get_unix_time_from_system()
 	connection_acknowledged.emit()
+	got_ping()
 	
 	init_server_data = GDTInitServerJoinResponse.from_dict(data_dict)
 	
@@ -355,7 +358,7 @@ func _s2c_connection_alive() -> void:
 		print("Connectiong ping from server")
 	
 	if not ignore_alive_ping:
-		last_received_ping = Time.get_unix_time_from_system()
+		got_ping()
 
 @rpc("authority", "reliable")
 func _s2c_auth_successful(data_dict: Dictionary) -> void:

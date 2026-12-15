@@ -253,6 +253,8 @@ func write_file(
 	if not main.client.validate_s2c(true): 
 		return
 	
+	main.client.got_ping()
+	
 	var buf_size = buffer.size()
 	
 	if buf_size > CHUNK_SIZE:
@@ -355,6 +357,8 @@ func write_file(
 func delete_file(path: String) -> void:
 	if not main.client.validate_s2c(true): 
 		return
+	
+	main.client.got_ping()
 	
 	if not GDTValidator.is_path_safe(path):
 		printerr("Server tried to delete file at unsafe location: %s" % path)
