@@ -22,7 +22,7 @@ enum NetChannel {
 	MISC
 }
 
-const TIMEOUT: float = 30.0
+const TIMEOUT: float = 10.0
 const PING_INTERVAL: float = 2.0
 
 var camera: Camera3D
