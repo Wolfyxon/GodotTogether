@@ -10,7 +10,10 @@ var polls_per_frame: int = 0
 var total_poll_count: int = 0
 var recent_poll_count: int = 0
 
-var debug_constant_loss_ratio: float = 0.0
+var debug_block_poll: bool = false
+var debug_block_poll_frames: int = 0
+var debug_block_poll_chance: float = 0
+var debug_block_poll_frames_max: int = 0
 
 var signal_connections = {}
 
@@ -44,6 +47,13 @@ func _init(_main: GodotTogether, base_api: MultiplayerAPI) -> void:
 func _process():
 	polls_per_frame = recent_poll_count
 	recent_poll_count = 0
+	
+	if debug_block_poll_frames != 0:
+		debug_block_poll_frames -= 1
+	
+	if debug_block_poll_chance != 0:
+		if randf_range(0, 1 / debug_block_poll_chance) <= 0.001:
+			debug_block_poll_frames += randi_range(0, debug_block_poll_frames_max)
 
 func cleanup() -> void:
 	GDTUtils.disconnect_bulk(signal_connections)
@@ -60,10 +70,11 @@ func _poll():
 	recent_poll_count += 1
 	total_poll_count += 1
 	
-	if debug_constant_loss_ratio != 0:
-		
-		if fmod(total_poll_count, 100.0 * debug_constant_loss_ratio) == 0:
-			return OK
+	if debug_block_poll:
+		return OK
+	
+	if debug_block_poll_frames != 0:
+		return OK
 	
 	return base.poll()
 

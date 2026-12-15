@@ -42,10 +42,10 @@ theme = ExtResource("1_o4f5c")
 script = ExtResource("1_2xnq5")
 
 [node name="main" type="VBoxContainer" parent="." unique_id=1379330167]
-offset_left = 26.0
-offset_top = 26.0
-offset_right = 824.0
-offset_bottom = 774.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 838.0
+offset_bottom = 788.0
 
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
@@ -474,23 +474,50 @@ text = "Peer count: <error>"
 layout_mode = 2
 text = "Polls per frame: <error>"
 
-[node name="simConstantPacketLoss" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=1963015948]
+[node name="HSeparator" type="HSeparator" parent="main/scroll/vbox/net/vbox" unique_id=979318360]
 layout_mode = 2
 
-[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/simConstantPacketLoss" unique_id=1306979637]
+[node name="warning" type="Label" parent="main/scroll/vbox/net/vbox" unique_id=1254750658]
+layout_mode = 2
+theme_type_variation = &"WarningLabel"
+text = "These settings will break your connection. They are meant for testing plugin behavior in poor connections."
+
+[node name="simPacketLossChance" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=1963015948]
+layout_mode = 2
+
+[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/simPacketLossChance" unique_id=1306979637]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Simulated packet loss ratio:"
+text = "Simulated packet loss chance:"
 
-[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/simConstantPacketLoss" unique_id=521977702]
+[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/simPacketLossChance" unique_id=521977702]
 layout_mode = 2
 step = 0.01
 
+[node name="simPacketLossFrames" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=222961281]
+layout_mode = 2
+
+[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/simPacketLossFrames" unique_id=2108397225]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Blocked frame max:"
+
+[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/simPacketLossFrames" unique_id=1618778001]
+layout_mode = 2
+step = 0.01
+
+[node name="disablePoll" type="CheckButton" parent="main/scroll/vbox/net/vbox" unique_id=2081935354]
+layout_mode = 2
+text = "Disable packet polling"
+icon_alignment = 2
+
 [node name="ignoreAlivePing" type="CheckButton" parent="main/scroll/vbox/net/vbox" unique_id=179607138]
 layout_mode = 2
-text = "Ignore server's alive pings (will cause timeout)"
-icon = ExtResource("6_ni5tw")
+text = "Ignore server's alive pings"
 icon_alignment = 2
+
+[node name="HSeparator2" type="HSeparator" parent="main/scroll/vbox/net/vbox" unique_id=1429747639]
+layout_mode = 2
 
 [node name="rpcChecksumheader" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=1327893079]
 layout_mode = 2
@@ -510,6 +537,9 @@ icon = ExtResource("7_m2sb3")
 layout_mode = 2
 text = "Copy full"
 icon = ExtResource("7_m2sb3")
+
+[node name="HSeparator2" type="HSeparator" parent="main/scroll/vbox/net/vbox/rpcChecksumheader" unique_id=115880657]
+layout_mode = 2
 
 [node name="rpcChecksum" type="Label" parent="main/scroll/vbox/net/vbox" unique_id=273597425]
 layout_mode = 2
