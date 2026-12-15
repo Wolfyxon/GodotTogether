@@ -62,10 +62,10 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = -12.0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = -26.0
+offset_bottom = -26.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -90,10 +90,10 @@ metadata/_edit_use_anchors_ = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = -12.0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 50.0
+offset_bottom = -26.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
@@ -166,6 +166,7 @@ texture = ExtResource("8_22oqj")
 stretch_mode = 5
 
 [node name="pre" type="VBoxContainer" parent="mainMenu/main/sessionInit" unique_id=1491207414]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -261,7 +262,6 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="start" type="VBoxContainer" parent="mainMenu/main/sessionInit" unique_id=2132209178]
-visible = false
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
@@ -273,7 +273,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="host" type="VBoxContainer" parent="mainMenu/main/sessionInit/start" unique_id=513917131]
-visible = false
 custom_minimum_size = Vector2(550, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -284,6 +283,10 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Host your project"
 horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="mainMenu/main/sessionInit/start/host" unique_id=1417432387]
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="settings" parent="mainMenu/main/sessionInit/start/host" unique_id=2024323547 instance=ExtResource("8_jfeym")]
 layout_mode = 2
@@ -365,6 +368,7 @@ text = "Make sure to back up your project."
 horizontal_alignment = 1
 
 [node name="join" type="VBoxContainer" parent="mainMenu/main/sessionInit/start" unique_id=1313580569]
+visible = false
 custom_minimum_size = Vector2(550, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -938,10 +942,10 @@ autostart = true
 
 [node name="disclaimer" type="VBoxContainer" parent="mainMenu" unique_id=997426570]
 visible = false
-offset_left = 12.0
-offset_top = 12.0
-offset_right = 958.0
-offset_bottom = 588.0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 944.0
+offset_bottom = 574.0
 script = ExtResource("12_tagic")
 
 [node name="header" type="Label" parent="mainMenu/disclaimer" unique_id=2122190817]
@@ -1101,10 +1105,10 @@ visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = -12.0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = -26.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1168,10 +1172,10 @@ icon = ExtResource("17_u8ku5")
 
 [node name="settingsError" type="VBoxContainer" parent="mainMenu" unique_id=536486298]
 visible = false
-offset_left = 12.0
-offset_top = 12.0
-offset_right = 958.0
-offset_bottom = 588.0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 944.0
+offset_bottom = 574.0
 script = ExtResource("14_a4cyb")
 
 [node name="header" type="Label" parent="mainMenu/settingsError" unique_id=258996290]
@@ -1242,10 +1246,10 @@ size = Vector2i(750, 500)
 borderless = false
 
 [node name="main" type="VBoxContainer" parent="mainMenu/about" unique_id=2001600492]
-offset_left = 9.0
-offset_top = 9.0
-offset_right = 741.0
-offset_bottom = 491.0
+offset_left = 21.0
+offset_top = 21.0
+offset_right = 729.0
+offset_bottom = 479.0
 alignment = 1
 
 [node name="scroll" type="ScrollContainer" parent="mainMenu/about/main" unique_id=858069687]
