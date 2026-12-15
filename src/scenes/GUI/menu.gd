@@ -27,6 +27,7 @@ var gui: GodotTogetherGUI
 @onready var users: GDTUserList = $session/tabs/Users
 @onready var server_settings_tab = $"session/tabs/Server settings"
 
+@onready var host_net_wiki_link = $sessionInit/start/host/netWikiLink
 @onready var host_settings = $sessionInit/start/host/settings
 
 var cover_timeout: float = -1
@@ -167,7 +168,7 @@ func _prepare_connection() -> void:
 		passwd = join_enet_password_input.text
 	elif main.connection_method == GodotTogether.ConnectionMethod.STEAM:
 		passwd = join_steam_password_input.text
-		
+	
 	main.client.current_join_data.password = passwd
 	session_cancel.visible = true
 
@@ -388,8 +389,12 @@ func session_start_menu(tab: String = "") -> bool:
 func setup_connection_method() -> bool:
 	main.connection_method = con_method_input.selected
 	
+	host_net_wiki_link.show()
+	
 	if main.connection_method != GodotTogether.ConnectionMethod.STEAM:
 		return true
+	
+	host_net_wiki_link.hide()
 	
 	if not main.steam.addon_exists():
 		set_session_init_cover()
