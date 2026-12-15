@@ -679,6 +679,7 @@ func _node_child_entered_tree(child: Node, parent: Node) -> void:
 	
 	var prop_dict = get_property_dict(child)
 	var parent_path = scene.get_path_to(parent)
+	var idx = child.get_index()
 	
 	if is_change_logging_enabled():
 		print("Node added: %s to %s" % [child, parent])
@@ -688,9 +689,9 @@ func _node_child_entered_tree(child: Node, parent: Node) -> void:
 		return
 	
 	if main.server.is_active():
-		server_broadcast_node_add(parent_path, scene.scene_file_path, child.get_class(), prop_dict)
+		server_broadcast_node_add(parent_path, scene.scene_file_path, child.get_class(), prop_dict, idx)
 	else:
-		_c2s_request_node_add.rpc_id(1, parent_path, scene.scene_file_path, child.get_class(), prop_dict)
+		_c2s_request_node_add.rpc_id(1, parent_path, scene.scene_file_path, child.get_class(), prop_dict, idx)
 
 func _node_tree_exiting(node: Node) -> void:
 	if not can_sync_nodes(): return
@@ -858,7 +859,8 @@ func _c2s_request_node_add(
 	parent_path: String, 
 	scene_path: String,
 	node_class: String,
-	property_dict: Dictionary
+	property_dict: Dictionary,
+	idx := -1
 ) -> void:
 	if not main.server.validate_c2s(): 
 		return
@@ -872,7 +874,7 @@ func _c2s_request_node_add(
 	var id = multiplayer.get_remote_sender_id()
 	
 	add_node(parent_path, scene_path, node_class, property_dict)
-	server_broadcast_node_add(parent_path, scene_path, node_class, property_dict, id)
+	server_broadcast_node_add(parent_path, scene_path, node_class, property_dict, idx, id)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _c2s_request_scene_node_add(
@@ -1024,7 +1026,8 @@ func add_node(
 	parent_path: String, 
 	scene_path: String,
 	node_class: String,
-	property_dict: Dictionary
+	property_dict: Dictionary,
+	idx := -1
 ) -> void:
 	if not main.client.validate_s2c(true): 
 		return
@@ -1069,6 +1072,9 @@ func add_node(
 	
 	parent.add_child(new_node)
 	new_node.owner = scene
+	
+	if idx != -1:
+		parent.move_child(new_node, idx)
 	
 	observe_node(new_node)
 	
@@ -1281,9 +1287,10 @@ func server_broadcast_node_add(
 	scene_path: String,
 	node_class: String,
 	property_dict: Dictionary,
+	idx := -1,
 	sender := 0
 ) -> void:
-	main.server.auth_rpc(add_node, [parent_path, scene_path, node_class, property_dict], [sender])
+	main.server.auth_rpc(add_node, [parent_path, scene_path, node_class, property_dict, idx], [sender])
 
 func server_broadcast_scene_node_add(
 	parent_path: String,
