@@ -2,10 +2,11 @@
 Guidelines on how you should contribute to GodotTogether.
 
 ## Bug reports and suggestions
-
 To report a bug or suggest something, [open an issue](https://github.com/wolfyxon/godotTogether/issues/).
 
-Make sure to explain everything in great detail.
+Make sure to explain everything in great detail!
+
+Instead of saying "button doesn't work", say "when I press this button, nothing happens and I see the following error in the console:"
 
 ## Contributing code
 You can contribute to the project by directly writing code and then submitting it via pull requests.
@@ -15,7 +16,7 @@ You can contribute to the project by directly writing code and then submitting i
 - [Follow the code style](#style)
 - [No vibecoding](#ai-generated-code)
 - [Test your changes manually and via unit tests](#testing)
-- One pull request per feature/change
+- [One pull request per feature/change](#one-pull-request-per-feature)
 
 ### Preparation and the process
 1. [Fork the repository](https://github.com/Wolfyxon/GodotTogether/fork)
@@ -33,6 +34,11 @@ You should create a separate git branch for every pull request you want to open.
 This way if your PR is rejected, you don't have to do any black magic to revert your rejected changes on your fork.
 
 It also allows you to submit multiple PRs at once, instead of waiting for one to be accepted before you can start working on your next feature.
+
+First **ensure you're on the main branch**!:
+```
+git switch main
+```
 
 To **create and switch to a new branch** use:
 ```
@@ -74,7 +80,17 @@ Extra rules:
 You **may use AI for assistance** in your code, but **you must be the one who's writing it**,
 so do not blindly copy paste or let the AI do the work for you.
 
-You have to be able to explain what your code does.
+You have to fully understand be able to explain what your code does.
+
+### One pull request per feature
+Your pull requests must have one goal, and not combine irrelevant changes.
+
+Bad examples:
+- Fixed node sync and updated 3D avatar models
+- Better button order + removed excessive file logging
+- Added support for FooBar2D, added script selection indicators
+
+If you want to work on multiple features at once and submit multiple PRs, see the [branches section](#branches).
 
 ### Testing
 Your code must be tested both manually and via unit tests.
