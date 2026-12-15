@@ -756,18 +756,7 @@ func _node_child_order_changed(parent: Node) -> void:
 	if not scene: return
 	
 	var parent_path = scene.get_path_to(parent)
-	
-	var names = []
-	var children = parent.get_children()
-	
-	for i in children.size():
-		var child = children[i]
-		if not child: continue
-		
-		if not is_user_node(child):
-			continue
-		
-		names.append(child.name)
+	var names = get_child_order(parent)
 	
 	if is_change_logging_enabled():
 		print("Node children reordered: %s" % parent)
@@ -1184,6 +1173,8 @@ func reorder_children(parent_path: String, scene_path: String, ordered_names: Ar
 	var parent = GDTUtils.get_node_in_scene(parent_path, scene_path)
 	if not parent: return
 	
+	var cur_order = get_child_order(parent)
+	
 	set_node_suppressed(parent, true)
 	
 	for i in ordered_names.size():
@@ -1192,6 +1183,9 @@ func reorder_children(parent_path: String, scene_path: String, ordered_names: Ar
 		
 		if not child: 
 			#printerr("Failed to get node in %s for reorder: %s" % [parent, path])
+			continue
+		
+		if cur_order.size() < i and cur_order[i] == child.name:
 			continue
 		
 		parent.move_child(child, i)
@@ -1588,6 +1582,17 @@ static func apply_signal_connection_dict(node: Node, dict: Dictionary) -> void:
 				continue
 			
 			node.connect(sig_name, cal, ConnectFlags.CONNECT_PERSIST)
+
+func get_child_order(node: Node) -> Array:
+	var names = []
+	
+	for i in node.get_children():
+		if not is_user_node(i):
+			continue
+		
+		names.append(i.name)
+	
+	return names
 
 static func get_property_diff(hash_dict_a: Dictionary, hash_dict_b: Dictionary) -> Array:
 	return GDTUtils.compare_dicts(hash_dict_a, hash_dict_b, PROPERTY_SEPARATOR)
