@@ -69,7 +69,7 @@ func get_avg_errors_per_frame() -> float:
 	return GDTUtils.avg(frame_error_history)
 
 func is_spamming_errors() -> bool:
-	if frame_error_history.size() < 2:
+	if frame_error_history.size() < 5:
 		return false
 	
 	for i in frame_error_history:
