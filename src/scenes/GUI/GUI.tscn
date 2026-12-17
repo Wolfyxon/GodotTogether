@@ -283,7 +283,7 @@ theme_override_font_sizes/font_size = 26
 text = "Host your project"
 horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="mainMenu/main/sessionInit/start/host" unique_id=1417432387]
+[node name="topSep" type="Control" parent="mainMenu/main/sessionInit/start/host" unique_id=1417432387]
 layout_mode = 2
 size_flags_vertical = 3
 
