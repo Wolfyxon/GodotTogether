@@ -68,7 +68,8 @@ func _script_code_changed(editor: ScriptEditorBase, code_edit: CodeEdit) -> void
 	else:
 		diff = get_line_diff("", code_edit.text)
 	
-	print("Script changed %s %s" % [script.resource_path, diff])
+	if is_change_logging_enabled():
+		print("Script changed %s %s" % [script.resource_path, diff])
 	
 	set_last_source_code(script.resource_path, code_edit.text)
 	
