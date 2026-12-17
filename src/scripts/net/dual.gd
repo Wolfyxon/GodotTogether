@@ -193,6 +193,9 @@ func poll() -> void:
 	if not multiplayer: return
 	if not multiplayer.has_multiplayer_peer(): return
 	
+	if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+		return
+	
 	for i in 256:
 		multiplayer.poll()
 
