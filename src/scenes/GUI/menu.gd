@@ -8,7 +8,6 @@ var gui: GodotTogetherGUI
 @onready var update_btn = $topBar/update
 @onready var version_warning = $topBar/versionWarning
 
-@onready var steam_setup = $steamSetup
 @onready var steam_lobbies = $sessionInit/start/join/steam/lobbies/lobbiesVbox
 
 @onready var con_method_input = $sessionInit/pre/method/dropdown
@@ -39,7 +38,6 @@ func _ready() -> void:
 		$sessionInit/pumpkin.visible = main.extras and main.extras.is_halloween()
 		$sessionInit/tree.visible = main.extras and main.extras.is_christmas()
 		
-		steam_setup.main = main
 		steam_lobbies.main = main
 		
 		main_menu()
