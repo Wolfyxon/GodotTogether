@@ -29,7 +29,7 @@ build: clean
 	cp -r $(ESSENTIAL_ROOT_PATHS) $(BUILD_FILES_DIR)
 
 test:
-	godot --path "$(realpath ../../)" --editor --headless --no-header --script addons/GodotTogether/src/scripts/cmdline.gd --gdt-run-tests
+	godot --path "$(realpath ../../)" --editor --headless --no-header --script addons/GodotTogether/src/scripts/cmdline.gd --gdt-run-tests --gdt-test-env
 
 clean:
 	rm -rf $(BUILD_ROOT_DIR)

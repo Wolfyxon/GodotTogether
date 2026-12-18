@@ -119,6 +119,9 @@ func _enter_tree() -> void:
 	post_check_components()
 	
 	if is_test_mode:
+		if GDTCommandLine.should_prepare_test_environment():
+			tests.prepare_test_environment()
+		
 		await tests.wait_for_finish()
 		var code = 0
 		

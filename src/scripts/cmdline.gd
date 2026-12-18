@@ -3,6 +3,8 @@ extends SceneTree
 class_name GDTCommandLine
 
 const TESTS_FLAG = "--gdt-run-tests"
+const TEST_ENV_FLAG = "--gdt-test-env"
+
 const TIMEOUT = 10
 
 var timeout_scheduled = false
@@ -12,11 +14,11 @@ func _init() -> void:
 	start = Time.get_unix_time_from_system()
 	
 	if is_test_mode():
-		
 		timeout_scheduled = true
 		await create_timer(2).timeout
+		
 		enable_plugin()
-
+		
 func _process(_delta: float) -> bool:
 	if not timeout_scheduled:
 		return false
@@ -40,3 +42,6 @@ func enable_plugin() -> void:
 
 static func is_test_mode() -> bool:
 	return TESTS_FLAG in OS.get_cmdline_args()
+
+static func should_prepare_test_environment() -> bool:
+	return TEST_ENV_FLAG in OS.get_cmdline_args()

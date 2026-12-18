@@ -25,10 +25,33 @@ var scene_instance: Node = null
 var created_nodes = []
 
 func _ready() -> void:
-	if TEST_FLAG in OS.get_cmdline_user_args() and not EditorInterface.is_plugin_enabled("GodotTogether"):
+	var args = OS.get_cmdline_user_args()
+	
+	if TEST_FLAG in args and not EditorInterface.is_plugin_enabled("GodotTogether"):
 		EditorInterface.set_plugin_enabled("GodotTogether", true)
 	
 	report_ready()
+
+func prepare_test_environment() -> void:
+	if not main:
+		GDTUtils.printerr_stack("Cannot prepare test env without main")
+	
+	if not main.gui:
+		GDTUtils.printerr_stack("Cannot prepare test env without gui")
+	
+	const ROOT = "res://addons/GodotTogether/"
+	
+	# Open a bunch of scripts alongside non-script text files so
+	# tests involving script editors work in the command line (and GitHub actions)
+	var files = [
+		"CONTRIBUTING.md",
+		"src/scripts/GodotTogether.gd",
+		"install_instructions.txt",
+	]
+	
+	for i in files:
+		main.gui.force_open_file(ROOT + i)
+	# ----------------------------------------------------------------------------
 
 func run_boot_tests() -> void:
 	var tree = get_tree()
