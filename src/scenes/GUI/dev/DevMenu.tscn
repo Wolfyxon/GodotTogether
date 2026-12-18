@@ -373,20 +373,28 @@ theme_type_variation = &"HeaderMedium"
 text = "Script change detection:"
 
 [node name="scriptCurrent" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=1496807096]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Current script:"
+autowrap_mode = 3
 
 [node name="scriptEditor" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=770214051]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Script editor:"
+autowrap_mode = 3
 
 [node name="scriptEditorSetUp" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=782309385]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Editor set up:"
+autowrap_mode = 3
 
 [node name="scriptCodeEditor" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=113385199]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "Script code editor:"
+autowrap_mode = 3
 
 [node name="btnScripts" type="Button" parent="main/scroll/vbox/sync/vbox" unique_id=921130760]
 layout_mode = 2
