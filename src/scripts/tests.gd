@@ -267,6 +267,7 @@ func test_internals() -> bool:
 	var node_wrappers = [
 		gui.scene_editor_tabs,
 		gui.scene_tree_editor,
+		gui.fs_dock_ext,
 		gui.external_file_change_dialog,
 		gui.external_script_change_dialog,
 		

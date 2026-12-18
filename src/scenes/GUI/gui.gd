@@ -14,6 +14,7 @@ var script_editor_mgr: GDTScriptEditorManager = null
 
 var scene_tree_editor = GDTSceneTreeEditor.new()
 var scene_editor_tabs = GDTEditorSceneTabs.new()
+var fs_dock_ext: GDTFileSystemDockExtended = GDTFileSystemDockExtended.new()
 
 var external_file_change_dialog = GDTExternalFileChangeDialog.new()
 var external_script_change_dialog = GDTExternalScriptChangeDialog.new()
@@ -60,6 +61,9 @@ func _process(_delta: float) -> void:
 	
 	if not Engine.is_editor_hint():
 		get_menu_window().visible = true
+
+func force_open_file(path: String) -> void:
+	fs_dock_ext.open_file(path)
 
 func open_dev_menu() -> void:
 	# It doesn't wanna open sometimes
