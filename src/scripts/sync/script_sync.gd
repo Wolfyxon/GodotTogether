@@ -125,10 +125,10 @@ func setup_all_editors() -> void:
 	setup_current_editor()
 	
 	var scripts = EditorInterface.get_script_editor().get_open_scripts()
-	var editors = EditorInterface.get_script_editor().get_open_script_editors()
+	var editors = main.gui.script_editor_mgr.get_open_script_editors_strict()
 	
 	if scripts.size() != editors.size():
-		GDTUtils.printerr_stack("Engine bug! Size of scripts and script editors don't match!")
+		GDTUtils.printerr_stack("Bug! Size of scripts and script editors don't match!")
 		return
 	
 	for i in scripts.size():

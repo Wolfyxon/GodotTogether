@@ -44,7 +44,7 @@ func get_script_from_editor(editor: ScriptEditorBase) -> Script:
 	if editor.is_queued_for_deletion():
 		return
 	
-	var editors = main_editor.get_open_script_editors()
+	var editors = get_open_script_editors_strict()
 	var scripts = main_editor.get_open_scripts()
 	
 	if editors.size() != scripts:
@@ -65,12 +65,31 @@ func get_script_from_editor(editor: ScriptEditorBase) -> Script:
 	
 	return
 
+func get_open_script_editors_strict() -> Array:
+	var res = []
+	var editors = EditorInterface.get_script_editor().get_open_script_editors()
+	
+	for i in editors:
+		if not i: continue
+		if i.is_queued_for_deletion(): continue
+		
+		if i.get_class() == "ScriptTextEditor":
+			res.append(i)
+	
+	return res
+
+func check_editor_path_match(editor: ScriptEditorBase, script_path: String) -> bool:
+	if not editor.name or editor.name.contains("@"):
+		return true # trust me bro
+	
+	return editor.name.get_file() == script_path.get_file()
+
 func get_editor_by_path(script_path: String) -> ScriptEditorBase:
 	if not script_path:
 		return
 	
 	var scripts = main_editor.get_open_scripts()
-	var editors = main_editor.get_open_script_editors()
+	var editors = get_open_script_editors_strict()
 	
 	if scripts.size() != editors.size():
 		return
@@ -87,18 +106,18 @@ func get_editor_by_path(script_path: String) -> ScriptEditorBase:
 			idx = i
 			break
 	
-	if editors.size() <= idx:
+	if editors.size() <= idx: return
+	if idx < 0: return
+	
+	var editor = editors[idx]
+	
+	if not editor or editor.is_queued_for_deletion():
 		return
 	
-	if idx < 0:
+	if not check_editor_path_match(editor, script_path):
 		return
 	
-	var res = editors[idx]
-	
-	if not res or res.is_queued_for_deletion():
-		return
-	
-	return res
+	return editor
 
 func _editor_caret_position_changed(_control: CodeEdit) -> void:
 	if not main: return
