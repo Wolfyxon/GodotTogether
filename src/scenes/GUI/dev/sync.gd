@@ -83,7 +83,7 @@ func _on_btn_scripts_pressed() -> void:
 	var scripts = EditorInterface.get_script_editor().get_open_scripts()
 	
 	for script in scripts:
-		prints(script, script.resource_path)
+		print(script)
 
 	print("-- Total %s scripts --" % scripts.size())
 
@@ -94,6 +94,29 @@ func _on_btn_script_editors_pressed() -> void:
 		prints(editor)
 
 	print("-- Total %s editors --" % editors.size())
+
+func _on_btn_editors_and_scripts_pressed() -> void:
+	var scripts = EditorInterface.get_script_editor().get_open_scripts()
+	var editors = main.gui.script_editor_mgr.get_open_script_editors_strict()
+	
+	if scripts.size() != editors.size():
+		printerr("Script and editor arrays don't match in size!")
+		return
+		
+	for script in scripts:
+		var editor = main.gui.script_editor_mgr.get_editor_by_path(script.resource_path)
+		
+		if not editor:
+			printerr("Missing editor for %s" % script)
+			continue
+		
+		print("%s: %s" % [script, editor])
+	
+		var script2 = main.gui.script_editor_mgr.get_script_from_editor(editor)
+		
+		if script2 != script:
+			printerr("Mismatch when retrieving script from %s" % editor)
+			printerr("%s != %s" % [script2, script])
 
 func _on_btn_files_pressed() -> void:
 	var dict = main.file_sync.file_mod_times
