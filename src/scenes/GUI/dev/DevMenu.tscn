@@ -42,15 +42,15 @@ theme = ExtResource("1_o4f5c")
 script = ExtResource("1_2xnq5")
 
 [node name="main" type="VBoxContainer" parent="." unique_id=1379330167]
-offset_left = 19.0
-offset_top = 19.0
-offset_right = 831.0
-offset_bottom = 781.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 838.0
+offset_bottom = 788.0
 
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 100
+scroll_vertical = 231
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -329,11 +329,9 @@ text = "Dump node classes"
 
 [node name="sync" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1652322024]
 layout_mode = 2
-folded = true
 title = "Sync"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/sync" unique_id=786792079]
-visible = false
 layout_mode = 2
 script = ExtResource("5_govu4")
 
@@ -390,6 +388,14 @@ text = "Editor set up:"
 layout_mode = 2
 text = "Script code editor:"
 
+[node name="btnScripts" type="Button" parent="main/scroll/vbox/sync/vbox" unique_id=921130760]
+layout_mode = 2
+text = "Print open scripts"
+
+[node name="btnScriptEditors" type="Button" parent="main/scroll/vbox/sync/vbox" unique_id=1336808439]
+layout_mode = 2
+text = "Print script editors"
+
 [node name="HSeparator3" type="HSeparator" parent="main/scroll/vbox/sync/vbox" unique_id=328526964]
 layout_mode = 2
 
@@ -428,9 +434,11 @@ text = "Print tracked files"
 
 [node name="net" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1444636490]
 layout_mode = 2
+folded = true
 title = "Network"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/net" unique_id=1579403681]
+visible = false
 layout_mode = 2
 script = ExtResource("5_vk20n")
 
@@ -872,6 +880,8 @@ icon = ExtResource("2_qe0lv")
 [connection signal="pressed" from="main/scroll/vbox/inspector/vbox/btnLoadTree" to="main/scroll/vbox/inspector/vbox" method="_on_btn_load_tree_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/inspector/vbox/btnReloadTree" to="main/scroll/vbox/inspector/vbox" method="_on_btn_reload_tree_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/inspector/vbox/btnClasses" to="main/scroll/vbox/inspector/vbox" method="_on_btn_classes_pressed"]
+[connection signal="pressed" from="main/scroll/vbox/sync/vbox/btnScripts" to="main/scroll/vbox/sync/vbox" method="_on_btn_scripts_pressed"]
+[connection signal="pressed" from="main/scroll/vbox/sync/vbox/btnScriptEditors" to="main/scroll/vbox/sync/vbox" method="_on_btn_script_editors_pressed"]
 [connection signal="pressed" from="main/scroll/vbox/sync/vbox/btnFiles" to="main/scroll/vbox/sync/vbox" method="_on_btn_files_pressed"]
 [connection signal="visibility_changed" from="main/scroll/vbox/net/vbox" to="main/scroll/vbox/net/vbox" method="_on_visibility_changed"]
 [connection signal="pressed" from="main/scroll/vbox/net/vbox/ignoreAlivePing" to="main/scroll/vbox/net/vbox" method="_on_ignore_alive_ping_pressed"]

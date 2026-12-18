@@ -79,6 +79,21 @@ func _on_enabled_pressed() -> void:
 		setup()
 		first_run = false
 
+func _on_btn_scripts_pressed() -> void:
+	var scripts = EditorInterface.get_script_editor().get_open_scripts()
+	
+	for script in scripts:
+		prints(script, script.resource_path)
+
+	print("-- Total %s scripts --" % scripts.size())
+
+func _on_btn_script_editors_pressed() -> void:
+	var editors = EditorInterface.get_script_editor().get_open_script_editors()
+	
+	for editor in editors:
+		prints(editor)
+
+	print("-- Total %s editors --" % editors.size())
 
 func _on_btn_files_pressed() -> void:
 	var dict = main.file_sync.file_mod_times
