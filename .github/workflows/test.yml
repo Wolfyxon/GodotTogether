@@ -29,7 +29,7 @@ jobs:
       run: touch project.godot && mkdir -p addons/GodotTogether
 
     - name: Install project icon
-      run: cp /tmp/plugin/tmp/plugin/*/src/img/mouse.svg icon.svg
+      run: cp /tmp/plugin/*/src/img/mouse.svg icon.svg
 
     - name: Install plugin
       run: shopt -s dotglob && mv /tmp/plugin/* addons/GodotTogether
