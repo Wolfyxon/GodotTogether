@@ -25,8 +25,11 @@ jobs:
     - name: Temporarily move plugin out
       run: shopt -s dotglob && mkdir -p /tmp/plugin && mv * /tmp/plugin
 
-    - name: Setup project
+    - name: Initialize project
       run: touch project.godot && mkdir -p addons/GodotTogether
+
+    - name: Install project icon
+      run: cp /tmp/plugin/tmp/plugin/*/src/img/mouse.svg icon.svg
 
     - name: Install plugin
       run: shopt -s dotglob && mv /tmp/plugin/* addons/GodotTogether
