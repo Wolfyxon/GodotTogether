@@ -47,7 +47,7 @@ func get_script_from_editor(editor: ScriptEditorBase) -> Script:
 	var editors = get_open_script_editors_strict()
 	var scripts = main_editor.get_open_scripts()
 	
-	if editors.size() != scripts:
+	if editors.size() != scripts.size():
 		return
 	
 	var idx = editors.find(editor)
@@ -78,11 +78,52 @@ func get_open_script_editors_strict() -> Array:
 	
 	return res
 
+# Not path!!!
+func get_editor_file_name(editor: ScriptEditorBase) -> String:
+	if editor.is_queued_for_deletion(): return ""
+	
+	var tabc = editor.get_parent()
+	
+	if not tabc or not tabc is TabContainer:
+		push_warning("Parent of script editor is not a TabContainer! Using a risky method! Report this!")
+		return estimate_file_name_from_node_name(editor.name)
+		
+	tabc = tabc as TabContainer
+	
+	var idx = editor.get_index()
+	
+	return tabc.get_tab_title(idx)
+
+static func estimate_file_name_from_node_name(text: String) -> String:
+	if not text: 
+		return text
+	
+	if text == "_":
+		return text
+	
+	var regex = RegEx.create_from_string("_(?=[^_]*$)")
+	
+	if not regex:
+		GDTUtils.printerr_stack("RegEx compile error")
+		return ""
+	
+	var res = regex.search(text)
+	
+	if not res:
+		return text
+	
+	var idx = res.get_start()
+	
+	if idx != -1:
+		text = text.substr(0, idx) + "." + text.substr(idx + 1)
+	
+	return text
+
 func check_editor_path_match(editor: ScriptEditorBase, script_path: String) -> bool:
 	if not editor.name or editor.name.contains("@"):
 		return true # trust me bro
 	
-	return editor.name.get_file() == script_path.get_file()
+	return get_editor_file_name(editor) == script_path.get_file()
 
 func get_editor_by_path(script_path: String) -> ScriptEditorBase:
 	if not script_path:

@@ -2063,6 +2063,29 @@ func test_line_diff_modify_add() -> bool:
 	
 	return true
 
+func test_file_name_from_node_name() -> bool:
+	var map = {
+		# node name: file name
+		"": "",
+		"_": "_",
+		"same": "same",
+		"dots.txt": "dots.txt",
+		"_gitignore": ".gitignore",
+		"hello_gd": "hello.gd",
+		"_hello_world_txt": "_hello_world.txt"
+	}
+	
+	for node_name in map:
+		var exp_file_name = map[node_name]
+		var file_name_res = GDTScriptEditorManager.estimate_file_name_from_node_name(node_name)
+		
+		if file_name_res != exp_file_name:
+			printerr("File name mismatch for '%s'" % node_name)
+			printerr("'%s' != '%s'" % [file_name_res, exp_file_name])
+			return false
+	
+	return true
+
 func test_script_editor() -> bool:
 	if not main.gui:
 		printerr("gui is null")
