@@ -2063,6 +2063,67 @@ func test_line_diff_modify_add() -> bool:
 	
 	return true
 
+func test_script_editor() -> bool:
+	if not main.gui:
+		printerr("gui is null")
+		return false
+	
+	var editor_mgr = main.gui.script_editor_mgr
+	
+	if not editor_mgr:
+		printerr("Script editor manager is null")
+		return false
+	
+	var scripts = EditorInterface.get_script_editor().get_open_scripts()
+	var editors = editor_mgr.get_open_script_editors_strict()
+	
+	if scripts.size() != editors.size():
+		printerr("Scripts & editors size mismatch")
+		
+		printerr("Editors (%s):" % editors.size())
+		for i in editors:
+			printerr(i)
+		
+		printerr("Scripts (%s):" % scripts.size())
+		for i in scripts:
+			printerr(i)
+		
+		return false
+	
+	if not editors:
+		push_warning("No script editors are open. Test cannot continue.")
+		return true
+	
+	var ok = true
+	
+	for editor in editors:
+		if not editor:
+			printerr("Found null editor")
+			printerr(editors)
+			return false
+		
+		var script = editor_mgr.get_script_from_editor(editor)
+		
+		if not script:
+			printerr("Failed to get script from: %s" % editor)
+			ok = false
+	
+	for script in scripts:
+		if not script:
+			printerr("Found null script")
+			printerr(scripts)
+			return false
+		
+		var editor = editor_mgr.get_editor_by_path(script.resource_path)
+		
+		if not editor:
+			printerr("Failed to get editor for: %s" % script)
+			ok = false
+	
+	if not ok: 
+		return false
+	
+	return true
 
 static func _dummy_function(data = ""):
 	return data
