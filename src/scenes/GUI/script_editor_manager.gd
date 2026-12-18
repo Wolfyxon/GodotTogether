@@ -92,7 +92,7 @@ func get_editor_file_name(editor: ScriptEditorBase) -> String:
 	
 	var idx = editor.get_index()
 	
-	return tabc.get_tab_title(idx)
+	return tabc.get_tab_title(idx).replace("(*)", "")
 
 static func estimate_file_name_from_node_name(text: String) -> String:
 	if not text: 
