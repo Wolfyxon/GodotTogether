@@ -14,7 +14,7 @@ func _init() -> void:
 	if is_test_mode():
 		
 		timeout_scheduled = true
-		await create_timer(1.5).timeout
+		await create_timer(2).timeout
 		enable_plugin()
 
 func _process(_delta: float) -> bool:
