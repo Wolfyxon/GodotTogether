@@ -4,8 +4,17 @@ class_name GDTUnitTests
 
 const TEST_FLAG = "--gdt-run-tests"
 
-var success_count = 0
-var fail_count = 0
+enum TestResult {
+	OK,
+	ERR,
+	WARN,
+	SKIPPED
+}
+
+var success_count: int = 0
+var fail_count: int = 0
+var warn_count: int = 0
+var skip_count: int = 0
 
 var test_times = {}
 var longest_test_name = 0
@@ -44,13 +53,29 @@ func exec_test(f: Callable) -> void:
 	
 	test_times[test_name] = time
 	
-	if res:
-		print_rich("%s : [color=green]Ok[/color]   %s s" % [spaced_name, time])
+	if typeof(res) == TYPE_BOOL:
+		if res:
+			res = TestResult.OK
+		else:
+			res = TestResult.ERR
+	
+	var label = "[color=pink]???[/color]"
+	
+	if res == TestResult.OK:
+		label = "[color=green]Ok[/color]"
 		success_count += 1
-	else:
-		print_rich("%s : [color=red]FAIL[/color]   %s s" % [spaced_name, time])
+	elif res == TestResult.ERR:
+		label = "[color=red]FAIL[/color]"
 		fail_count += 1
-		
+	elif res == TestResult.WARN:
+		label = "[color=yellow]WARN[/color]"
+		warn_count += 1
+	elif res == TestResult.SKIPPED:
+		label = "[color=cyan]SKIP[/color]"
+		skip_count += 1
+	
+	print_rich("%s : %s   %s s" % [spaced_name, label, time])
+	
 	cleanup_tests()
 
 func cleanup_tests() -> void:
@@ -103,11 +128,20 @@ func run_tests() -> void:
 	print("Slowest: ", get_by_slowest().slice(0, 5))
 	
 	var fail_str = fail_count
+	var warn_str = warn_count
+	var skipped_str = skip_count
 	
 	if fail_count != 0:
 		fail_str = "[color=red]%s[/color]" % fail_count
 	
+	if warn_count != 0:
+		warn_str = "[color=yellow]%s[/color]" % warn_count
+	
+	if skip_count != 0:
+		skipped_str = "[color=cyan]%s[/color]" % skip_count
+	
 	print_rich("Successful: %s | Failed: %s" % [success_count, fail_str])
+	print_rich("Warning: %s | Skipped: %s" % [warn_str, skipped_str])
 	print("------------------------------------")
 	
 	if scene_instance and not scene_instance.is_queued_for_deletion():
@@ -118,6 +152,9 @@ func run_tests() -> void:
 func reset() -> void:
 	success_count = 0
 	fail_count = 0
+	warn_count = 0
+	skip_count = 0
+	
 	test_times.clear()
 
 func is_running() -> bool:
@@ -1141,12 +1178,12 @@ func test_object_setget_props() -> bool:
 	
 	return true
 
-func test_node_change_applying_deep_setget() -> bool:
+func test_node_change_applying_deep_setget():
 	const TEX_PATH = "res://icon.svg"
 	
 	if not FileAccess.file_exists(TEX_PATH):
 		push_warning("%s doesn't exist in project. The test cannot continue" % TEX_PATH)
-		return true
+		return TestResult.SKIPPED
 	
 	var texture = load(TEX_PATH)
 	
@@ -2086,7 +2123,7 @@ func test_file_name_from_node_name() -> bool:
 	
 	return true
 
-func test_script_editor() -> bool:
+func test_script_editor():
 	if not main.gui:
 		printerr("gui is null")
 		return false
@@ -2115,7 +2152,7 @@ func test_script_editor() -> bool:
 	
 	if not editors:
 		push_warning("No script editors are open. Test cannot continue.")
-		return true
+		return TestResult.SKIPPED
 	
 	var ok = true
 	
