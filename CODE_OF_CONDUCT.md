@@ -1,4 +1,5 @@
-# GodotTogether Code of Conduct
+# Code of Conduct
+This document applies to developers and contributors of the GodotTogether project.
 
 GodotTogether aims to be a universal project made for everyone, by everyone.
 It does not aim to engage in politics or favor or discriminate any groups of people.
