@@ -93,7 +93,6 @@ func _enter_tree() -> void:
 	if ENABLE_CUSTOM_LOGGER:
 		logger = GDTLogger.new()
 		logger.attach()
-		
 		logger.error_spam_detected.connect(_error_spam)
 	
 	init_components()
@@ -108,6 +107,11 @@ func _enter_tree() -> void:
 	
 	var is_test_mode = GDTCommandLine.is_test_mode()
 
+	if is_test_mode:
+		if GDTCommandLine.should_prepare_test_environment():
+			tests.prepare_test_environment()
+			await get_tree().process_frame
+	
 	if settings.get_setting("dev/run_tests_on_start") or is_test_mode:
 		tests.run_boot_tests()
 	
@@ -119,9 +123,6 @@ func _enter_tree() -> void:
 	post_check_components()
 	
 	if is_test_mode:
-		if GDTCommandLine.should_prepare_test_environment():
-			tests.prepare_test_environment()
-		
 		await tests.wait_for_finish()
 		var code = 0
 		
@@ -205,7 +206,7 @@ func init_components() -> void:
 	]
 	
 	# The array may become empty or null if an error occurs
-	if not components or components.is_empty():
+	if not components:
 		gui.get_menu_window().set_error_of_death(
 			"Plugin failed to load", 
 			"Error initializing components, please report this."
