@@ -2,14 +2,20 @@
 extends GDTComponent
 class_name GDTUnitTests
 
-const TEST_FLAG = "--gdt-run-tests"
-
 enum TestResult {
 	OK,
 	ERR,
 	WARN,
 	SKIPPED
 }
+
+const TEST_FLAG = "--gdt-run-tests"
+
+const TEST_TEXT_FILES = [
+	"CONTRIBUTING.md",
+	"src/scripts/GodotTogether.gd",
+	"install_instructions.txt",
+]
 
 var success_count: int = 0
 var fail_count: int = 0
@@ -39,18 +45,11 @@ func prepare_test_environment() -> void:
 	if not main.gui:
 		GDTUtils.printerr_stack("Cannot prepare test env without gui")
 	
-	const ROOT = "res://addons/GodotTogether/"
-	
 	# Open a bunch of scripts alongside non-script text files so
 	# tests involving script editors work in the command line (and GitHub actions)
-	var files = [
-		"CONTRIBUTING.md",
-		"src/scripts/GodotTogether.gd",
-		"install_instructions.txt",
-	]
 	
-	for i in files:
-		main.gui.force_open_file(ROOT + i)
+	for i in TEST_TEXT_FILES:
+		main.gui.force_open_file(main.TARGET_PLUGIN_PATH + "/" + i)
 	# ----------------------------------------------------------------------------
 
 func run_boot_tests() -> void:
@@ -2206,6 +2205,31 @@ func test_script_editor():
 	
 	if not ok: 
 		return false
+	
+	return true
+
+func test_fs_dock() -> bool:
+	var dock = main.gui.fs_dock_ext
+	
+	if not dock:
+		printerr("fs_dock_ext is null")
+		return false
+	
+	if not dock.get_tree_node():
+		printerr("FS dock tree node not found")
+		return false
+	
+	if not dock.get_tree_root():
+		printerr("FS dock tree root not found")
+		return false
+	
+	for i in TEST_TEXT_FILES:
+		var path = main.TARGET_PLUGIN_PATH + "/" + i
+		var item = dock.get_file_item(path)
+		
+		if not item:
+			printerr("File item not found for: %s" % path) 
+			return false
 	
 	return true
 
