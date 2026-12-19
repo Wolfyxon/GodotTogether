@@ -14,8 +14,9 @@ func _init() -> void:
 	start = Time.get_unix_time_from_system()
 	
 	if is_test_mode():
+		print("[GodotTogether] Test mode enabled! Plugin will start after waiting.")
 		timeout_scheduled = true
-		await create_timer(2).timeout
+		await create_timer(3).timeout
 		
 		enable_plugin()
 		
