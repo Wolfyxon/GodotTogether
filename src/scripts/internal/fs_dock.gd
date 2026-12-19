@@ -6,7 +6,6 @@ var _tree: Tree = null
 
 func _wrapper_init() -> void:
 	node = EditorInterface.get_file_system_dock()
-	open_file("res://addons/GodotTogether/CONTRIBUTING.md")
 
 func get_tree_node() -> Tree:
 	if _tree:
