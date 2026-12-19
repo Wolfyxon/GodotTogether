@@ -8,6 +8,9 @@ ZIP_PATH := $(BUILD_ROOT_DIR)/GodotTogether.zip
 
 ESSENTIAL_ROOT_PATHS := src plugin.cfg .gitignore install_instructions.txt LICENSE
 
+CMD_HANDLER_SCRIPT := addons/GodotTogether/src/scripts/cmdline.gd
+CMD_FLAGS := --path "$(realpath ../../)" --editor --headless --no-header --script $(CMD_HANDLER_SCRIPT)
+
 .PHONY: release build test clean
 
 release: build
@@ -29,7 +32,7 @@ build: clean
 	cp -r $(ESSENTIAL_ROOT_PATHS) $(BUILD_FILES_DIR)
 
 test:
-	godot --path "$(realpath ../../)" --editor --headless --no-header --script addons/GodotTogether/src/scripts/cmdline.gd --gdt-run-tests --gdt-test-env
+	godot $(CMD_FLAGS) --gdt-run-tests --gdt-test-env
 
 clean:
 	rm -rf $(BUILD_ROOT_DIR)

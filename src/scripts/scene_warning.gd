@@ -33,10 +33,15 @@ func _process(_delta: float) -> void:
 		visible = false
 
 
-func add(new_container: int):
+func add_to(new_container: int):
 	container = new_container
 	main.add_control_to_container(new_container, self)
 
 func remove():
 	main.remove_control_from_container(container, self)
 	queue_free()
+
+static func setup(_main: GodotTogether) -> void:
+	GDTSceneWarning.new(_main).add_to(EditorPlugin.CONTAINER_CANVAS_EDITOR_MENU)
+	GDTSceneWarning.new(_main).add_to(EditorPlugin.CONTAINER_SPATIAL_EDITOR_MENU)
+	
