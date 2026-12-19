@@ -113,6 +113,7 @@ func _enter_tree() -> void:
 	
 	setup_chat()
 	
+	GDTScriptWarning.new(self).setup()
 	GDTSceneWarning.new(self).add(CONTAINER_CANVAS_EDITOR_MENU)
 	GDTSceneWarning.new(self).add(CONTAINER_SPATIAL_EDITOR_MENU)
 	
