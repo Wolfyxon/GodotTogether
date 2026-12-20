@@ -243,11 +243,17 @@ static func read_chunks_callback(
 	
 	file.close()
 
+# cleanup this, temp fix attempt
+var file_write_mutex := Mutex.new()
+var file_size_wait_mutex := Mutex.new() 
+
 func wait_for_file_size(
 	path: String, 
 	expected_size: int, 
 	timeout := 5.0
 ) -> bool:
+	file_size_wait_mutex.lock()
+	
 	var size = -1
 	var time_end = Time.get_ticks_msec() + timeout * 1000
 	
@@ -255,11 +261,14 @@ func wait_for_file_size(
 		size = FileAccess.get_size(path)
 		
 		if size == -1:
+			file_size_wait_mutex.unlock()
 			return false
 		
 		if size >= expected_size:
+			file_size_wait_mutex.unlock()
 			return true
 	
+	file_size_wait_mutex.unlock()
 	return false
 
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
@@ -269,6 +278,7 @@ func write_file(
 	offset: int = 0,
 	truncate := true
 ) -> void:
+	
 	if not main.client.validate_s2c(true): 
 		return
 	
@@ -354,6 +364,8 @@ func write_file(
 		)
 		return
 	
+	file_write_mutex.lock()
+	
 	if offset != 0:
 		file.seek(file.get_length())
 	
@@ -364,6 +376,8 @@ func write_file(
 	queue_reimport.call_deferred(path)
 	
 	resume.call_deferred()
+	
+	file_write_mutex.unlock()
 	
 	if path.get_extension() == "gd":
 		EditorInterface.get_script_editor().reload_open_files.call_deferred()
