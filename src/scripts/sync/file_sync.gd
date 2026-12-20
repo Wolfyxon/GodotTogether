@@ -243,6 +243,25 @@ static func read_chunks_callback(
 	
 	file.close()
 
+func wait_for_file_size(
+	path: String, 
+	expected_size: int, 
+	timeout := 5.0
+) -> bool:
+	var size = -1
+	var time_end = Time.get_ticks_msec() + timeout * 1000
+	
+	while Time.get_ticks_msec() < time_end:
+		size = FileAccess.get_size(path)
+		
+		if size == -1:
+			return false
+		
+		if size >= expected_size:
+			return true
+	
+	return false
+
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func write_file(
 	path: String, 
@@ -318,6 +337,13 @@ func write_file(
 	total_received_bytes += buf_size
 	last_received_file = path
 	
+	if offset != 0:
+		if not wait_for_file_size(path, offset):
+			var size = FileAccess.get_size(path)
+			
+			GDTUtils.printerr_stack("Offset (%s) greater than file length (%s): %s" % [offset, size, path])
+			return
+	
 	var file = FileAccess.open(path, mode)
 	var err = FileAccess.get_open_error()
 
@@ -329,14 +355,7 @@ func write_file(
 		return
 	
 	if offset != 0:
-		var file_len = file.get_length()
-		
-		if file_len < offset:
-			GDTUtils.printerr_stack("Offset (%s) greater than file length (%s): %s" % [offset, file_len, path])
-			file.close()
-			return
-		
-		file.seek(offset)
+		file.seek(file.get_length())
 	
 	pause()
 	
