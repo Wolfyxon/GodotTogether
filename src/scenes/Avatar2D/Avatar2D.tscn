@@ -37,9 +37,12 @@ mouse_filter = 2
 script = ExtResource("1_sptkx")
 
 [node name="cursor" type="TextureRect" parent="." unique_id=469316447]
+custom_minimum_size = Vector2(35, 45)
 layout_mode = 0
 anchor_right = 0.03046875
 anchor_bottom = 0.07041666
+offset_right = -0.10000229
+offset_bottom = -0.62999344
 mouse_filter = 2
 texture = ExtResource("2_8nie3")
 expand_mode = 1
