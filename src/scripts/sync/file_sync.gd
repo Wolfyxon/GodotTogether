@@ -12,6 +12,9 @@ const MAX_SCRIPT_SIZE = 1024 * 1024 * 3 # 3 MB
 var scan_timer = Timer.new()
 var internal_scan_timer = Timer.new()
 
+var file_write_mutex := Mutex.new()
+var file_size_wait_mutex := Mutex.new()
+
 var file_mod_times := {}
 var reimport_queue = []
 
@@ -242,10 +245,6 @@ static func read_chunks_callback(
 			break
 	
 	file.close()
-
-# cleanup this, temp fix attempt
-var file_write_mutex := Mutex.new()
-var file_size_wait_mutex := Mutex.new() 
 
 func wait_for_file_size(
 	path: String, 
