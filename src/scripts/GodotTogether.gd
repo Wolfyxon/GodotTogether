@@ -344,9 +344,15 @@ func restart() -> void:
 
 func is_session_active() -> bool:
 	return (
+		Engine.is_editor_hint() and
+		
 		multiplayer and
 		multiplayer.has_multiplayer_peer() and
-		Engine.is_editor_hint() and
+		(
+			multiplayer.multiplayer_peer == client.client_peer
+			or 
+			multiplayer.multiplayer_peer == server.server_peer
+		) and
 		(
 			(client.client_peer and GDTUtils.is_peer_connected(client.client_peer)) or 
 			(server.server_peer and GDTUtils.is_peer_connected(server.server_peer))
