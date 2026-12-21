@@ -265,6 +265,12 @@ func is_local() -> bool:
 		GDTUtils.printerr_stack("Unable to check if user is local. main is null")
 		return false
 	
+	if not main.multiplayer:
+		return false
+	
+	if not main.multiplayer.has_multiplayer_peer():
+		return false
+	
 	return id == main.multiplayer.get_unique_id()
 
 func get_type_as_string() -> String:
