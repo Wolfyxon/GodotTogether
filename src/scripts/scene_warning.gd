@@ -31,6 +31,12 @@ func get_message() -> Array:
 	
 	var scene = EditorInterface.get_edited_scene_root()
 	
+	if main.client.is_active() and not main.client.is_fully_synced:
+		return [
+			"Project still downloading",
+			"The project files are still downloading, so scenes are not being currently synced."
+		]
+	
 	if not scene:
 		return [
 			"Not syncing scene without nodes!",
