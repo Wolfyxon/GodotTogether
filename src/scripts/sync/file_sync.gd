@@ -365,25 +365,28 @@ func write_file(
 			GDTUtils.printerr_stack("Offset (%s) greater than file length (%s): %s" % [offset, size, path])
 			return
 	
+	file_write_mutex.lock()
+	
 	var file = FileAccess.open(path, mode)
 	var err = FileAccess.get_open_error()
 
-	if err != OK:
+	if not file:
 		GDTUtils.printerr_stack(
 			"Failed to open %s: %s\nOffset: %s Truncate: %s" % 
 			[path, error_string(err), offset, truncate]
 		)
+		
+		file_write_mutex.unlock()
 		return
-	
-	file_write_mutex.lock()
 	
 	if offset != 0:
 		file.seek(file.get_length())
 	
 	pause()
 	
-	file.store_buffer(buffer)
-	file.close()
+	if not file.store_buffer(buffer):
+		GDTUtils.printerr_stack("Failed to write data into %s" % path)
+		
 	queue_reimport.call_deferred(path)
 	
 	resume.call_deferred()
@@ -395,7 +398,6 @@ func write_file(
 		main.script_security.check_for_tool_script(path, buffer)
 	else:
 		EditorInterface.get_resource_filesystem().scan.call_deferred()
-
 
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func delete_file(path: String) -> void:
