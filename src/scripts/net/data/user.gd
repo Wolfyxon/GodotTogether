@@ -33,7 +33,7 @@ enum DisconnectReason {
 	USERNAME_TOO_SHORT,
 	SERVER_ERROR,
 	CLIENT_ERROR,
-	
+	DOWNLOAD_FAIL,
 	EXPIRED
 }
 
@@ -313,6 +313,8 @@ static func disconnect_reason_to_string(reason: DisconnectReason) -> String:
 			return "Server encountered an unknown error. This is a bug."
 		DisconnectReason.CLIENT_ERROR:
 			return "Unknown error"
+		DisconnectReason.DOWNLOAD_FAIL:
+			return "Unable to download project files"
 		DisconnectReason.EXPIRED:
 			return "Your session has expired. Try reconnecting."
 	

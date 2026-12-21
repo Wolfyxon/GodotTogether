@@ -324,7 +324,11 @@ func download_project() -> void:
 	await get_tree().process_frame
 	await get_tree().create_timer(0.25).timeout
 	
-	await main.file_sync.download_project_files(server_data)
+	var download_success = await main.file_sync.download_project_files(server_data)
+	
+	if not download_success and is_active():
+		leave_with_error(GDTUser.DisconnectReason.DOWNLOAD_FAIL)
+		return
 	
 	if is_active():
 		_project_files_downloaded()

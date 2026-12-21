@@ -7,6 +7,7 @@ signal scan_complete
 signal received_file(path: String, size: int, position: int)
 
 const CHUNK_SIZE: int = 1024 * 100 # 100 kB
+const CHUNKS_PER_DOWNLOAD_ITER: int = 16
 const MAX_SCRIPT_SIZE: int = 1024 * 1024 * 3 # 3 MB
 const MAX_PATH_LEN: int = 4096
 const MAX_ABORTED_TRANSFERS: int = 256 # per peer
@@ -26,7 +27,7 @@ var reimport_queue = []
 
 var total_received_bytes: int = 0
 var last_received_file: String = ""
-
+var last_dropped_file: String = "" # some chunks were lost
 
 func _ready() -> void:
 	update_timer_wait_times()
@@ -107,6 +108,7 @@ func ignore_last_changes() -> void:
 func reset() -> void:
 	total_received_bytes = 0
 	last_received_file = ""
+	last_dropped_file = ""
 	aborted_file_transfers.clear()
 
 
@@ -215,7 +217,7 @@ func _file_removed(path: String) -> void:
 		server_broadcast_file_delete(path)
 
 
-func download_project_files(server_info: GDTServerAuthResponse) -> void:
+func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 	var tree = get_tree()
 	var paths = server_info.get_files_to_download()
 	
@@ -226,25 +228,28 @@ func download_project_files(server_info: GDTServerAuthResponse) -> void:
 	
 	for i in paths.size():
 		if not main.is_session_active():
-			return
+			return false
 		
 		var path = paths[i]
 		var file_size = server_info.get_file_size(path)
 		var current_downloaded_bytes = total_received_bytes
 		
-		client_request_file(path)
-		
-		while (
-			main and main.is_session_active() and
-			total_received_bytes - current_downloaded_bytes < file_size and
-			total_received_bytes < download_size
-		):
-			await tree.process_frame
-		
+		for chunk_i in int(float(file_size) / CHUNK_SIZE):
+			client_request_file(path)
+			
+			while (
+				main and main.is_session_active() and
+				total_received_bytes - current_downloaded_bytes < file_size and
+				total_received_bytes < download_size
+			):
+				await tree.process_frame
+			
 		if i % 16 == 0:
 			await tree.create_timer(0.05).timeout
 		if i % 64 == 0:
 			await tree.create_timer(0.1).timeout
+
+	return true
 
 
 func abort_file_transfer(peer_id: int, path: String) -> void:
@@ -433,7 +438,14 @@ func write_file(
 		if not wait_for_file_size(path, offset):
 			var size = FileAccess.get_size(path)
 			
-			GDTUtils.printerr_stack("Offset (%s) greater than file length (%s): %s" % [offset, size, path])
+			GDTUtils.printerr_stack(
+				"Offset (%s) greater than file length (%s): %s" % 
+				[offset, size, path]
+			)
+			
+			last_dropped_file = path
+			_c2s_cancel_file_transfer.rpc_id(1, path)
+			
 			return
 	
 	file_write_mutex.lock()
@@ -631,6 +643,22 @@ func _c2s_request_file(
 		return
 	
 	server_send_file(id, path, offset, size)
+
+
+@rpc("any_peer", "reliable", "call_remote", GDTDual.NetChannel.MAIN)
+func _c2s_cancel_file_transfer(path: String) -> void:
+	if not main.server.validate_c2s():
+		return
+	
+	var id = multiplayer.get_remote_sender_id()
+	
+	if is_file_net_logging_enabled():
+		print("User %s cancelled file request of %s" % path)
+	
+	if not GDTValidator.is_path_safe(path):
+		return
+	
+	abort_file_transfer(id, path)
 
 
 @rpc("any_peer", "reliable", "call_remote", GDTDual.NetChannel.FILES)
