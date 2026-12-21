@@ -14,24 +14,40 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 func _process(_delta: float) -> void:
+	var msg = get_message()
+	
+	if msg:
+		text = msg[0]
+		tooltip_text = msg[1]
+		show()
+	else:
+		text = ""
+		tooltip_text = ""
+		hide()
+
+func get_message() -> Array:
+	if not main: return []
+	if not main.is_session_active(): return []
+	
 	var scene = EditorInterface.get_edited_scene_root()
 	
 	if not scene:
-		text = "Scenes without a root node are not synced!"
-		tooltip_text = "Syncing scenes without a root node is not supported by GodotTogether."
-		visible = true
-	elif scene.scene_file_path.is_empty():
-		text = "Unsaved scenes are not synced!"
-		tooltip_text = "Save this scene to a file to make others see it."
-		visible = true
+		return [
+			"Not syncing scene without nodes!",
+			"Syncing scenes without a root node is not supported by GodotTogether."
+		]
+	elif not scene.scene_file_path:
+		return [
+			"Unsaved scenes not synced!",
+			"Save this scene to a file to make others see it."
+		]
 	elif not GDTValidator.is_path_safe(scene.scene_file_path):
-		text = "This scene is not synced for security."
-		tooltip_text = "This scene belongs to a plugin or is at a location, GodotTogether deems unsafe."
-		visible = true
-	else:
-		tooltip_text = ""
-		visible = false
-
+		return [
+			"Scene not synced for security.",
+			"This scene belongs to a plugin or is at a location, GodotTogether deems unsafe."
+		]
+	
+	return []
 
 func add_to(new_container: int):
 	container = new_container
