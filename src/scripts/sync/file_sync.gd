@@ -227,14 +227,19 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 	var download_size = server_info.get_project_download_size()
 	
 	for i in paths.size():
-		if not main.is_session_active():
-			return false
-		
 		var path = paths[i]
 		var file_size = server_info.get_file_size(path)
-		var current_downloaded_bytes = total_received_bytes
 		
-		for chunk_i in int(float(file_size) / CHUNK_SIZE):
+		var ok = false
+		
+		# TODO: Cleanup this stairy spaghetti
+		for attempt in 3:
+			if not main.is_session_active():
+				return false
+			
+			var current_downloaded_bytes = total_received_bytes
+			
+			last_dropped_file = ""
 			client_request_file(path)
 			
 			while (
@@ -242,12 +247,38 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 				total_received_bytes - current_downloaded_bytes < file_size and
 				total_received_bytes < download_size
 			):
+				if last_dropped_file:
+					break
+				
 				await tree.process_frame
 			
-		if i % 16 == 0:
-			await tree.create_timer(0.05).timeout
-		if i % 64 == 0:
-			await tree.create_timer(0.1).timeout
+			if last_dropped_file == path:
+				printerr("File %s was dropped. Retrying" % path)
+				
+				await tree.create_timer(3).timeout
+				
+				for wait_i in 5:
+					if last_dropped_file != path:
+						break
+						
+					last_dropped_file = ""
+					
+				await tree.create_timer(1).timeout
+				
+				continue
+			
+			ok = true
+			
+			if i % 16 == 0:
+				await tree.create_timer(0.05).timeout
+			if i % 64 == 0:
+				await tree.create_timer(0.1).timeout
+				
+			break
+		
+		if not ok:
+			printerr("Too many attempts to download %s" % path)
+			return false
 
 	return true
 
