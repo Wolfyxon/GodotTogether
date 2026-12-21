@@ -383,7 +383,7 @@ func _c2s_receive_join_data(data_dict: Dictionary) -> void:
 		if username_err == GDTValidator.TextError.TOO_LONG:
 			user.kick(GDTUser.DisconnectReason.USERNAME_TOO_LONG)
 		elif username_err == GDTValidator.TextError.EMPTY:
-			user.kick(GDTUser.DisconnectReason.USERNAME_EMPTY)
+			user.kick(GDTUser.DisconnectReason.USERNAME_TOO_SHORT)
 		else:
 			user.kick(GDTUser.DisconnectReason.INVALID)
 		

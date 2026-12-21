@@ -27,7 +27,7 @@ enum DisconnectReason {
 	
 	# Can reorder. Not yet released
 	USERNAME_TOO_LONG,
-	USERNAME_EMPTY,
+	USERNAME_TOO_SHORT,
 	SERVER_ERROR,
 	CLIENT_ERROR,
 	
@@ -304,8 +304,8 @@ static func disconnect_reason_to_string(reason: DisconnectReason) -> String:
 			return "Your client sent invalid data to the server"
 		DisconnectReason.USERNAME_TOO_LONG:
 			return "Your username is too long"
-		DisconnectReason.USERNAME_EMPTY:
-			return "Your username is empty"
+		DisconnectReason.USERNAME_TOO_SHORT:
+			return "Your username is empty or too short"
 		DisconnectReason.SERVER_ERROR:
 			return "Server encountered an unknown error. This is a bug."
 		DisconnectReason.CLIENT_ERROR:
