@@ -25,13 +25,13 @@ func _process(_delta: float) -> void:
 	if multiplayer:
 		var has_peer = multiplayer.has_multiplayer_peer()
 		$hasPeer.text = "Has peer: %s" % has_peer
-		$isServer.text = "Is server: %s" % (has_peer and multiplayer.is_server())
 		
-		if multiplayer.has_multiplayer_peer():
+		if has_peer:
 			var status = multiplayer.multiplayer_peer.get_connection_status()
 			$peerStatus.text = "Peer status: %s" % status
 			
 			if status != MultiplayerPeer.ConnectionStatus.CONNECTION_DISCONNECTED:
+				$isServer.text = "Is server: %s" % (has_peer and multiplayer.is_server())	
 				$peerCount.text = "Peer count: %s" % multiplayer.get_peers().size()
 				$id.text = "Unique id: %s" % multiplayer.get_unique_id()
 		else:
