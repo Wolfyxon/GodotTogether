@@ -32,7 +32,7 @@ build: clean
 	cp -r $(ESSENTIAL_ROOT_PATHS) $(BUILD_FILES_DIR)
 
 test:
-	godot $(CMD_FLAGS) --gdt-run-tests --gdt-test-env
+	godot $(CMD_FLAGS) --gdt-run-tests --gdt-test-env --gdt-no-update-check
 
 clean:
 	rm -rf $(BUILD_ROOT_DIR)

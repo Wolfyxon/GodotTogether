@@ -119,6 +119,9 @@ func check_cached() -> GDTUpdateCheckResult:
 func conditional_check() -> GDTUpdateCheckResult:
 	if not main: return
 	
+	if "--gdt-no-update-check" in OS.get_cmdline_args():
+		return
+	
 	var settings = main.get_settings()
 	if not settings: return
 	
