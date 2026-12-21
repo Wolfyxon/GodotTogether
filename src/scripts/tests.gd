@@ -1658,7 +1658,6 @@ func test_dict_encryption() -> bool:
 		}
 	}
 	
-	var crypto = Crypto.new()
 	var key = await main.crypto.generate_rsa_async(1024)
 	var encrypted = main.crypto.encrypt_dict(key, dict)
 	
@@ -1681,7 +1680,6 @@ func test_dict_encryption() -> bool:
 	return true
 
 func test_data_encryption() -> bool:
-	var crypto = Crypto.new()
 	var key = await main.crypto.generate_rsa_async(1024)#crypto.generate_rsa(1024)
 	
 	var data = GDTJoinData.new()
