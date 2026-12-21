@@ -6,8 +6,10 @@ signal scan_started
 signal scan_complete
 signal received_file(path: String, size: int, position: int)
 
-const CHUNK_SIZE = 1024 * 100 # 100 kB
-const MAX_SCRIPT_SIZE = 1024 * 1024 * 3 # 3 MB
+const CHUNK_SIZE: int = 1024 * 100 # 100 kB
+const MAX_SCRIPT_SIZE: int = 1024 * 1024 * 3 # 3 MB
+const MAX_PATH_LEN: int = 4096
+const MAX_ABORTED_TRANSFERS: int = 256 # per peer
 
 var scan_timer = Timer.new()
 var internal_scan_timer = Timer.new()
@@ -249,13 +251,22 @@ func abort_file_transfer(peer_id: int, path: String) -> void:
 	if not main.is_session_active():
 		return
 	
-	var arr = aborted_file_transfers.get_or_add(peer_id, [])
+	var path_len = path.length()
+	
+	if path_len > MAX_PATH_LEN:
+		GDTUtils.printerr_stack("Path too long: %s" % path_len)
+		return
+	
+	var arr: Array = aborted_file_transfers.get_or_add(peer_id, [])
 	
 	if path in arr:
 		return
 	
 	if not FileAccess.file_exists(path):
 		return
+	
+	if arr.size() >= MAX_ABORTED_TRANSFERS:
+		arr.pop_front()
 	
 	arr.append(path)
 
