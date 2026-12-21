@@ -217,7 +217,9 @@ func download_project_files(server_info: GDTServerAuthResponse) -> void:
 
 static func read_chunks_callback(
 	path: String, 
-	fn: Callable, 
+	fn: Callable,
+	start := 0,
+	size := -1,
 	chunk_size := CHUNK_SIZE
 ) -> void:
 	var file = FileAccess.open(path, FileAccess.READ)
@@ -229,22 +231,32 @@ static func read_chunks_callback(
 		)
 		return
 	
-	var current_pos = 0
+	var current_pos = start
+	
+	file.seek(start)
 	
 	while true:
-		var buf = file.get_buffer(chunk_size)
-		var size = buf.size()
+		var size_to_read = chunk_size
 		
-		if size <= 0:
+		if size != -1:
+			var remaining = (start + size) - current_pos
+			size_to_read = min(chunk_size, remaining)
+
+			if size_to_read <= 0:
+				break
+		
+		var buf = file.get_buffer(size_to_read)
+		var read_size = buf.size()
+		
+		if read_size <= 0:
 			break
 		
 		var res = await fn.call(buf, current_pos)
-		current_pos += size
+		current_pos += read_size
 		
 		if res == false: # Must be explicit == false
 			break
-	
-	file.close()
+
 
 func wait_for_file_size(
 	path: String, 

@@ -1944,15 +1944,46 @@ func test_fs_tree() -> bool:
 	
 	return true
 
-func test_file_chunking() -> bool:
+func test_full_file_chunking() -> bool:
 	var path = get_script().resource_path
 	
 	var whole_buf = FileAccess.get_file_as_bytes(path)
 	var constructed_buf = []
 	
+	if not whole_buf:
+		printerr("Unable to open own script buffer")
+	
 	GDTFileSync.read_chunks_callback(path, func(buf: PackedByteArray, _i: int):
 		constructed_buf.append_array(buf)
-	, 16)
+	, 0, -1, 16)
+	
+	if whole_buf.size() != constructed_buf.size():
+		printerr("Buffer length: %s != %s" % [whole_buf.size(), constructed_buf.size()])
+		return false
+	
+	for i in whole_buf.size():
+		if whole_buf[i] != constructed_buf[i]:
+			printerr("Buffers don't match")
+			return false
+	
+	return true
+
+func test_partial_file_chunking() -> bool:
+	var path = get_script().resource_path
+	
+	var start = 17
+	var size = 400
+	
+	var whole_buf = FileAccess.get_file_as_bytes(path).slice(start, start + size)
+	var constructed_buf = []
+	
+	if not whole_buf:
+		printerr("Unable to open own script buffer")
+		return false
+	
+	GDTFileSync.read_chunks_callback(path, func(buf: PackedByteArray, _i: int):
+		constructed_buf.append_array(buf)
+	, start, size, 16)
 	
 	if whole_buf.size() != constructed_buf.size():
 		printerr("Buffer length: %s != %s" % [whole_buf.size(), constructed_buf.size()])
