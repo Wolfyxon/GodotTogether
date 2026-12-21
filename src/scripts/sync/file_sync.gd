@@ -510,7 +510,7 @@ func client_request_file(
 	size := -1
 ) -> void:
 	if is_file_net_logging_enabled():
-		print("Requesting file from server: %s" % path)
+		print("Requesting file from server: '%s' pos: %s size: %s" % [path, offset, size])
 	
 	_c2s_request_file.rpc_id(1, path, offset, size)
 
