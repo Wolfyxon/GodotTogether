@@ -24,8 +24,11 @@ enum DisconnectReason {
 	RPC_CHECKSUM_MISMATCH,
 	INVALID,
 	TIMEOUT,
+	# Do not reorder or add anything new above.
+	# Contains critical enums that must work between versions.
+	# ------------------
+	# Can (probably) do whatever you want
 	
-	# Can reorder. Not yet released
 	USERNAME_TOO_LONG,
 	USERNAME_TOO_SHORT,
 	SERVER_ERROR,
