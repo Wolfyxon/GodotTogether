@@ -15,6 +15,10 @@ var internal_scan_timer = Timer.new()
 var file_write_mutex := Mutex.new()
 var file_size_wait_mutex := Mutex.new()
 
+var aborted_file_transfers = {
+	# [peer id]: [paths...]
+}
+
 var file_mod_times := {}
 var reimport_queue = []
 
@@ -101,6 +105,11 @@ func ignore_last_changes() -> void:
 func reset() -> void:
 	total_received_bytes = 0
 	last_received_file = ""
+	aborted_file_transfers.clear()
+
+
+func cleanup_user(id: int) -> void:
+	aborted_file_transfers.erase(id)
 
 
 func update_file(path: String) -> void:
@@ -236,6 +245,21 @@ func download_project_files(server_info: GDTServerAuthResponse) -> void:
 			await tree.create_timer(0.1).timeout
 
 
+func abort_file_transfer(peer_id: int, path: String) -> void:
+	if not main.is_session_active():
+		return
+	
+	var arr = aborted_file_transfers.get_or_add(peer_id, [])
+	
+	if path in arr:
+		return
+	
+	if not FileAccess.file_exists(path):
+		return
+	
+	arr.append(path)
+
+
 static func read_chunks_callback(
 	path: String, 
 	fn: Callable,
@@ -302,6 +326,20 @@ func wait_for_file_size(
 	
 	file_size_wait_mutex.unlock()
 	return false
+
+
+func is_transfer_aborted_for_file(peer_id: int, path: String) -> bool:
+	return (
+		(peer_id in aborted_file_transfers) and
+		path in aborted_file_transfers[peer_id]
+	)
+
+
+func release_file_transfer_abort(peer_id: int, path: String) -> void:
+	if not peer_id in aborted_file_transfers:
+		return
+		
+	aborted_file_transfers[peer_id].erase(path)
 
 
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
@@ -486,6 +524,8 @@ func server_send_file(
 	var data = {"i": 0}
 	var tree = get_tree()
 	
+	release_file_transfer_abort(peer_id, path)
+	
 	read_chunks_callback(path, func(buf: PackedByteArray, cursor: int):
 		if not main.server.is_active():
 			return false
@@ -495,6 +535,9 @@ func server_send_file(
 		if not user: return false
 		if not user.authenticated: return false
 		if not user.is_peer_connected(): return false
+		
+		if is_transfer_aborted_for_file(peer_id, path):
+			return false
 		
 		if is_file_net_logging_enabled():
 			print("Sending chunk to client: %s %s pos: %s" % [peer_id, path, cursor])

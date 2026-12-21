@@ -112,6 +112,8 @@ func _peer_disconnected(id: int) -> void:
 	var user_dict = user.to_dict()
 
 	auth_rpc(main.client._s2c_user_disconnected, [user_dict])
+	
+	main.file_sync.cleanup_user(id)
 	main.dual._user_disconnected(user)
 
 
