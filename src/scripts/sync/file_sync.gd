@@ -450,7 +450,12 @@ func server_broadcast_file_at_path(path: String, sender := 0) -> void:
 func server_broadcast_file_delete(path: String, sender := 0) -> void:
 	main.server.auth_rpc(delete_file, [path], [sender])
 
-func server_send_file(peer_id: int, path: String) -> void:
+func server_send_file(
+	peer_id: int, 
+	path: String,
+	offset := 0,
+	size := -1
+) -> void:
 	var data = {"i": 0}
 	var tree = get_tree()
 	
@@ -482,27 +487,39 @@ func server_send_file(peer_id: int, path: String) -> void:
 			await tree.create_timer(1).timeout
 		
 		data.i += 1
-	)
+	, offset, size)
 
-func client_send_file_to_server(path: String) -> void:
-	read_chunks_callback(path, func(buf: PackedByteArray, i: int):
+func client_send_file_to_server(
+	path: String,
+	offset := 0,
+	size := -1
+) -> void:
+	read_chunks_callback(path, func(buf: PackedByteArray, pos: int):
 		_c2s_request_file_write.rpc_id(
 			1, 
 			path, 
 			buf, 
-			i, 
-			i == 0
+			pos, 
+			pos == 0
 		)
-	)
-	
-func client_request_file(path: String) -> void:
+	, offset, size)
+
+func client_request_file(
+	path: String,
+	offset := 0,
+	size := -1
+) -> void:
 	if is_file_net_logging_enabled():
 		print("Requesting file from server: %s" % path)
 	
-	_c2s_request_file.rpc_id(1, path)
+	_c2s_request_file.rpc_id(1, path, offset, size)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _c2s_request_file(path: String) -> void:
+func _c2s_request_file(
+	path: String,
+	offset := 0,
+	size := -1
+) -> void:
 	var id = multiplayer.get_remote_sender_id()
 	var user = main.dual.get_user_by_id(id)
 
@@ -529,7 +546,7 @@ func _c2s_request_file(path: String) -> void:
 	if not FileAccess.file_exists(path):
 		return
 	
-	server_send_file(id, path)
+	server_send_file(id, path, offset, size)
 
 @rpc("any_peer", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func _c2s_request_file_write(

@@ -38,8 +38,16 @@ func enable_plugin() -> void:
 	while root.get_child_count() == 0:
 		await process_frame
 	
+	await process_frame
+	await process_frame
+	
+	try_enable_plugin()
+	await process_frame
+	try_enable_plugin()
+
+func try_enable_plugin() -> void:
 	if not EditorInterface.is_plugin_enabled("GodotTogether"):
-		EditorInterface.set_plugin_enabled("GodotTogether", true)
+			EditorInterface.set_plugin_enabled("GodotTogether", true)
 
 static func is_test_mode() -> bool:
 	return TESTS_FLAG in OS.get_cmdline_args()
