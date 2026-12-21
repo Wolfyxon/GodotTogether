@@ -189,11 +189,15 @@ func _users_listed(new_users: Array[GDTUser]) -> void:
 		create_avatar_3d(user)
 		main.script_sync.create_user_caret(user)
 
+func can_poll() -> bool:
+	return (
+		multiplayer and
+		multiplayer.has_multiplayer_peer() and
+		multiplayer.multiplayer_peer.get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED
+	)
+
 func poll() -> void:
-	if not multiplayer: return
-	if not multiplayer.has_multiplayer_peer(): return
-	
-	if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+	if not can_poll():
 		return
 	
 	for i in 512:
@@ -429,7 +433,7 @@ func receive_selection(node_paths: Array, scene_path: String) -> void:
 		
 		item.set_custom_bg_color(0, color)
 
-@rpc("any_peer", "reliable", "call_remote", NetChannel.USER_STATE)
+@rpc("any_peer", "unreliable", "call_remote", NetChannel.USER_STATE)
 func receive_current_scene(path: String) -> void:
 	var id = multiplayer.get_remote_sender_id()
 	var user = get_user_by_id(id)
@@ -441,7 +445,7 @@ func receive_current_scene(path: String) -> void:
 	user.current_scene = path
 	update_scene_colors()
 
-@rpc("any_peer", "reliable", "call_remote", NetChannel.USER_STATE)
+@rpc("any_peer", "unreliable_ordered", "call_remote", NetChannel.USER_STATE)
 func receive_current_script(path: String, line: int = 0, column: int = 0) -> void:
 	var id = multiplayer.get_remote_sender_id()
 	var user = get_user_by_id(id)
