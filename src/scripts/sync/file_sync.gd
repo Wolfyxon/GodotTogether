@@ -214,6 +214,9 @@ func download_project_files(server_info: GDTServerAuthResponse) -> void:
 		
 		if i % 16 == 0:
 			await tree.create_timer(0.05).timeout
+		if i % 64 == 0:
+			await tree.create_timer(0.1).timeout
+		
 
 static func read_chunks_callback(
 	path: String, 
