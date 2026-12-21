@@ -308,6 +308,7 @@ func check_disk_space_for_downloads(data: GDTServerAuthResponse) -> bool:
 	
 	return true
 
+
 func download_project() -> void:
 	if not server_data:
 		GDTUtils.printerr_stack("Cannot download project. server_data null")
@@ -328,12 +329,15 @@ func download_project() -> void:
 	if is_active():
 		_project_files_downloaded()
 
+
 func got_ping() -> void:
 	last_received_ping = Time.get_unix_time_from_system()
+
 
 @rpc("authority", "reliable")
 func _s2c_receive_kick_reason(reason: GDTUser.DisconnectReason) -> void:
 	disconnect_reason = reason
+
 
 @rpc("authority", "reliable")
 func _s2c_connection_ack(data_dict: Dictionary) -> void:
@@ -352,6 +356,7 @@ func _s2c_connection_ack(data_dict: Dictionary) -> void:
 		leave_with_error(GDTUser.DisconnectReason.SERVER_ERROR)
 		return
 
+
 @rpc("authority", "unreliable", "call_remote", GDTDual.NetChannel.MISC)
 func _s2c_connection_alive() -> void:
 	if main.settings.get_setting("dev/log_incoming_alive_pings"):
@@ -359,6 +364,7 @@ func _s2c_connection_alive() -> void:
 	
 	if not ignore_alive_ping:
 		got_ping()
+
 
 @rpc("authority", "reliable")
 func _s2c_auth_successful(data_dict: Dictionary) -> void:
@@ -415,7 +421,8 @@ func _s2c_auth_successful(data_dict: Dictionary) -> void:
 	main.file_sync.pause()
 	
 	download_project()
-	
+
+
 @rpc("authority", "call_remote", "reliable")
 func _s2c_user_connected(user_dict: Dictionary) -> void:
 	if not validate_s2c(): return
@@ -426,6 +433,7 @@ func _s2c_user_connected(user_dict: Dictionary) -> void:
 	user.main = main
 	main.dual._user_connected(user)
 
+
 @rpc("authority", "call_remote", "reliable")
 func _s2c_user_disconnected(user_dict: Dictionary) -> void:
 	if not validate_s2c(): return
@@ -434,6 +442,7 @@ func _s2c_user_disconnected(user_dict: Dictionary) -> void:
 	if not user: return
 
 	main.dual._user_disconnected(user)
+
 
 func _project_files_downloaded() -> void:
 	print("Project files downloaded")
@@ -455,6 +464,7 @@ func _project_files_downloaded() -> void:
 	
 	main.file_sync.resume()
 
+
 @rpc("authority", "reliable")
 func _s2c_receive_chat_message(text: String, user_id: int) -> void:
 	if not GDTChat.validate_message(text):
@@ -465,6 +475,7 @@ func _s2c_receive_chat_message(text: String, user_id: int) -> void:
 	if not user: return
 	
 	main.get_chat().add_user_message(text, user)
+
 
 func is_active() -> bool:
 	return (

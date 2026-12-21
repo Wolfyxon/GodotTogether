@@ -30,10 +30,10 @@ func _ready() -> void:
 
 func get_message() -> String:
 	if not main: return ""
-	if not main.gui: return ""
+	if not main.get_gui(): return ""
 	
 	var editor_base = EditorInterface.get_script_editor()
-	var editor_mgr = main.gui.script_editor_mgr
+	var editor_mgr = main.get_gui().script_editor_mgr
 	
 	var editor = editor_base.get_current_editor()
 	var script = editor_base.get_current_script()

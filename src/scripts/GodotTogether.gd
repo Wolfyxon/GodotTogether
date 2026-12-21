@@ -131,6 +131,7 @@ func _enter_tree() -> void:
 		
 		get_tree().quit(code)
 
+
 func _exit_tree() -> void:
 	if not plugin_started:
 		return
@@ -160,6 +161,7 @@ func _exit_tree() -> void:
 	cleanup_components()
 	release_lock()
 
+
 func _error_spam() -> void:
 	var msg = GDTUtils.join([
 		"Godot is spamming errors in the console.",
@@ -169,6 +171,7 @@ func _error_spam() -> void:
 	
 	gui.alert(msg)
 	EditorInterface.get_editor_toaster().push_toast(msg, EditorToaster.SEVERITY_ERROR)
+
 
 func init_scene_nodes() -> bool:
 	var ok = true
@@ -189,6 +192,7 @@ func init_scene_nodes() -> bool:
 	chat = chat_scene.instantiate() as GDTChat
 	
 	return true
+
 
 func init_components() -> void:
 	components = [
@@ -220,10 +224,12 @@ func init_components() -> void:
 		i.main = self
 		root.add_child(i)
 
+
 func cleanup_components() -> void:
 	for i in components:
 		if i:
 			i.queue_free()
+
 
 func create_lock() -> bool:
 	if EditorInterface.has_meta(_META_LOCK_NAME):
@@ -245,8 +251,10 @@ func create_lock() -> bool:
 	
 	return true
 
+
 func release_lock() -> void:
 	EditorInterface.remove_meta(_META_LOCK_NAME)
+
 
 func get_global_rpc_checksum() -> int:
 	var res = 0
@@ -256,6 +264,7 @@ func get_global_rpc_checksum() -> int:
 			res += GDTUtils.get_rpc_checksum(i)
 	
 	return res
+
 
 func check_disk_space() -> bool:
 	var dir = DirAccess.open("res://")
@@ -282,6 +291,7 @@ func check_disk_space() -> bool:
 	gui.get_menu_window().set_error_of_death("Not enough disk space!", msg)
 	
 	return false
+
 
 func post_check_components() -> void:
 	await get_tree().create_timer(0.25).timeout
@@ -323,8 +333,10 @@ func post_check_components() -> void:
 			], "\n")
 		)
 
+
 func shutdown() -> void:
 	EditorInterface.set_plugin_enabled("GodotTogether", false)
+
 
 func restart() -> void:
 	close_connection()
@@ -341,6 +353,7 @@ func restart() -> void:
 	
 	await tree.create_timer(1).timeout
 	gui.alert("Godot is having problems restarting the plugin. Please do it manually")
+
 
 func is_session_active() -> bool:
 	return (
@@ -359,14 +372,17 @@ func is_session_active() -> bool:
 		)
 	)
 
+
 func is_dev_version() -> bool:
 	return FileAccess.file_exists("res://addons/GodotTogether/.dev")
+
 
 func setup_menu_button() -> void:
 	add_control_to_container(EditorPlugin.CONTAINER_TOOLBAR, button)
 	
 	button.get_parent().move_child(button, 1)
 	button.pressed.connect(gui.open_menu)
+
 
 func init_check() -> bool:
 	var plugin_path = get_plugin_path()
@@ -402,6 +418,7 @@ func init_check() -> bool:
 		return false
 	
 	return true
+
 
 func get_plugin_path() -> String:
 	var script = get_script()
@@ -441,6 +458,7 @@ func get_plugin_path() -> String:
 	
 	return GDTUtils.join(split.slice(0, 4), "/")
 
+
 func start_check() -> bool:
 	if not gui:
 		printerr("GUI is not available. Try restarting Godot.")
@@ -462,6 +480,7 @@ func start_check() -> bool:
 
 	return true
 
+
 func check_path() -> bool:
 	var path: String = get_script().get_path()
 	
@@ -481,11 +500,13 @@ func check_path() -> bool:
 	
 	return false
 
+
 func setup_chat() -> void:
 	chat.main = self
 
 	var chat_btn = add_control_to_bottom_panel(chat, "Chat")
 	chat_btn.tooltip_text = "Toggle GodotTogether chat"
+
 
 func prepare_session() -> void:
 	crypto.reset()
@@ -496,14 +517,18 @@ func prepare_session() -> void:
 	
 	EditorInterface.save_all_scenes()
 
+
 func get_gui() -> GodotTogetherGUI:
 	return gui
+
 
 func get_chat() -> GDTChat:
 	return chat
 
+
 func get_settings() -> GDTSettings:
 	return settings
+
 
 func close_connection() -> void:
 	if client:
@@ -517,8 +542,10 @@ func close_connection() -> void:
 	steam.leave_lobby()
 	post_session_end()
 
+
 func session_start() -> void:
 	session_started.emit()
+
 
 func post_session_end() -> void:
 	gui.scene_tree_editor.clear_colors()

@@ -10,6 +10,7 @@ const TIMEOUT = 10
 var timeout_scheduled = false
 var start = 0
 
+
 func _init() -> void:
 	start = Time.get_unix_time_from_system()
 	
@@ -19,7 +20,8 @@ func _init() -> void:
 		await create_timer(3).timeout
 		
 		enable_plugin()
-		
+
+
 func _process(_delta: float) -> bool:
 	if not timeout_scheduled:
 		return false
@@ -30,6 +32,7 @@ func _process(_delta: float) -> bool:
 		return true
 	
 	return false
+
 
 func enable_plugin() -> void:
 	while not root:
@@ -45,12 +48,15 @@ func enable_plugin() -> void:
 	await process_frame
 	try_enable_plugin()
 
+
 func try_enable_plugin() -> void:
 	if not EditorInterface.is_plugin_enabled("GodotTogether"):
 			EditorInterface.set_plugin_enabled("GodotTogether", true)
 
+
 static func is_test_mode() -> bool:
 	return TESTS_FLAG in OS.get_cmdline_args()
+
 
 static func should_prepare_test_environment() -> bool:
 	return TEST_ENV_FLAG in OS.get_cmdline_args()

@@ -24,6 +24,7 @@ func _ready() -> void:
 	multiplayer.peer_disconnected.connect(_peer_disconnected)
 	report_ready()
 
+
 func _process(_delta: float) -> void:
 	if not main: return
 	if not is_active(): return
@@ -44,6 +45,7 @@ func _process(_delta: float) -> void:
 		if (now - user.last_ping) > GDTDual.TIMEOUT:
 			user.kick(GDTUser.DisconnectReason.TIMEOUT)
 			continue
+
 
 func _peer_connected(id: int) -> void:
 	if not multiplayer.is_server(): 
@@ -94,7 +96,8 @@ func _peer_connected(id: int) -> void:
 	ip_join_times[ip] = now
 	
 	main.dual.users.append(user)
-	
+
+
 func _peer_disconnected(id: int) -> void:
 	if not multiplayer.is_server(): return
 
@@ -111,6 +114,7 @@ func _peer_disconnected(id: int) -> void:
 	auth_rpc(main.client._s2c_user_disconnected, [user_dict])
 	main.dual._user_disconnected(user)
 
+
 func _user_authenticated(user: GDTUser) -> void:
 	if not user:
 		GDTUtils.printerr_stack("User is null")
@@ -123,9 +127,11 @@ func _user_authenticated(user: GDTUser) -> void:
 	main.server.auth_rpc(main.client._s2c_user_connected, [user_dict], [user.id])
 	main.dual._user_connected(user)
 
+
 func close_connection() -> void:
 	if server_peer:
 		server_peer.close()
+
 
 # NOTE: This function should only be used when kicking peers without a configured user
 func kick(id: int, reason := GDTUser.DisconnectReason.KICKED) -> void:
@@ -147,6 +153,7 @@ func kick(id: int, reason := GDTUser.DisconnectReason.KICKED) -> void:
 	await tree.process_frame
 	server_peer.disconnect_peer(id, true)
 
+
 func create_server_user() -> GDTUser:
 	var user = GDTUser.new(1, null)
 	
@@ -163,6 +170,7 @@ func create_server_user() -> GDTUser:
 
 	return user
 
+
 func get_users_with_address(ip: String) -> Array:
 	if ip.contains("<"):
 		return []
@@ -177,6 +185,7 @@ func get_users_with_address(ip: String) -> Array:
 	
 	return res
 
+
 func get_authenticated_users(include_server := true) -> Array[GDTUser]:
 	var res: Array[GDTUser] = []
 
@@ -186,6 +195,7 @@ func get_authenticated_users(include_server := true) -> Array[GDTUser]:
 
 	return res
 
+
 func get_authenticated_ids(include_server := true) -> Array[int]:
 	var res: Array[int] = []
 
@@ -194,11 +204,13 @@ func get_authenticated_ids(include_server := true) -> Array[int]:
 
 	return res
 
+
 func prepare_host() -> void:
 	main.prepare_session()
 	
 	if main.ENABLE_ENCRYPTION:
 		main.crypto.generate_key()
+
 
 func start_hosting_enet(port: int, max_clients := 10) -> int:
 	prepare_host()
@@ -219,6 +231,7 @@ func start_hosting_enet(port: int, max_clients := 10) -> int:
 
 	return err
 
+
 func start_hosting_steam_async(max_clients := 10) -> GDTSteam.Result:
 	prepare_host()
 	
@@ -236,12 +249,14 @@ func start_hosting_steam_async(max_clients := 10) -> GDTSteam.Result:
 	
 	return err
 
+
 func validate_c2s() -> bool:
 	if not is_active():
 		GDTUtils.printerr_stack("Attempt to call client-to-server RPC when server isn't active")
 		return false
 	
 	return true
+
 
 func caller_has_permission(permission: GodotTogether.Permission) -> bool:
 	var id = multiplayer.get_remote_sender_id()
@@ -250,6 +265,7 @@ func caller_has_permission(permission: GodotTogether.Permission) -> bool:
 		return false
 	
 	return id_has_permission(id, permission)
+
 
 func _post_start() -> void:
 	main.dual._users_listed([
@@ -264,10 +280,12 @@ func _post_start() -> void:
 	main.button.set_session_icon(GDTMenuButton.ICON_SERVER)
 	hosting_started.emit()
 
+
 func id_has_permission(peer_id: int, permission: GodotTogether.Permission) -> bool:
 	var user = main.dual.get_user_by_id(peer_id)
 
 	return user != null and user.has_permission(permission)
+
 
 func get_user_dicts() -> Array[Dictionary]:
 	var dicts: Array[Dictionary] = []
@@ -276,6 +294,7 @@ func get_user_dicts() -> Array[Dictionary]:
 		dicts.append(user.to_dict())
 
 	return dicts
+
 
 @rpc("any_peer", "reliable")
 func _c2s_chat_request(text: String) -> void:
@@ -292,8 +311,10 @@ func _c2s_chat_request(text: String) -> void:
 	broadcast_chat_user_message(id, text)
 	main.get_chat().add_user_message(text, user)
 
+
 func broadcast_chat_user_message(user_id: int, text: String) -> void:
 	auth_rpc(main.client._s2c_receive_chat_message, [text, user_id])
+
 
 @rpc("any_peer", "call_remote", "reliable")
 func _c2s_receive_join_data(data_dict: Dictionary) -> void:
@@ -401,6 +422,7 @@ func _c2s_receive_join_data(data_dict: Dictionary) -> void:
 	
 	user.auth()
 
+
 @rpc("any_peer", "unreliable", "call_remote", GDTDual.NetChannel.MISC)
 func _c2s_connection_alive() -> void:
 	var id = multiplayer.get_remote_sender_id()
@@ -414,6 +436,7 @@ func _c2s_connection_alive() -> void:
 	
 	user.got_ping()
 
+
 @rpc("any_peer", "call_remote", "reliable")
 func broadcast_restart():
 	if not main.get_settings().get_setting("dev/restart_broadcast"):
@@ -426,10 +449,12 @@ func broadcast_restart():
 	
 	main.dual.restart()
 
+
 func auth_rpc(fn: Callable, args: Array, exclude_ids: Array[int] = []) -> void:
 	for i in get_authenticated_ids(false):
 		if not i in exclude_ids:
 			fn.rpc_id.callv([i] + args)
+
 
 func is_active() -> bool:
 	return (
@@ -438,6 +463,7 @@ func is_active() -> bool:
 		multiplayer.multiplayer_peer == server_peer and
 		server_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
 	)
+
 
 static func is_local(ip: String) -> bool:
 	if ip in LOCALHOST: return true
@@ -457,6 +483,7 @@ static func is_local(ip: String) -> bool:
 	if a == 192 and b == 168: return true
 	
 	return false
+
 
 func get_pending_users() -> Array[GDTUser]:
 	var res: Array[GDTUser] = []

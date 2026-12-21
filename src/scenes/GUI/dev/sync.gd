@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 	$scriptCurrent.text = "Current script: %s" % cur_script_text
 	$scriptEditor.text = "Script editor: %s" % cur_editor
 	$scriptEditorSetUp.text = "Editor set up: %s" % main.script_sync.editor_is_set_up(cur_editor)
-	$scriptCodeEditor.text = "Script code editor: %s" % main.gui.script_editor_mgr.get_code_editor()
+	$scriptCodeEditor.text = "Script code editor: %s" % main.get_gui().script_editor_mgr.get_code_editor()
 	
 	$fileCount.text = "Total files: %s" % main.file_sync.file_mod_times.size()
 	$fileTime.text = "Avg file scan time: %s s" % GDTUtils.avg(file_scan_durations)
@@ -97,14 +97,14 @@ func _on_btn_script_editors_pressed() -> void:
 
 func _on_btn_editors_and_scripts_pressed() -> void:
 	var scripts = EditorInterface.get_script_editor().get_open_scripts()
-	var editors = main.gui.script_editor_mgr.get_open_script_editors_strict()
+	var editors = main.get_gui().script_editor_mgr.get_open_script_editors_strict()
 	
 	if scripts.size() != editors.size():
 		printerr("Script and editor arrays don't match in size!")
 		return
 		
 	for script in scripts:
-		var editor = main.gui.script_editor_mgr.get_editor_by_path(script.resource_path)
+		var editor = main.get_gui().script_editor_mgr.get_editor_by_path(script.resource_path)
 		
 		if not editor:
 			printerr("Missing editor for %s" % script)
@@ -112,7 +112,7 @@ func _on_btn_editors_and_scripts_pressed() -> void:
 		
 		print("%s: %s" % [script, editor])
 	
-		var script2 = main.gui.script_editor_mgr.get_script_from_editor(editor)
+		var script2 = main.get_gui().script_editor_mgr.get_script_from_editor(editor)
 		
 		if script2 != script:
 			printerr("Mismatch when retrieving script from %s" % editor)

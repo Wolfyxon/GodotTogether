@@ -10,6 +10,7 @@ const ignored_dirs = [
 	#"res://addons"
 ]
 
+
 static func ensure_dir_exists(path: String) -> int:
 	var dir = path.get_base_dir()
 	
@@ -18,13 +19,16 @@ static func ensure_dir_exists(path: String) -> int:
 		
 	return OK
 
+
 static func has_traversal(path: String) -> bool:
 	return path.contains("..")
+
 
 static func is_path_in_project(path: String) -> bool:
 	if not path.begins_with("res://"): return false
 	
 	return ProjectSettings.globalize_path(path).begins_with(ProjectSettings.globalize_path("res://"))
+
 
 static func get_file_tree(root := "res://", include_unsafe := false) -> Array[String]:
 	if root in ignored_dirs: return []
@@ -51,6 +55,7 @@ static func get_file_tree(root := "res://", include_unsafe := false) -> Array[St
 	
 	return res
 
+
 static func get_file_tree_hashes(root := "res://") -> Dictionary:
 	var res = {}
 	
@@ -58,6 +63,7 @@ static func get_file_tree_hashes(root := "res://") -> Dictionary:
 		res[path] = FileAccess.get_sha256(path)
 	
 	return res
+
 
 static func get_file_modification_times(root := "res://") -> Dictionary:
 	var res = {}

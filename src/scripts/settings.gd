@@ -115,6 +115,7 @@ var error_line := 0
 var save_mutex := Mutex.new()
 var update_mutex := Mutex.new()
 
+
 func _ready() -> void:
 	if GDTUtils.has_readonly(data):
 		component_error("Data dict contains read-only values")
@@ -128,11 +129,14 @@ func _ready() -> void:
 	
 	report_ready()
 
+
 func _component_init() -> void:
 	load_default()
 
+
 func is_logging_enabled() -> bool:
 	return get_setting("dev/log_settings")
+
 
 func save_if_changed() -> void:
 	if not have_changed: return
@@ -140,8 +144,10 @@ func save_if_changed() -> void:
 	
 	save_settings()
 
+
 func has_error() -> bool:
 	return not error_message.is_empty()
+
 
 func load_default() -> void:
 	update_mutex.lock()
@@ -153,6 +159,7 @@ func load_default() -> void:
 	
 	if is_logging_enabled():
 		print("Loaded default settings")
+
 
 func save_settings() -> void:
 	save_mutex.lock()
@@ -170,8 +177,10 @@ func save_settings() -> void:
 	
 	save_mutex.unlock()
 
+
 func get_changed_paths() -> Array:
 	return GDTUtils.compare_dicts(data, _DEFAULT_DATA)
+
 
 func get_data_for_save() -> Dictionary:
 	var save_unchanged = get_setting("dev/save_unchanged_settings")
@@ -198,14 +207,17 @@ func get_data_for_save() -> Dictionary:
 	
 	return dict
 
+
 func _loaded() -> void:
 	is_loaded = true
+
 
 func wait_for_load() -> void:
 	var tree = GDTUtils.get_tree()
 	
 	while not is_loaded:
 		await tree.process_frame
+
 
 func load_settings() -> bool:
 	error_message = ""
@@ -254,6 +266,7 @@ func load_settings() -> bool:
 	
 	return true
 
+
 func process_settings_data(dict: Dictionary) -> Dictionary:
 	var merged = GDTUtils.merge(dict.duplicate(true), get_default_data())
 	dict = merged.duplicate(true)
@@ -261,6 +274,7 @@ func process_settings_data(dict: Dictionary) -> Dictionary:
 	rename_data(dict, RENAME_MAP)
 	
 	return dict
+
 
 func reset_settings() -> void:
 	if is_logging_enabled():
@@ -270,6 +284,7 @@ func reset_settings() -> void:
 	
 	load_default()
 	save_settings()
+
 
 func store_update_cache(update: GDTUpdateCheckResult) -> void:
 	const ALLOWED_TYPES = [
@@ -287,12 +302,15 @@ func store_update_cache(update: GDTUpdateCheckResult) -> void:
 	set_setting("update/download_url", update.download_url)
 	set_setting("update/download_signature", sig64)
 
+
 func reset_setting(path: String) -> void:
 	var default_val = GDTUtils.get_nested(get_default_data(), path)
 	set_setting(path, default_val)
 
+
 func clear_update_cache() -> void:
 	reset_setting("update/")
+
 
 func get_update_cache() -> GDTUpdateCheckResult:
 	var ver = get_setting("update/latest_version")
@@ -315,12 +333,14 @@ func get_update_cache() -> GDTUpdateCheckResult:
 	
 	return res
 
+
 func get_setting(path: String):
 	if not setting_exists(path):
 		GDTUtils.printerr_stack("Unknown setting: %s" % path)
 		return
 	
 	return GDTUtils.get_nested(data, path)
+
 
 func set_setting(path: String, value) -> void:
 	if has_error():
@@ -349,11 +369,14 @@ func set_setting(path: String, value) -> void:
 	if is_logging_enabled():
 		print("Setting changed: %s: %s" % [path, value])
 
+
 func setting_exists(path: String) -> bool:
 	return GDTUtils.has_nested(_DEFAULT_DATA, path)
 
+
 func _set_setting_reverse(value, path: String) -> void:
 	set_setting(path, value)
+
 
 func make_setting_control(
 	node: Control, 
@@ -403,6 +426,7 @@ func make_setting_control(
 			callback.call()
 		)
 
+
 func update_control(node: Control, path: String, format := "") -> void:
 	var value = get_setting(path)
 	
@@ -410,6 +434,7 @@ func update_control(node: Control, path: String, format := "") -> void:
 		return
 	
 	GDTUtils.set_control_value(node, value, format)
+
 
 static func rename_data(dict: Dictionary, rename_map: Dictionary) -> void:
 	for old_path in rename_map.keys():
@@ -428,14 +453,18 @@ static func rename_data(dict: Dictionary, rename_map: Dictionary) -> void:
 			
 		GDTUtils.erase_nested(dict, old_path)
 
+
 static func get_absolute_path() -> String:
 	return ProjectSettings.globalize_path(FILE_PATH)
+
 
 static func settings_exist() -> bool:
 	return FileAccess.file_exists(FILE_PATH)
 
+
 static func get_default_data() -> Dictionary:
 	return _DEFAULT_DATA.duplicate(true)
+
 
 static func _none() -> void:
 	pass

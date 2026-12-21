@@ -7,6 +7,7 @@ var awaiting_integrity_report = false
 func _ready() -> void:
 	report_ready()
 
+
 @rpc("any_peer", "reliable")
 func receive_data_integrity_test(sha256: String, data: PackedByteArray) -> void:
 	var id = multiplayer.get_remote_sender_id()
@@ -21,6 +22,7 @@ func receive_data_integrity_test(sha256: String, data: PackedByteArray) -> void:
 		printerr("Checksum mismatch")
 		data_integrity_report.rpc_id(id, false)
 
+
 @rpc("any_peer", "reliable")
 func data_integrity_report(success: bool) -> void:
 	if not awaiting_integrity_report:
@@ -30,6 +32,7 @@ func data_integrity_report(success: bool) -> void:
 		print("Integrity report OK")
 	else:
 		printerr("Integrity report FAIL")
+
 
 func send_rpc_integrity_check(id: int, data_len: int) -> void:
 	var buf = PackedByteArray()
@@ -47,6 +50,7 @@ func send_rpc_integrity_check(id: int, data_len: int) -> void:
 	
 	awaiting_integrity_report = true
 	receive_data_integrity_test.rpc_id(id, buf_hash, buf)
+
 
 static func dump_node_classes(root: Node = null, names := []) -> void:
 	if not root:

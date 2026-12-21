@@ -21,6 +21,7 @@ var reimport_queue = []
 var total_received_bytes: int = 0
 var last_received_file: String = ""
 
+
 func _ready() -> void:
 	update_timer_wait_times()
 	main.get_settings().settings_changed.connect(update_timer_wait_times)
@@ -39,12 +40,14 @@ func _ready() -> void:
 	ignore_last_changes()
 	report_ready()
 
+
 func _internal_scan() -> void:
 	if not main: return
 	if not DisplayServer.window_is_focused(): return
 	
 	main.editor_node.force_filesystem_scan()
 	_release_import_queue()
+
 
 func _release_import_queue() -> void:
 	if not reimport_queue:
@@ -78,22 +81,27 @@ func _release_import_queue() -> void:
 	
 	reimport_queue.clear()
 
+
 func queue_reimport(path: String) -> void:
 	if path in reimport_queue:
 		return
 	
 	reimport_queue.append(path)
 
+
 func update_timer_wait_times() -> void:
 	internal_scan_timer.wait_time = 1
 	scan_timer.wait_time = main.get_settings().get_setting("sync/file_scan_interval")
 
+
 func ignore_last_changes() -> void:
 	file_mod_times = GDTFiles.get_file_modification_times()
+
 
 func reset() -> void:
 	total_received_bytes = 0
 	last_received_file = ""
+
 
 func update_file(path: String) -> void:
 	if not FileAccess.file_exists(path):
@@ -102,12 +110,15 @@ func update_file(path: String) -> void:
 	
 	file_mod_times[path] = FileAccess.get_modified_time(path)
 
+
 func pause() -> void:
 	scan_timer.paused = true
-	
+
+
 func resume() -> void:
 	ignore_last_changes()
 	scan_timer.paused = false
+
 
 func scan_files() -> void:
 	if not can_sync_files(): return
@@ -131,6 +142,7 @@ func scan_files() -> void:
 	file_mod_times = new_times
 	scan_complete.emit()
 
+
 func can_sync_files() -> bool:
 	return (
 		main != null and
@@ -143,14 +155,17 @@ func can_sync_files() -> bool:
 		not main.get_settings().get_setting("dev/disable_real_time_file_sync")
 	)
 
+
 func is_change_logging_enabled() -> bool:
 	return (
 		main and main.get_settings() and
 		main.get_settings().get_setting("dev/log_file_changes")
 	)
 
+
 func is_file_net_logging_enabled() -> bool:
 	return main.settings.get_setting("dev/log_file_net")
+
 
 func _gd_got_external_changes(_paths: Array) -> void:
 	if not main: return
@@ -166,6 +181,7 @@ func _gd_got_external_changes(_paths: Array) -> void:
 	
 	main.get_gui().external_file_change_dialog.reload()
 
+
 func _file_changed(path: String) -> void:
 	if is_change_logging_enabled():
 		print("File changed: %s" % path)
@@ -176,6 +192,7 @@ func _file_changed(path: String) -> void:
 	elif main.server.is_active():
 		server_broadcast_file_at_path(path)
 
+
 func _file_removed(path: String) -> void:
 	if is_change_logging_enabled():
 		print("File removed: %s" % path)
@@ -185,6 +202,7 @@ func _file_removed(path: String) -> void:
 
 	elif main.server.is_active():
 		server_broadcast_file_delete(path)
+
 
 func download_project_files(server_info: GDTServerAuthResponse) -> void:
 	var tree = get_tree()
@@ -216,7 +234,7 @@ func download_project_files(server_info: GDTServerAuthResponse) -> void:
 			await tree.create_timer(0.05).timeout
 		if i % 64 == 0:
 			await tree.create_timer(0.1).timeout
-		
+
 
 static func read_chunks_callback(
 	path: String, 
@@ -284,6 +302,7 @@ func wait_for_file_size(
 	
 	file_size_wait_mutex.unlock()
 	return false
+
 
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func write_file(
@@ -402,6 +421,7 @@ func write_file(
 	else:
 		EditorInterface.get_resource_filesystem().scan.call_deferred()
 
+
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func delete_file(path: String) -> void:
 	if not main.client.validate_s2c(true): 
@@ -430,6 +450,7 @@ func delete_file(path: String) -> void:
 	
 	update_file(path)
 
+
 func server_broadcast_file_write(
 	path: String, 
 	buffer: PackedByteArray, 
@@ -438,6 +459,7 @@ func server_broadcast_file_write(
 	sender := 0
 ) -> void:
 	main.server.auth_rpc(write_file, [path, buffer, offset, truncate], [sender])
+
 
 func server_broadcast_file_at_path(path: String, sender := 0) -> void:
 	read_chunks_callback(path, func(buf: PackedByteArray, i: int):
@@ -450,8 +472,10 @@ func server_broadcast_file_at_path(path: String, sender := 0) -> void:
 		)
 	)
 
+
 func server_broadcast_file_delete(path: String, sender := 0) -> void:
 	main.server.auth_rpc(delete_file, [path], [sender])
+
 
 func server_send_file(
 	peer_id: int, 
@@ -492,6 +516,7 @@ func server_send_file(
 		data.i += 1
 	, offset, size)
 
+
 func client_send_file_to_server(
 	path: String,
 	offset := 0,
@@ -507,6 +532,7 @@ func client_send_file_to_server(
 		)
 	, offset, size)
 
+
 func client_request_file(
 	path: String,
 	offset := 0,
@@ -516,6 +542,7 @@ func client_request_file(
 		print("Requesting file from server: '%s' pos: %s size: %s" % [path, offset, size])
 	
 	_c2s_request_file.rpc_id(1, path, offset, size)
+
 
 @rpc("any_peer", "call_remote", "reliable")
 func _c2s_request_file(
@@ -551,6 +578,7 @@ func _c2s_request_file(
 	
 	server_send_file(id, path, offset, size)
 
+
 @rpc("any_peer", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func _c2s_request_file_write(
 	path: String, 
@@ -579,6 +607,7 @@ func _c2s_request_file_write(
 	
 	write_file(path, buffer, offset, truncate)
 	server_broadcast_file_write(path, buffer, offset, truncate, id)
+
 
 @rpc("any_peer", "reliable", "call_remote", GDTDual.NetChannel.FILES)
 func _c2s_request_file_delete(path: String) -> void:

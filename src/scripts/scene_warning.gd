@@ -5,13 +5,16 @@ class_name GDTSceneWarning
 var main: GodotTogether
 var container: int
 
+
 func _init(_main: GodotTogether) -> void:
 	main = _main
 	main.tree_exiting.connect(remove)
 
+
 func _ready() -> void:
 	modulate = Color(1.0, 0.767, 0.0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+
 
 func _process(_delta: float) -> void:
 	var msg = get_message()
@@ -24,6 +27,7 @@ func _process(_delta: float) -> void:
 		text = ""
 		tooltip_text = ""
 		hide()
+
 
 func get_message() -> Array:
 	if not main: return []

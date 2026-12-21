@@ -30,6 +30,7 @@ var current_runs = 0
 var scene_instance: Node = null
 var created_nodes = []
 
+
 func _ready() -> void:
 	var args = OS.get_cmdline_user_args()
 	
@@ -38,19 +39,21 @@ func _ready() -> void:
 	
 	report_ready()
 
+
 func prepare_test_environment() -> void:
 	if not main:
 		GDTUtils.printerr_stack("Cannot prepare test env without main")
 	
-	if not main.gui:
+	if not main.get_gui():
 		GDTUtils.printerr_stack("Cannot prepare test env without gui")
 	
 	# Open a bunch of scripts alongside non-script text files so
 	# tests involving script editors work in the command line (and GitHub actions)
 	
 	for i in TEST_TEXT_FILES:
-		main.gui.force_open_file(main.TARGET_PLUGIN_PATH + "/" + i)
+		main.get_gui().force_open_file(main.TARGET_PLUGIN_PATH + "/" + i)
 	# ----------------------------------------------------------------------------
+
 
 func run_boot_tests() -> void:
 	var tree = get_tree()
@@ -63,6 +66,7 @@ func run_boot_tests() -> void:
 	run_tests()
 	await tree.process_frame
 	running_on_start = false
+
 
 func exec_test(f: Callable) -> void:
 	var start = Time.get_unix_time_from_system()
@@ -100,6 +104,7 @@ func exec_test(f: Callable) -> void:
 	
 	cleanup_tests()
 
+
 func cleanup_tests() -> void:
 	for i in created_nodes:
 		if i and i is Node:
@@ -107,6 +112,7 @@ func cleanup_tests() -> void:
 		else:
 			created_nodes.erase(i)
 			#printerr("%s is not a Node, but was added to created_nodes" % i)
+
 
 func run_tests() -> void:
 	reset()
@@ -171,6 +177,7 @@ func run_tests() -> void:
 		
 	current_runs -= 1
 
+
 func reset() -> void:
 	success_count = 0
 	fail_count = 0
@@ -179,9 +186,11 @@ func reset() -> void:
 	
 	test_times.clear()
 
+
 func is_running() -> bool:
 	return current_runs > 0
-	
+
+
 func wait_for_finish(timeout := 10) -> void:
 	var tree = GDTUtils.get_tree()
 	var start = Time.get_unix_time_from_system()
@@ -193,6 +202,7 @@ func wait_for_finish(timeout := 10) -> void:
 	while is_running() and Time.get_unix_time_from_system() < start + timeout:
 		await tree.process_frame
 
+
 func get_by_slowest() -> Array:
 	var tests = test_times.keys()
 	
@@ -201,6 +211,7 @@ func get_by_slowest() -> Array:
 	)
 	
 	return tests
+
 
 func check_version(ver: String) -> String:
 	if ver.is_empty():
@@ -219,6 +230,7 @@ func check_version(ver: String) -> String:
 			return "Illegal character '%s'" % i
 	
 	return ""
+
 
 func test_ui() -> bool:
 	var gui = main.get_gui()
@@ -249,6 +261,7 @@ func test_ui() -> bool:
 			return false
 	
 	return true
+
 
 func test_versions() -> bool:
 	var valid = [
@@ -283,6 +296,7 @@ func test_versions() -> bool:
 	
 	return ok 
 
+
 func test_internals() -> bool:
 	var gui = main.get_gui()
 	
@@ -309,6 +323,7 @@ func test_internals() -> bool:
 	
 	return true
 
+
 func test_plugin_version() -> bool:
 	var ver = main.get_plugin_version()
 	var err = check_version(ver)
@@ -323,6 +338,7 @@ func test_plugin_version() -> bool:
 	
 	return true
 
+
 func test_plugin_path() -> bool:
 	var path = main.get_plugin_path()
 	
@@ -331,6 +347,7 @@ func test_plugin_path() -> bool:
 		return false
 		
 	return true
+
 
 func test_rpc_checksum() -> bool:
 	var a = main.get_global_rpc_checksum()
@@ -366,6 +383,7 @@ func test_rpc_checksum() -> bool:
 	
 	return true
 
+
 func test_disconnect_reasons() -> bool:
 	for code in GDTUser.DisconnectReason.values():
 		var msg = GDTUser.disconnect_reason_to_string(code)
@@ -376,6 +394,7 @@ func test_disconnect_reasons() -> bool:
 			return false
 	
 	return true
+
 
 func test_local_resource_encoding() -> bool:
 	var a = StandardMaterial3D.new()
@@ -406,6 +425,7 @@ func test_local_resource_encoding() -> bool:
 		return false
 	
 	return true
+
 
 func test_shared_resource_encoding() -> bool:
 	var panel: Panel = scene_instance.get_node("Panel")
@@ -449,6 +469,7 @@ func test_shared_resource_encoding() -> bool:
 	
 	return true
 
+
 func test_nested_local_resource_encoding() -> bool:
 	var mesh = BoxMesh.new()
 	var mat = StandardMaterial3D.new()
@@ -477,6 +498,7 @@ func test_nested_local_resource_encoding() -> bool:
 		return false
 	
 	return true
+
 
 func test_resource_encoding_setget_props() -> bool:
 	var tset = TileSet.new()
@@ -524,6 +546,7 @@ func test_resource_encoding_setget_props() -> bool:
 	
 	return true
 
+
 func test_file_resource_encoding() -> bool:
 	const PATH = "res://addons/GodotTogether/src/scenes/Avatar3D/material.tres"
 	
@@ -560,6 +583,7 @@ func test_file_resource_encoding() -> bool:
 		return false
 	
 	return true
+
 
 func test_callable_encoding() -> bool:
 	var encoded_original = GDTNodeSync.encode_callable_ref(_dummy_function)
@@ -598,6 +622,7 @@ func test_callable_encoding() -> bool:
 	
 	return true
 
+
 func test_connection_distinction() -> bool:
 	var node = Node.new()
 	created_nodes.append(node)
@@ -635,6 +660,7 @@ func test_connection_distinction() -> bool:
 	
 	return true
 
+
 func test_sha256() -> bool:
 	var a1 = [1, 2, 3, 4]
 	var a2 = [1, 2, 3, 4]
@@ -657,6 +683,7 @@ func test_sha256() -> bool:
 		return false
 	
 	return true
+
 
 func test_sha256_file() -> bool:
 	var script = get_script()
@@ -693,6 +720,7 @@ func test_sha256_file() -> bool:
 		return false
 	
 	return true
+
 
 func test_compare_dicts() -> bool:
 	var a = {
@@ -750,6 +778,7 @@ func test_compare_dicts() -> bool:
 	
 	return true
 
+
 func test_hash_dict() -> bool:
 	var lbl = Label.new()
 	created_nodes.append(lbl)
@@ -805,6 +834,7 @@ func test_hash_dict() -> bool:
 			return false
 	
 	return true
+
 
 func test_setget_nested() -> bool:
 	var dict = {
@@ -876,6 +906,7 @@ func test_setget_nested() -> bool:
 	
 	return true
 
+
 func test_ignored_properties() -> bool:
 	var node3d = Node3D.new()
 	created_nodes.append(node3d)
@@ -889,6 +920,7 @@ func test_ignored_properties() -> bool:
 			return false
 	
 	return true
+
 
 func test_property_keys() -> bool:
 	var node3d = Sprite2D.new()
@@ -915,6 +947,7 @@ func test_property_keys() -> bool:
 			return false
 	
 	return true
+
 
 func test_setget_property_dict() -> bool:
 	const METHOD_KEYS = ["set", "get", "has", "reset"]
@@ -994,6 +1027,7 @@ func test_setget_property_dict() -> bool:
 	
 	return true
 
+
 func test_basic_setget_props() -> bool:
 	var lbl = Label.new()
 	created_nodes.append(lbl)
@@ -1052,6 +1086,7 @@ func test_basic_setget_props() -> bool:
 	
 	return true
 
+
 func test_setget_arg_extraction() -> bool:
 	var prop_dict = {
 		"theme_override_font_sizes/?": [
@@ -1086,6 +1121,7 @@ func test_setget_arg_extraction() -> bool:
 					return false
 	
 	return true
+
 
 func test_setget_arg_processing() -> bool:
 	var prop_dict = {
@@ -1155,6 +1191,7 @@ func test_setget_arg_processing() -> bool:
 	
 	return true
 
+
 func test_object_setget_props() -> bool:
 	var lbl = Label.new()
 	created_nodes.append(lbl)
@@ -1200,6 +1237,7 @@ func test_object_setget_props() -> bool:
 		return false
 	
 	return true
+
 
 func test_node_change_applying_deep_setget():
 	const TEX_PATH = "res://icon.svg"
@@ -1273,6 +1311,7 @@ func test_node_change_applying_deep_setget():
 	
 	return true
 
+
 func test_setget_remove() -> bool:
 	var tmap = TileMap.new()
 	created_nodes.append(tmap)
@@ -1305,6 +1344,7 @@ func test_setget_remove() -> bool:
 		return false
 	
 	return true
+
 
 func test_setget_nullable_remove() -> bool:
 	var tmap = TileMap.new()
@@ -1350,6 +1390,7 @@ func test_setget_nullable_remove() -> bool:
 		return false
 	
 	return true
+
 
 func test_node_change_applying() -> bool:
 	var lbl = Label.new()
@@ -1423,6 +1464,7 @@ func test_node_change_applying() -> bool:
 	
 	return true
 
+
 func test_user_node_check() -> bool:
 	var graph = GraphEdit.new() # GraphEdit has plenty of internal nodes
 	graph.name = "GraphEdit"
@@ -1437,6 +1479,7 @@ func test_user_node_check() -> bool:
 			return false
 	
 	return true
+
 
 func test_scenes() -> bool:
 	var scenes = [
@@ -1467,6 +1510,7 @@ func test_scenes() -> bool:
 	
 	return ok
 
+
 func test_path_validation() -> bool:
 	var safe = [
 		"res://",
@@ -1495,6 +1539,7 @@ func test_path_validation() -> bool:
 	
 	return true
 
+
 func test_updater() -> bool:
 	if not main.updater:
 		printerr("Updater is null")
@@ -1515,6 +1560,7 @@ func test_updater() -> bool:
 		return false
 	
 	return true
+
 
 func test_updater_crypto() -> bool:
 	var key = main.updater.get_key()
@@ -1563,6 +1609,7 @@ func test_updater_crypto() -> bool:
 	
 	return true
 
+
 func test_update_multi_signature_set_get() -> bool:
 	var update = GDTUpdateCheckResult.new()
 	
@@ -1605,6 +1652,7 @@ func test_update_multi_signature_set_get() -> bool:
 			return false
 	
 	return true
+
 
 func test_runaway_keys() -> bool:
 	var tree = GDTFiles.get_file_tree("res://addons/GodotTogether", true)
@@ -1649,6 +1697,7 @@ func test_runaway_keys() -> bool:
 	
 	return true
 
+
 func test_dict_encryption() -> bool:
 	var dict = {
 		"a": "b",
@@ -1678,6 +1727,7 @@ func test_dict_encryption() -> bool:
 		return false
 	
 	return true
+
 
 func test_data_encryption() -> bool:
 	var key = await main.crypto.generate_rsa_async(1024)#crypto.generate_rsa(1024)
@@ -1712,6 +1762,7 @@ func test_data_encryption() -> bool:
 		return false
 	
 	return true
+
 
 func test_root_finding() -> bool:
 	var data = {
@@ -1771,7 +1822,8 @@ func test_root_finding() -> bool:
 	
 	return true
 
-static func test_detool() -> bool:
+
+func test_detool() -> bool:
 	var scripts = [
 		[
 			"@tool",
@@ -1825,6 +1877,7 @@ static func test_detool() -> bool:
 	
 	return true
 
+
 func test_wrappers() -> bool:
 	var wrappers = [
 		main.get_gui().scene_tree_editor
@@ -1838,6 +1891,7 @@ func test_wrappers() -> bool:
 			return false
 	
 	return true
+
 
 func test_settings() -> bool:
 	if GDTUtils.has_readonly(GDTSettings.get_default_data()):
@@ -1854,6 +1908,7 @@ func test_settings() -> bool:
 			return false
 	
 	return true
+
 
 func test_setting_migration() -> bool:
 	var data = {
@@ -1877,6 +1932,7 @@ func test_setting_migration() -> bool:
 		return false
 	
 	return true
+
 
 func test_data_encoding() -> bool:
 	var jd1 = GDTJoinData.new()
@@ -1911,6 +1967,7 @@ func test_data_encoding() -> bool:
 	
 	return true
 
+
 func test_fs_tree() -> bool:
 	var unsafe_paths = GDTFiles.get_file_tree("res://", true)
 	var safe_paths = GDTFiles.get_file_tree("res://", false)
@@ -1942,6 +1999,7 @@ func test_fs_tree() -> bool:
 	
 	return true
 
+
 func test_full_file_chunking() -> bool:
 	var path = get_script().resource_path
 	
@@ -1965,6 +2023,7 @@ func test_full_file_chunking() -> bool:
 			return false
 	
 	return true
+
 
 func test_partial_file_chunking() -> bool:
 	var path = get_script().resource_path
@@ -1993,6 +2052,7 @@ func test_partial_file_chunking() -> bool:
 			return false
 	
 	return true
+
 
 func test_line_col_idx() -> bool:
 	var data = [ # Search char is X
@@ -2069,6 +2129,7 @@ func test_line_col_idx() -> bool:
 	
 	return true
 
+
 func test_line_diff_modify() -> bool:
 	var a = """
 		Hello there,
@@ -2096,6 +2157,7 @@ func test_line_diff_modify() -> bool:
 	
 	return true
 
+
 func test_line_diff_modify_remove() -> bool:
 	var a = """
 		Hello there
@@ -2121,6 +2183,7 @@ func test_line_diff_modify_remove() -> bool:
 		return false
 	
 	return true
+
 
 func test_line_diff_modify_add() -> bool:
 	var a = """
@@ -2152,6 +2215,7 @@ func test_line_diff_modify_add() -> bool:
 	
 	return true
 
+
 func test_file_name_from_node_name() -> bool:
 	var map = {
 		# node name: file name
@@ -2175,12 +2239,13 @@ func test_file_name_from_node_name() -> bool:
 	
 	return true
 
+
 func test_script_editor():
-	if not main.gui:
+	if not main.get_gui():
 		printerr("gui is null")
 		return false
 	
-	var editor_mgr = main.gui.script_editor_mgr
+	var editor_mgr = main.get_gui().script_editor_mgr
 	
 	if not editor_mgr:
 		printerr("Script editor manager is null")
@@ -2237,8 +2302,9 @@ func test_script_editor():
 	
 	return true
 
+
 func test_fs_dock() -> bool:
-	var dock = main.gui.fs_dock_ext
+	var dock = main.get_gui().fs_dock_ext
 	
 	if not dock:
 		printerr("fs_dock_ext is null")
@@ -2261,6 +2327,7 @@ func test_fs_dock() -> bool:
 			return false
 	
 	return true
+
 
 static func _dummy_function(data = ""):
 	return data

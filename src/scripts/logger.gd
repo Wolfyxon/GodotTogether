@@ -25,14 +25,18 @@ var frame_error_history: Array = []
 
 var was_spamming_errors: bool = false
 
+
 func _init() -> void:
 	GDTUtils.get_tree().process_frame.connect(_process)
+
 
 func attach() -> void:
 	OS.add_logger(self)
 
+
 func detach() -> void:
 	OS.remove_logger(self)
+
 
 func _log_error(
 	_function: String, 
@@ -54,6 +58,7 @@ func _log_error(
 	
 	_err_mutex.unlock()
 
+
 func _process() -> void:
 	if frame_error_history.size() >= FRAME_RESOLUTION:
 		frame_error_history.pop_front()
@@ -65,8 +70,10 @@ func _process() -> void:
 		was_spamming_errors = true
 		error_spam_detected.emit()
 
+
 func get_avg_errors_per_frame() -> float:
 	return GDTUtils.avg(frame_error_history)
+
 
 func is_spamming_errors() -> bool:
 	if frame_error_history.size() < 5:
@@ -77,6 +84,7 @@ func is_spamming_errors() -> bool:
 			return false
 	
 	return true
+
 
 static func get_error_for_message(msg: String) -> KnownError:
 	for err in MATCH_MAP.keys():

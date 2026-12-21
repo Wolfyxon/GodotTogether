@@ -3,12 +3,14 @@ class_name GDTUtils
 
 const DICT_PATH_SEPARATOR = "/"
 
+
 static func sha256_of_buffer(buffer: PackedByteArray) -> String:
 	var hasher = HashingContext.new()
 	hasher.start(HashingContext.HASH_SHA256)
 	hasher.update(buffer)
 	
 	return hasher.finish().hex_encode()
+
 
 static func alphabetic_dict_hash(dict: Dictionary) -> int:
 	var keys = dict.keys()
@@ -20,6 +22,7 @@ static func alphabetic_dict_hash(dict: Dictionary) -> int:
 		res += hash(dict[key])
 	
 	return res
+
 
 static func get_rpc_checksum(node: Node) -> int:
 	var script: Script = node.get_script()
@@ -38,6 +41,7 @@ static func get_rpc_checksum(node: Node) -> int:
 	
 	return res 
 
+
 static func get_rpc_checksum_recursive(root: Node, max_depth := 8) -> int:
 	var res = get_rpc_checksum(root)
 	
@@ -51,6 +55,7 @@ static func get_rpc_checksum_recursive(root: Node, max_depth := 8) -> int:
 	
 	return res
 
+
 static func join(array: Array, separator := "\n") -> String:
 	var res = ""
 	var ln = array.size()
@@ -63,6 +68,7 @@ static func join(array: Array, separator := "\n") -> String:
 	
 	return res
 
+
 static func avg(array: Array) -> float:
 	var sum: float = 0.0
 	
@@ -70,6 +76,7 @@ static func avg(array: Array) -> float:
 		sum += float(i)
 	
 	return sum / float(array.size())
+
 
 static func has_readonly(dict: Dictionary) -> bool:
 	if dict.is_read_only():
@@ -81,6 +88,7 @@ static func has_readonly(dict: Dictionary) -> bool:
 	
 	return false
 
+
 static func merge(a: Dictionary, b: Dictionary) -> Dictionary:
 	for key in b.keys():
 		if not key in a:
@@ -90,6 +98,7 @@ static func merge(a: Dictionary, b: Dictionary) -> Dictionary:
 			a[key] = merge(a[key], b[key])
 
 	return a
+
 
 static func get_nested(obj, path: String, separator := DICT_PATH_SEPARATOR):
 	var levels = path.split(separator, false)
@@ -105,7 +114,8 @@ static func get_nested(obj, path: String, separator := DICT_PATH_SEPARATOR):
 		current = current[level]
 	
 	return current
-	
+
+
 static func has_nested(obj, path: String, separator := DICT_PATH_SEPARATOR) -> bool:
 	var levels = path.split(separator, false)
 	var current = obj
@@ -120,6 +130,7 @@ static func has_nested(obj, path: String, separator := DICT_PATH_SEPARATOR) -> b
 		current = current[level]
 	
 	return true
+
 
 static func erase_nested(dict: Dictionary, path: String, separator := DICT_PATH_SEPARATOR) -> bool:
 	var levels = path.split(separator, false)
@@ -140,6 +151,7 @@ static func erase_nested(dict: Dictionary, path: String, separator := DICT_PATH_
 			current = current[level]
 	
 	return true
+
 
 static func set_nested(
 	obj, 
@@ -178,9 +190,11 @@ static func set_nested(
 	current[levels[-1]] = value
 	return true
 
+
 static func append_array_prefixed(array: Array, new_values: Array, prefix: String) -> void:
 	for i in new_values:
 		array.append(prefix + i)
+
 
 static func compare_dicts(
 	a: Dictionary, 
@@ -217,17 +231,22 @@ static func compare_dicts(
 	
 	return changed_paths
 
+
 static func get_tree() -> SceneTree:
 	return EditorInterface.get_base_control().get_tree()
+
 
 static func get_root() -> Node:
 	return get_tree().root
 
+
 static func get_2d_zoom() -> float:
 	return EditorInterface.get_editor_viewport_2d().get_final_transform().x.x
 
+
 static func get_canvas_item_editor_viewport() -> Control:
 	return EditorInterface.get_base_control().find_child("@CanvasItemEditorViewport*", true, false)
+
 
 # editor/gui/editor_zoom_widget.cpp
 static func get_editor_zoom_widget(canvas_editor_viewport: Control = null) -> Control:
@@ -235,6 +254,7 @@ static func get_editor_zoom_widget(canvas_editor_viewport: Control = null) -> Co
 		canvas_editor_viewport = get_canvas_item_editor_viewport()
 
 	return canvas_editor_viewport.find_child("@EditorZoomWidget*", true, false)
+
 
 static func set_2d_editor_position(pos: Vector2, zoom: float = 0) -> void:
 	if zoom <= 0:
@@ -254,6 +274,7 @@ static func set_2d_editor_position(pos: Vector2, zoom: float = 0) -> void:
 	hscroll.value = pos.x
 	vscroll.value = pos.y
 
+
 static func disconnect_bulk(dict: Dictionary) -> void:
 	for sig in dict.keys():
 		var fn = dict[sig]
@@ -269,9 +290,11 @@ static func disconnect_bulk(dict: Dictionary) -> void:
 		if sig.is_connected(fn):
 			sig.disconnect(fn)
 
+
 static func try_connect(sig: Signal, fn: Callable) -> void:
 	if not sig.is_connected(fn):
 		sig.connect(fn)
+
 
 static func try_connect_bulk(dict: Dictionary) -> void:
 	for sig in dict.keys():
@@ -286,6 +309,7 @@ static func try_connect_bulk(dict: Dictionary) -> void:
 			continue
 		
 		try_connect(sig, fn)
+
 
 static func try_open_scene(scene_path: String, tries := 100) -> void:
 	if not scene_path:
@@ -303,12 +327,14 @@ static func try_open_scene(scene_path: String, tries := 100) -> void:
 			EditorInterface.open_scene_from_path(scene_path)
 			break
 
+
 static func close_all_scenes() -> void:
 	var tree = get_tree()
 	
 	while EditorInterface.get_edited_scene_root():
 		EditorInterface.close_scene()
 		await tree.process_frame
+
 
 static func get_loaded_scene_root(path: String) -> Node:
 	for i in EditorInterface.get_open_scene_roots():
@@ -317,12 +343,14 @@ static func get_loaded_scene_root(path: String) -> Node:
 
 	return null
 
+
 static func get_node_in_scene(node_path: String, scene_path: String) -> Node:
 	for scene in EditorInterface.get_open_scene_roots():
 		if scene.scene_file_path == scene_path:
 			return scene.get_node_or_null(node_path)
 	
 	return
+
 
 static func get_node_scene(node: Node) -> Node:
 	if node.owner:
@@ -333,6 +361,7 @@ static func get_node_scene(node: Node) -> Node:
 	
 	return
 
+
 static func get_descendants(node: Node, include_internal := false) -> Array[Node]:
 	var res: Array[Node] = []
 	
@@ -341,6 +370,7 @@ static func get_descendants(node: Node, include_internal := false) -> Array[Node
 		res.append(i)
 	
 	return res
+
 
 static func get_descendant_with_class(root: Node, search_class: String) -> Node:
 	for i in root.get_children():
@@ -353,6 +383,7 @@ static func get_descendant_with_class(root: Node, search_class: String) -> Node:
 			return sub
 	
 	return
+
 
 static func get_descendants_with_class(root: Node, search_class: String) -> Array:
 	var res = []
@@ -368,8 +399,10 @@ static func get_descendants_with_class(root: Node, search_class: String) -> Arra
 	
 	return res
 
+
 static func is_peer_connected(peer: MultiplayerPeer) -> bool:
 	return peer.get_connection_status() == peer.CONNECTION_CONNECTED
+
 
 static func set_control_value(node: Control, value, format := "") -> void:
 	node.set_block_signals(true)
@@ -404,6 +437,7 @@ static func set_control_value(node: Control, value, format := "") -> void:
 	
 	node.set_block_signals(false)
 
+
 static func set_control_disabled(node: Control, state: bool) -> void:
 	if node is Button:
 		node.disabled = state
@@ -412,8 +446,10 @@ static func set_control_disabled(node: Control, state: bool) -> void:
 	else:
 		printerr_stack("Unsupported class %s %s" % [node.get_class(), node])
 
+
 static func is_file_resource(resource: Resource) -> bool:
 	return not resource.resource_path.is_empty() and not resource.resource_path.contains("::")
+
 
 static func line_column_to_index(text: String, line: int, col: int) -> int:
 	var lines = text.split("\n")
@@ -431,6 +467,7 @@ static func line_column_to_index(text: String, line: int, col: int) -> int:
 			break
 	
 	return res
+
 
 static func index_to_line_column(text: String, idx: int) -> Array:
 	if idx < 0:
@@ -458,7 +495,8 @@ static func index_to_line_column(text: String, idx: int) -> Array:
 			col += 1
 		
 	return [line, col]
-		
+
+
 static func get_stack_lines() -> Array:
 	var res = []
 	var stack = get_stack()
@@ -470,6 +508,14 @@ static func get_stack_lines() -> Array:
 	
 	return res
 
+
+static func printerr_stack(message) -> void:
+	var stack_lines = get_stack_lines()
+	stack_lines.remove_at(0)
+	
+	printerr(message, "\n-- Traceback: --\n", GDTUtils.join(stack_lines, "\n"), "\n----------------")
+
+
 static func get_engine_version_str() -> String:
 	var ver_info = Engine.get_version_info()
 	
@@ -479,9 +525,3 @@ static func get_engine_version_str() -> String:
 		ver_info["patch"],
 		ver_info["status"]
 	]
-
-static func printerr_stack(message) -> void:
-	var stack_lines = get_stack_lines()
-	stack_lines.remove_at(0)
-	
-	printerr(message, "\n-- Traceback: --\n", GDTUtils.join(stack_lines, "\n"), "\n----------------")

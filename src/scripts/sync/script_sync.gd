@@ -26,6 +26,7 @@ var last_sources = {
 	# [script path]: [code]
 }
 
+
 func _ready() -> void:
 	main.get_gui().external_script_change_dialog.got_external_changes.connect(_gd_script_external_changes)
 	main_editor.editor_script_changed.connect(_script_changed)
@@ -41,11 +42,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	setup_all_editors()
 
+
 func _exit_tree() -> void:
 	clear_user_carets()
 
+
 func _script_changed(_script: Script) -> void:
 	setup_current_editor()
+
 
 func _script_code_changed(editor: ScriptEditorBase, code_edit: CodeEdit) -> void:
 	if main_editor.get_current_editor() != editor:
@@ -78,6 +82,7 @@ func _script_code_changed(editor: ScriptEditorBase, code_edit: CodeEdit) -> void
 	elif main.client.is_active():
 		_c2s_script_line_diff_upload_request.rpc_id(1, script.resource_path, diff)
 
+
 func _gd_script_external_changes(_paths: Array) -> void:
 	if not main: return
 	
@@ -92,24 +97,29 @@ func _gd_script_external_changes(_paths: Array) -> void:
 	
 	main.get_gui().external_script_change_dialog.reload()
 
+
 func is_script_suppressed(path: String) -> bool:
 	return path in suppressed_scripts
+
 
 func is_remote_logging_enabled() -> bool:
 	return (
 		main and main.settings and
 		main.settings.get_setting("dev/log_script_net")
 	)
-	
+
+
 func is_change_logging_enabled() -> bool:
 	return (
 		main and main.settings and
 		main.settings.get_setting("dev/log_script_changes")
 	)
 
+
 func reset() -> void:
 	suppressed_scripts.clear()
 	last_sources.clear()
+
 
 func setup_current_editor() -> void:
 	if not main: return
@@ -121,11 +131,15 @@ func setup_current_editor() -> void:
 	var editor = main_editor.get_current_editor()
 	setup_editor(editor, script)
 
+
 func setup_all_editors() -> void:
+	var gui = main.get_gui()
+	if not gui: return
+	
 	setup_current_editor()
 	
 	var scripts = EditorInterface.get_script_editor().get_open_scripts()
-	var editors = main.gui.script_editor_mgr.get_open_script_editors_strict()
+	var editors = gui.script_editor_mgr.get_open_script_editors_strict()
 	
 	if scripts.size() != editors.size():
 		GDTUtils.printerr_stack("Bug! Size of scripts and script editors don't match!")
@@ -133,6 +147,7 @@ func setup_all_editors() -> void:
 	
 	for i in scripts.size():
 		setup_editor(editors[i], scripts[i])
+
 
 func setup_editor(editor: ScriptEditorBase, script: Script) -> void:
 	if editor.is_queued_for_deletion(): return
@@ -153,6 +168,7 @@ func setup_editor(editor: ScriptEditorBase, script: Script) -> void:
 	
 	set_up_editor_ids.append(editor.get_instance_id())
 
+
 func editor_is_set_up(editor: ScriptEditorBase) -> bool:
 	if not editor:
 		return false
@@ -162,8 +178,10 @@ func editor_is_set_up(editor: ScriptEditorBase) -> bool:
 	
 	return editor.get_instance_id() in set_up_editor_ids
 
+
 func set_last_source_code(path: String, code: String) -> void:
 	last_sources[path] = code
+
 
 func set_script_suppressed(path: String, state: bool) -> void:
 	if state:
@@ -184,6 +202,7 @@ func create_user_caret(user: GDTUser) -> void:
 	main_editor.add_child(caret)
 	user_carets.append(caret)
 
+
 func get_user_caret(id: int) -> GDTUserCaret:
 	for i in user_carets:
 		if not i: continue
@@ -196,6 +215,7 @@ func get_user_caret(id: int) -> GDTUserCaret:
 			
 	return
 
+
 func remove_user_caret(id: int) -> void:
 	var caret = get_user_caret(id)
 	if not caret: return
@@ -203,12 +223,14 @@ func remove_user_caret(id: int) -> void:
 	caret.queue_free()
 	user_carets.erase(caret)
 
+
 func clear_user_carets() -> void:
 	for i in user_carets:
 		if i:
 			i.queue_free()
 			
 	user_carets.clear()
+
 
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.SCRIPTS)
 func apply_script_line_diff(path: String, diff: Array) -> void:
@@ -241,6 +263,7 @@ func apply_script_line_diff(path: String, diff: Array) -> void:
 	
 	update_mutex.unlock()
 
+
 @rpc("any_peer", "reliable", "call_remote", GDTDual.NetChannel.SCRIPTS)
 func _c2s_script_line_diff_upload_request(path: String, diff: Array) -> void:
 	if not main.server.validate_c2s(): return
@@ -256,8 +279,10 @@ func _c2s_script_line_diff_upload_request(path: String, diff: Array) -> void:
 	apply_script_line_diff(path, diff)
 	server_broadcast_script_line_diff(path, diff, id)
 
+
 func server_broadcast_script_line_diff(path: String, diff: Array, sender := 1) -> void:
 	main.server.auth_rpc(apply_script_line_diff, [path, diff], [sender])
+
 
 static func get_line_diff(old_text: String, new_text: String) -> Array:
 	var old_lines = old_text.remove_chars("\r").split("\n")
@@ -283,6 +308,7 @@ static func get_line_diff(old_text: String, new_text: String) -> Array:
 	})
 	
 	return res
+
 
 static func apply_line_diff(text: String, diff: Array) -> String:
 	var lines = text.split("\n")
