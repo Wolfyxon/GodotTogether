@@ -54,7 +54,7 @@ func _process(_delta: float) -> void:
 		$filesDownloadSize.text = "Download size: %s" % main.client.server_data.get_project_download_size()
 
 	$lastDroppedFile.text = "Last dropped file: %s" % main.file_sync.last_dropped_file
-	$lastFileWriteElapsed.text = "Time since last write: %s" % Time.get_unix_time_from_system()  - main.file_sync.last_file_write_time
+	$lastFileWriteElapsed.text = "Time since last write: %s" % (Time.get_unix_time_from_system() - main.file_sync.last_file_write_time)
 
 	main.file_sync.debug_block_exact_offset = $fileSpecificOffsetBlock/value.value
 
