@@ -7,12 +7,16 @@ signal error_spam_detected
 
 enum KnownError {
 	UNKNOWN,
-	RPC_CHECKSUM
+	RPC_CHECKSUM,
+	DOWNLOAD_FUNCTION_RELOADED
 }
 
 const MATCH_MAP = {
 	KnownError.RPC_CHECKSUM: [
 		"The rpc node checksum failed. Make sure to have the same methods"
+	],
+	KnownError.DOWNLOAD_FUNCTION_RELOADED: [
+		"Canceling suspended execution of \"download_project_files\" due to a script reload."
 	]
 }
 

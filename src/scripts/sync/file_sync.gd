@@ -6,6 +6,7 @@ signal scan_started
 signal scan_complete
 signal received_file(path: String, size: int, position: int)
 
+const DOWNLOAD_TIMEOUT: float = 30.0
 const CHUNK_SIZE: int = 1024 * 100 # 100 kB
 const CHUNKS_PER_DOWNLOAD_ITER: int = 16
 const MAX_SCRIPT_SIZE: int = 1024 * 1024 * 3 # 3 MB
@@ -245,19 +246,36 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 			if not main.is_session_active():
 				return false
 			
+			var start_time = Time.get_unix_time_from_system()
 			var current_downloaded_bytes = total_received_bytes
+			var offset := 0
 			
-			client_request_file(path)
+			if attempt != 0 and FileAccess.file_exists(path):
+				offset = max(0, FileAccess.get_size(path))
+			
+			client_request_file(path, offset)
 			
 			while (
 				main and main.is_session_active() and
-				total_received_bytes - current_downloaded_bytes < file_size and
-				total_received_bytes < download_size
+				total_received_bytes - current_downloaded_bytes < file_size - offset and
+				total_received_bytes < download_size and
+				last_dropped_file != path and
+				(
+					Time.get_unix_time_from_system() < start_time + DOWNLOAD_TIMEOUT or
+					get_time_since_last_write() < DOWNLOAD_TIMEOUT
+				)
 			):
-				if last_dropped_file:
-					break
-				
 				await tree.process_frame
+			
+			if not main.is_session_active():
+				return false
+			
+			if (
+				Time.get_unix_time_from_system() > start_time + DOWNLOAD_TIMEOUT and
+				get_time_since_last_write() > DOWNLOAD_TIMEOUT
+			):
+				GDTUtils.printerr_stack("Downloading '%s' timed out" % path)
+				return false
 			
 			if last_dropped_file == path:
 				push_warning("File %s was dropped. Retrying" % path)
@@ -284,6 +302,10 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 			return false
 
 	return true
+
+
+func get_time_since_last_write() -> float:
+	return Time.get_unix_time_from_system() - last_file_write_time
 
 
 func abort_file_transfer(peer_id: int, path: String) -> void:
