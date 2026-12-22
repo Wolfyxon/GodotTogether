@@ -383,6 +383,7 @@ func update_2d_avatar(position: Vector2) -> void:
 	if not user: return
 	
 	user.position_2d = position
+	user.got_ping()
 
 @rpc("any_peer", "unreliable_ordered", "call_remote", NetChannel.USER_STATE)
 func update_3d_avatar(position: Vector3, rotation: Vector3) -> void:
@@ -394,6 +395,7 @@ func update_3d_avatar(position: Vector3, rotation: Vector3) -> void:
 	
 	user.position_3d = position
 	user.rotation_3d = rotation
+	user.got_ping()
 
 func user_color_to_selection_color(color: Color) -> Color:
 	return Color(
@@ -408,6 +410,8 @@ func receive_selection(node_paths: Array, scene_path: String) -> void:
 	var id = multiplayer.get_remote_sender_id()
 	var user = get_user_by_id(id)
 	if not user: return
+	
+	user.got_ping()
 	
 	var tree_editor = main.get_gui().scene_tree_editor
 	
@@ -439,6 +443,8 @@ func receive_current_scene(path: String) -> void:
 	var user = get_user_by_id(id)
 	if not user: return
 	
+	user.got_ping()
+	
 	if user.current_scene != path:
 		user_scene_changed.emit(user, path)
 	
@@ -450,6 +456,8 @@ func receive_current_script(path: String, line: int = 0, column: int = 0) -> voi
 	var id = multiplayer.get_remote_sender_id()
 	var user = get_user_by_id(id)
 	if not user: return
+	
+	user.got_ping()
 	
 	if user.current_script != path:
 		user_script_changed.emit(user, path)
