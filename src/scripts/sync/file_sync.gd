@@ -30,6 +30,7 @@ var total_received_bytes: int = 0
 var last_received_file: String = ""
 var last_dropped_file: String = "" # some chunks were lost
 var last_file_write_time: float = 0.0
+var downloading_project: bool = false
 
 var debug_block_exact_offset: int = -1
 
@@ -57,7 +58,9 @@ func _internal_scan() -> void:
 	if not DisplayServer.window_is_focused(): return
 	
 	main.editor_node.force_filesystem_scan()
-	_release_import_queue()
+	
+	if not downloading_project:
+		_release_import_queue()
 
 
 func _release_import_queue() -> void:
@@ -91,7 +94,7 @@ func _release_import_queue() -> void:
 		rfs.reimport_files(files)
 	
 	reimport_queue.clear()
-
+	EditorInterface.get_resource_filesystem().scan.call_deferred()
 
 func queue_reimport(path: String) -> void:
 	if path in reimport_queue:
@@ -113,6 +116,7 @@ func reset() -> void:
 	total_received_bytes = 0
 	last_received_file = ""
 	last_dropped_file = ""
+	downloading_project = false
 	aborted_file_transfers.clear()
 
 
@@ -220,8 +224,18 @@ func _file_removed(path: String) -> void:
 	elif main.server.is_active():
 		server_broadcast_file_delete(path)
 
-
 func download_project_files(server_info: GDTServerAuthResponse) -> bool:
+	if downloading_project:
+		GDTUtils.printerr_stack("Project already downloading")
+		return false
+	
+	downloading_project = true
+	var res = await _do_download_project_files(server_info)
+	downloading_project = false
+	
+	return res
+
+func _do_download_project_files(server_info: GDTServerAuthResponse) -> bool:
 	var tree = get_tree()
 	var paths = server_info.get_files_to_download()
 	
@@ -546,8 +560,6 @@ func write_file(
 	if path.get_extension() == "gd":
 		EditorInterface.get_script_editor().reload_open_files.call_deferred()
 		main.script_security.check_for_tool_script(path, buffer)
-	else:
-		EditorInterface.get_resource_filesystem().scan.call_deferred()
 
 
 @rpc("authority", "reliable", "call_remote", GDTDual.NetChannel.FILES)
