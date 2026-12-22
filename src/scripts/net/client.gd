@@ -121,8 +121,14 @@ func _disconnected() -> void:
 func _logger_error(error: GDTLogger.KnownError) -> void:
 	if not is_active(): return
 	
-	if error == GDTLogger.KnownError.RPC_CHECKSUM and not connection_is_ack:
-		leave_with_error(GDTUser.DisconnectReason.RPC_CHECKSUM_MISMATCH)
+	match error:
+		GDTLogger.KnownError.RPC_CHECKSUM:
+			if not connection_is_ack:
+				leave_with_error(GDTUser.DisconnectReason.RPC_CHECKSUM_MISMATCH)
+		
+		GDTLogger.KnownError.DOWNLOAD_FUNCTION_RELOADED:
+			GDTUtils.printerr_stack("download_project_files() was aborted by Godot!")
+			leave_with_error(GDTUser.DisconnectReason.DOWNLOAD_FAIL)
 
 func _connecting_finished(success: bool) -> void:
 	connecting_finished.emit(success)
