@@ -577,6 +577,9 @@ func server_send_file(
 	var data = {"i": 0}
 	var tree = get_tree()
 	
+	if is_file_net_logging_enabled():
+		print("Sending '%s' to %s" % [path, peer_id])
+	
 	release_file_transfer_abort(peer_id, path)
 	
 	read_chunks_callback(path, func(buf: PackedByteArray, cursor: int):
