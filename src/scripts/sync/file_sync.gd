@@ -684,7 +684,7 @@ func _c2s_cancel_file_transfer(path: String) -> void:
 	var id = multiplayer.get_remote_sender_id()
 	
 	if is_file_net_logging_enabled():
-		print("User %s cancelled file request of %s" % path)
+		print("User %s cancelled file request of %s" % [id, path])
 	
 	if not GDTValidator.is_path_safe(path):
 		return
