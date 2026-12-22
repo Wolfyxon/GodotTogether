@@ -440,6 +440,10 @@ text = "Total received bytes:"
 layout_mode = 2
 text = "Download size:"
 
+[node name="lastDroppedFile" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=1889638984]
+layout_mode = 2
+text = "Last dropped file: "
+
 [node name="btnFiles" type="Button" parent="main/scroll/vbox/sync/vbox" unique_id=423350362]
 layout_mode = 2
 text = "Print tracked files"
