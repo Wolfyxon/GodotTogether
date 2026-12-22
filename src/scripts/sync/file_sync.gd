@@ -260,7 +260,7 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 				await tree.process_frame
 			
 			if last_dropped_file == path:
-				printerr("File %s was dropped. Retrying" % path)
+				push_warning("File %s was dropped. Retrying" % path)
 				last_dropped_file = ""
 				
 				await tree.create_timer(3).timeout
