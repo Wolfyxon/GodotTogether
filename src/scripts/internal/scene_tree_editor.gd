@@ -3,8 +3,10 @@ class_name GDTSceneTreeEditor
 
 const DEBUG_NODE_PATH_META = "_gdt_node_path"
 
-var node: Control
-var _tree_control: Tree
+var node: Control = null
+var tree_was_loaded: bool = false
+
+var _tree_control: Tree = null
 
 func _wrapper_init() -> void:
 	node = get_editor_node("SceneTreeEditor")
@@ -100,6 +102,8 @@ func load_tree(root_node: Node, tree_root: TreeItem = null) -> void:
 		
 	if not tree_root:
 		tree_root = get_tree_control().get_root()
+	
+	tree_was_loaded = true
 	
 	clear_tree(tree_root)
 	load_node_to_item(tree_root, root_node)

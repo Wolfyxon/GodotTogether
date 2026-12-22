@@ -79,6 +79,9 @@ func cleanup() -> void:
 	if user_list_dock:
 		main.remove_dock(user_list_dock)
 		user_list_dock.queue_free.call_deferred()
+		
+	if scene_tree_editor.tree_was_loaded:
+		scene_tree_editor.reload_tree()
 
 func setup_docks() -> void:
 	var scene = load(USER_LIST_DOCK_PATH)
