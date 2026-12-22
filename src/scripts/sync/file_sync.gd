@@ -29,6 +29,8 @@ var total_received_bytes: int = 0
 var last_received_file: String = ""
 var last_dropped_file: String = "" # some chunks were lost
 
+var debug_block_exact_offset: int = -1
+
 func _ready() -> void:
 	update_timer_wait_times()
 	main.get_settings().settings_changed.connect(update_timer_wait_times)
@@ -395,6 +397,12 @@ func write_file(
 	offset: int = 0,
 	truncate := true
 ) -> void:
+	if offset == debug_block_exact_offset:
+		printerr(
+			"Blocking %s because debug_block_exact_offset is %s" % 
+			[path, debug_block_exact_offset]
+		)
+		return
 	
 	if not main.client.validate_s2c(true): 
 		return

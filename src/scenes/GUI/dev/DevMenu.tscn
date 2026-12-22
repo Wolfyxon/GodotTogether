@@ -50,7 +50,7 @@ offset_bottom = 774.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 810
+scroll_vertical = 956
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -329,18 +329,16 @@ text = "Dump node classes"
 
 [node name="sync" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1652322024]
 layout_mode = 2
-folded = true
 title = "Sync"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/sync" unique_id=786792079]
-visible = false
 layout_mode = 2
 script = ExtResource("5_govu4")
 
 [node name="nodeTitle" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=373811155]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "Node change detection:"
+text = "Node sync:"
 
 [node name="nodeTime" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=1757536329]
 layout_mode = 2
@@ -372,7 +370,7 @@ layout_mode = 2
 [node name="scriptsTitle" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=527196037]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "Script change detection:"
+text = "Script sync:"
 
 [node name="scriptCurrent" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=1496807096]
 custom_minimum_size = Vector2(100, 0)
@@ -416,7 +414,7 @@ layout_mode = 2
 [node name="fileTitle" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=1540368066]
 layout_mode = 2
 theme_type_variation = &"HeaderMedium"
-text = "File change detection:"
+text = "File sync:"
 
 [node name="fileTime" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=2130753035]
 layout_mode = 2
@@ -446,11 +444,35 @@ text = "Download size:"
 layout_mode = 2
 text = "Print tracked files"
 
+[node name="fileWarning" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=1033856137]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_type_variation = &"WarningLabel"
+text = "Settings below will break file sync! They're meant for testing error handling!"
+autowrap_mode = 3
+
+[node name="fileSpecificOffsetBlock" type="HBoxContainer" parent="main/scroll/vbox/sync/vbox" unique_id=907677598]
+layout_mode = 2
+
+[node name="label" type="Label" parent="main/scroll/vbox/sync/vbox/fileSpecificOffsetBlock" unique_id=45942320]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Block file writes at exact offset (-1 to disable)"
+
+[node name="value" type="SpinBox" parent="main/scroll/vbox/sync/vbox/fileSpecificOffsetBlock" unique_id=1260578676]
+layout_mode = 2
+min_value = -1.0
+max_value = 0.0
+value = -1.0
+allow_greater = true
+
 [node name="net" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1444636490]
 layout_mode = 2
+folded = true
 title = "Network"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/net" unique_id=1579403681]
+visible = false
 layout_mode = 2
 script = ExtResource("5_vk20n")
 

@@ -53,6 +53,8 @@ func _process(_delta: float) -> void:
 	if main.client.server_data:
 		$filesDownloadSize.text = "Download size: %s" % main.client.server_data.get_project_download_size()
 
+	main.file_sync.debug_block_exact_offset = $fileSpecificOffsetBlock/value.value
+
 func setup() -> void:
 	if not main:
 		printerr("Profiler setup failed because main is null") 
