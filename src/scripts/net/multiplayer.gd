@@ -69,7 +69,7 @@ func _drop_packets() -> void:
 		return
 	
 	if multiplayer_peer is ENetMultiplayerPeer:
-		multiplayer_peer.host.service(1)
+		multiplayer_peer.host.service()
 
 func cleanup() -> void:
 	GDTUtils.disconnect_bulk(signal_connections)
