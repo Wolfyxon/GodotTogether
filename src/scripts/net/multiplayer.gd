@@ -12,8 +12,10 @@ var recent_poll_count: int = 0
 
 var debug_block_poll: bool = false
 var debug_block_poll_frames: int = 0
-var debug_block_poll_chance: float = 0
+var debug_block_poll_chance: float = 0.0
 var debug_block_poll_frames_max: int = 0
+
+var debug_packet_loss_chance: float = 0.0
 
 var signal_connections = {}
 
@@ -55,6 +57,16 @@ func _process():
 		if randf_range(0, 1 / debug_block_poll_chance) <= 0.001:
 			debug_block_poll_frames += randi_range(0, debug_block_poll_frames_max)
 
+func _drop_packets() -> void:
+	if not multiplayer_peer:
+		return
+	
+	var incoming = multiplayer_peer.get_available_packet_count()
+	
+	for i in incoming:
+		if randf_range(0, 1 / debug_packet_loss_chance):
+			multiplayer_peer.get_packet()
+
 func cleanup() -> void:
 	GDTUtils.disconnect_bulk(signal_connections)
 
@@ -75,6 +87,9 @@ func _poll():
 	
 	if debug_block_poll_frames != 0:
 		return OK
+	
+	if debug_packet_loss_chance != 0:
+		_drop_packets()
 	
 	return base.poll()
 

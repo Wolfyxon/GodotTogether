@@ -41,9 +41,11 @@ func _process(_delta: float) -> void:
 	
 	if main.mp_override:
 		$polling.text = "Polls per frame: %s" % main.mp_override.polls_per_frame
-		main.mp_override.debug_block_poll_chance = $simPacketLossChance/value.value
-		main.mp_override.debug_block_poll_frames_max = $simPacketLossChance/value.value
+		main.mp_override.debug_block_poll_chance = $blockPollChance/value.value
+		main.mp_override.debug_block_poll_frames_max = $blockPollFrames/value.value
+		main.mp_override.debug_packet_loss_chance = $packetLossChance/value.value
 		main.mp_override.debug_block_poll = $disablePoll.button_pressed
+
 
 func _on_visibility_changed() -> void:
 	if not main: return

@@ -50,7 +50,7 @@ offset_bottom = 774.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 478
+scroll_vertical = 719
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -329,9 +329,11 @@ text = "Dump node classes"
 
 [node name="sync" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1652322024]
 layout_mode = 2
+folded = true
 title = "Sync"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/sync" unique_id=786792079]
+visible = false
 layout_mode = 2
 script = ExtResource("5_govu4")
 
@@ -446,11 +448,9 @@ text = "Print tracked files"
 
 [node name="net" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1444636490]
 layout_mode = 2
-folded = true
 title = "Network"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/net" unique_id=1579403681]
-visible = false
 layout_mode = 2
 script = ExtResource("5_vk20n")
 
@@ -504,27 +504,39 @@ theme_type_variation = &"WarningLabel"
 text = "These settings will break your connection. They are meant for testing plugin behavior in poor connections."
 autowrap_mode = 3
 
-[node name="simPacketLossChance" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=1963015948]
+[node name="blockPollChance" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=1963015948]
 layout_mode = 2
 
-[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/simPacketLossChance" unique_id=1306979637]
+[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/blockPollChance" unique_id=1306979637]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Simulated packet loss chance:"
+text = "Block poll chance"
 
-[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/simPacketLossChance" unique_id=521977702]
+[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/blockPollChance" unique_id=521977702]
 layout_mode = 2
 step = 0.01
 
-[node name="simPacketLossFrames" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=222961281]
+[node name="blockPollFrames" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=222961281]
 layout_mode = 2
 
-[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/simPacketLossFrames" unique_id=2108397225]
+[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/blockPollFrames" unique_id=2108397225]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Blocked frame max:"
 
-[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/simPacketLossFrames" unique_id=1618778001]
+[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/blockPollFrames" unique_id=1618778001]
+layout_mode = 2
+step = 0.01
+
+[node name="packetLossChance" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=1019934806]
+layout_mode = 2
+
+[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/packetLossChance" unique_id=1195257312]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Packet loss chance"
+
+[node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/packetLossChance" unique_id=842537368]
 layout_mode = 2
 step = 0.01
 
