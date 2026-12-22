@@ -16,6 +16,8 @@ var debug_block_poll_chance: float = 0.0
 var debug_block_poll_frames_max: int = 0
 
 var debug_packet_loss_chance: float = 0.0
+var debug_packet_loss_min: int = 0
+var debug_packet_loss_max: int = 0
 
 var signal_connections = {}
 
@@ -58,7 +60,10 @@ func _process():
 			debug_block_poll_frames += randi_range(0, debug_block_poll_frames_max)
 	
 	if debug_packet_loss_chance != 0:
-		for i in 256:
+		var loss_min = min(debug_packet_loss_min, debug_packet_loss_max)
+		var loss_max = max(debug_packet_loss_min, debug_packet_loss_max)
+		
+		for i in randi_range(loss_min, loss_max):
 			_drop_packets()
 
 func _drop_packets() -> void:

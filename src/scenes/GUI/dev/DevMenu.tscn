@@ -50,7 +50,7 @@ offset_bottom = 774.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 719
+scroll_vertical = 810
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -539,6 +539,25 @@ text = "Packet loss chance"
 [node name="value" type="SpinBox" parent="main/scroll/vbox/net/vbox/packetLossChance" unique_id=842537368]
 layout_mode = 2
 step = 0.01
+
+[node name="packetLossCountRange" type="HBoxContainer" parent="main/scroll/vbox/net/vbox" unique_id=1987482287]
+layout_mode = 2
+
+[node name="label" type="Label" parent="main/scroll/vbox/net/vbox/packetLossCountRange" unique_id=1334837599]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Packet loss amount range [min/max]"
+
+[node name="min" type="SpinBox" parent="main/scroll/vbox/net/vbox/packetLossCountRange" unique_id=362341394]
+layout_mode = 2
+min_value = 1.0
+max_value = 1024.0
+value = 1.0
+
+[node name="max" type="SpinBox" parent="main/scroll/vbox/net/vbox/packetLossCountRange" unique_id=1832208974]
+layout_mode = 2
+max_value = 1024.0
+value = 128.0
 
 [node name="disablePoll" type="CheckButton" parent="main/scroll/vbox/net/vbox" unique_id=2081935354]
 layout_mode = 2
