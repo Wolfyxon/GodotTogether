@@ -62,14 +62,21 @@ func _process():
 			_drop_packets()
 
 func _drop_packets() -> void:
-	if not multiplayer_peer:
+	if not is_active():
 		return
 	
 	if randf_range(0, 1 / debug_packet_loss_chance) > 0.001:
 		return
 	
 	if multiplayer_peer is ENetMultiplayerPeer:
-		multiplayer_peer.host.service()
+		if multiplayer_peer.host:
+			multiplayer_peer.host.service()
+
+func is_active() -> bool:
+	return (
+		multiplayer_peer and
+		multiplayer_peer.get_connection_status() == MultiplayerPeer.ConnectionStatus.CONNECTION_CONNECTED
+	)
 
 func cleanup() -> void:
 	GDTUtils.disconnect_bulk(signal_connections)
