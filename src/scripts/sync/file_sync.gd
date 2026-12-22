@@ -358,6 +358,7 @@ func wait_for_file_size(
 ) -> bool:
 	file_size_wait_mutex.lock()
 	
+	var tree = get_tree()
 	var size = -1
 	var time_end = Time.get_ticks_msec() + timeout * 1000
 	
@@ -371,6 +372,8 @@ func wait_for_file_size(
 		if size >= expected_size:
 			file_size_wait_mutex.unlock()
 			return true
+			
+		await tree.process_frame
 	
 	file_size_wait_mutex.unlock()
 	return false
@@ -473,7 +476,7 @@ func write_file(
 	last_received_file = path
 	
 	if offset != 0:
-		if not wait_for_file_size(path, offset):
+		if not await wait_for_file_size(path, offset):
 			var size = FileAccess.get_size(path)
 			
 			GDTUtils.printerr_stack(
