@@ -239,7 +239,6 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 			
 			var current_downloaded_bytes = total_received_bytes
 			
-			last_dropped_file = ""
 			client_request_file(path)
 			
 			while (
@@ -638,6 +637,7 @@ func client_request_file(
 	if is_file_net_logging_enabled():
 		print("Requesting file from server: '%s' pos: %s size: %s" % [path, offset, size])
 	
+	last_dropped_file = ""
 	_c2s_request_file.rpc_id(1, path, offset, size)
 
 
