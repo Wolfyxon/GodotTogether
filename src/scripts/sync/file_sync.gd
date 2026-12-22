@@ -28,6 +28,7 @@ var reimport_queue = []
 var total_received_bytes: int = 0
 var last_received_file: String = ""
 var last_dropped_file: String = "" # some chunks were lost
+var last_file_write_time: float = 0.0
 
 var debug_block_exact_offset: int = -1
 
@@ -234,6 +235,11 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 		
 		var ok = false
 		
+		if i % 16 == 0:
+			await tree.create_timer(0.05).timeout
+		if i % 64 == 0:
+			await tree.create_timer(0.1).timeout
+		
 		# TODO: Cleanup this stairy spaghetti
 		for attempt in 3:
 			if not main.is_session_active():
@@ -255,6 +261,7 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 			
 			if last_dropped_file == path:
 				printerr("File %s was dropped. Retrying" % path)
+				last_dropped_file = ""
 				
 				await tree.create_timer(3).timeout
 				
@@ -265,16 +272,9 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 					last_dropped_file = ""
 					
 				await tree.create_timer(1).timeout
-				
 				continue
 			
 			ok = true
-			
-			if i % 16 == 0:
-				await tree.create_timer(0.05).timeout
-			if i % 64 == 0:
-				await tree.create_timer(0.1).timeout
-				
 			break
 		
 		if not ok:
@@ -400,6 +400,8 @@ func write_file(
 	offset: int = 0,
 	truncate := true
 ) -> void:
+	last_file_write_time = Time.get_unix_time_from_system()
+	
 	if offset == debug_block_exact_offset:
 		printerr(
 			"Blocking %s because debug_block_exact_offset is %s" % 

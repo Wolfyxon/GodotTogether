@@ -50,7 +50,7 @@ offset_bottom = 774.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 956
+scroll_vertical = 867
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -443,6 +443,10 @@ text = "Download size:"
 [node name="lastDroppedFile" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=1889638984]
 layout_mode = 2
 text = "Last dropped file: "
+
+[node name="lastFileWriteElapsed" type="Label" parent="main/scroll/vbox/sync/vbox" unique_id=872627667]
+layout_mode = 2
+text = "Time since last write: "
 
 [node name="btnFiles" type="Button" parent="main/scroll/vbox/sync/vbox" unique_id=423350362]
 layout_mode = 2
