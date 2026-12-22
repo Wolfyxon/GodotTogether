@@ -261,6 +261,7 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 			
 			if last_dropped_file == path:
 				push_warning("File %s was dropped. Retrying" % path)
+				_c2s_cancel_file_transfer.rpc_id(1, path)
 				last_dropped_file = ""
 				
 				await tree.create_timer(3).timeout
@@ -268,8 +269,9 @@ func download_project_files(server_info: GDTServerAuthResponse) -> bool:
 				for wait_i in 5:
 					if last_dropped_file != path:
 						break
-						
+					
 					last_dropped_file = ""
+					
 					
 				await tree.create_timer(1).timeout
 				continue
