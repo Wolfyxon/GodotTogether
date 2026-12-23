@@ -217,6 +217,10 @@ func setup_steam_api() -> SetupStatus:
 	if steam.has_meta(INIT_META):
 		return SetupStatus.OK
 	
+	# Steam Godot version initializes the Steam SDK, which causes the wrong app ID
+	# to be used.
+	steam.steamShutdown()
+	
 	var res: Dictionary = steam.steamInitEx(APP_ID, true)
 	
 	if not res:
