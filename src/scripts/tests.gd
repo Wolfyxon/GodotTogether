@@ -2346,5 +2346,23 @@ func test_fs_dock() -> bool:
 	return true
 
 
+func test_env() -> TestResult:
+	const ENV = "_GDT_TEST_ENV"
+	
+	var value = str(randi_range(1024, 4096))
+	var old_value = OS.get_environment(ENV)
+	
+	if value == old_value:
+		value = value.reverse()
+	
+	OS.set_environment(ENV, value)
+	
+	if OS.get_environment(ENV) == old_value:
+		push_warning("Platform doesn't update environment variables")
+		return TestResult.WARN
+	
+	return TestResult.OK
+
+
 static func _dummy_function(data = ""):
 	return data
