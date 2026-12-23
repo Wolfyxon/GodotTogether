@@ -15,6 +15,10 @@ const TEST_TEXT_FILES = [
 	"CONTRIBUTING.md",
 	"src/scripts/GodotTogether.gd",
 	"install_instructions.txt",
+	
+	# Duplicate name is important here
+	"src/scripts/external/godotsteam/steam.gd",
+	"src/scenes/GUI/dev/steam.gd"
 ]
 
 var success_count: int = 0
