@@ -162,6 +162,12 @@ func setup() -> SetupStatus:
 	if last_status == SetupStatus.OK:
 		setup_signals()
 	
+	var id = get_app_id()
+	
+	if id != APP_ID:
+		GDTUtils.printerr_stack("App ID mismatch %s != %s" % [id, APP_ID])
+		return SetupStatus.APP_ID_MISMATCH
+	
 	return last_status
 
 func setup_signals() -> void:
@@ -234,11 +240,9 @@ func setup_steam_api() -> SetupStatus:
 		steam.run_callbacks()
 		await get_tree().process_frame
 	
-	var id = get_app_id()
-	
-	if id != APP_ID:
-		GDTUtils.printerr_stack("App ID mismatch %s != %s" % [id, APP_ID])
-		return SetupStatus.APP_ID_MISMATCH
+	for i in 64:
+		steam.run_callbacks()
+		get_app_id()
 	
 	return SetupStatus.OK
 
