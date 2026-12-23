@@ -35,7 +35,7 @@ func _process(_delta: float) -> void:
 		$userCount.text = "Users in lobby: <no lobby>"
 		
 	$envAppId.text = "SteamAppId: %s" % OS.get_environment("SteamAppId")
-	$envGameId.text = "SteamAppId: %s" % OS.get_environment("SteamGameId")
+	$envGameId.text = "SteamGameId: %s" % OS.get_environment("SteamGameId")
 
 
 func _on_btn_start_pressed() -> void:
