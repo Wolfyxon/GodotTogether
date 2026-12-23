@@ -11,7 +11,7 @@ func _on_visibility_changed() -> void:
 	
 	$available.text = "Installed: %s" % main.steam.is_installed_enabled()
 	$version.text = "Addon version: %s" % main.steam.get_addon_version()
-	$appId.text = "App ID: %s" % main.steam.APP_ID
+	$appId.text = "App ID: %s" % main.steam.get_app_id()
 	$setupStatus.text = "Setup status: %s (%s)" % [main.steam.last_status, GDTSteam.SetupStatus.keys()[main.steam.last_status]]
 	
 	if main.steam.is_ready():

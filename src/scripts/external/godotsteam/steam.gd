@@ -307,6 +307,14 @@ func get_addon_version() -> String:
 	
 	return steam.get_godotsteam_version()
 
+func get_app_id() -> int:
+	var steam = get_singleton()
+	
+	if not steam: return 0
+	if not is_ready(): return 0
+	
+	return steam.getAppID()
+
 func get_local_username() -> String:
 	var steam = get_singleton()
 	
@@ -354,7 +362,7 @@ func get_friend_lobbies() -> Array:
 		var game_info: Dictionary = steam.getFriendGamePlayed(id)
 		if not game_info: continue
 		
-		if game_info["id"] != steam.getAppID() and not main.settings.get_setting("dev/steam/show_other_app_lobbies"): 
+		if game_info["id"] != get_app_id() and not main.settings.get_setting("dev/steam/show_other_app_lobbies"): 
 			continue
 		
 		var lobby_id = game_info["lobby"]
