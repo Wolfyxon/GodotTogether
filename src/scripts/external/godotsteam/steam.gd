@@ -331,7 +331,7 @@ func get_app_id() -> int:
 	var steam = get_singleton()
 	
 	if not steam: return 0
-	if not is_ready(): return 0
+	if not steam.has_meta(INIT_META): return 0
 	
 	return steam.getAppID()
 
