@@ -10,7 +10,8 @@ enum SetupStatus {
 	NOT_STARTED,
 	NOT_AVAILABLE,
 	NO_STEAM_CLIENT,
-	STEAM_CLIENT_OUTDATED
+	STEAM_CLIENT_OUTDATED,
+	APP_ID_MISMATCH
 }
 
 enum Result {
@@ -46,7 +47,8 @@ const SETUP_STATUS_MAP = {
 	SetupStatus.NOT_STARTED: "Setup not started",
 	SetupStatus.NOT_AVAILABLE: "Steam addon is not available",
 	SetupStatus.NO_STEAM_CLIENT: "Steam is not running",
-	SetupStatus.STEAM_CLIENT_OUTDATED: "Steam is outdated"
+	SetupStatus.STEAM_CLIENT_OUTDATED: "Steam is outdated",
+	SetupStatus.APP_ID_MISMATCH: "Bug! Steam app ID is different than expected"
 }
 
 const JOIN_RESULT_MAP = {
@@ -228,6 +230,12 @@ func setup_steam_api() -> SetupStatus:
 	
 	steam.set_meta(INIT_META, true)
 	steam.run_callbacks()
+	
+	var id = get_app_id()
+	
+	if id != APP_ID:
+		GDTUtils.printerr_stack("App ID mismatch %s != %s" % [id, APP_ID])
+		return SetupStatus.APP_ID_MISMATCH
 	
 	return SetupStatus.OK
 
