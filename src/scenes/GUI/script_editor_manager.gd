@@ -119,11 +119,6 @@ static func estimate_file_name_from_node_name(text: String) -> String:
 	
 	return text
 
-func check_editor_path_match(editor: ScriptEditorBase, script_path: String) -> bool:
-	if not editor.name or editor.name.contains("@"):
-		return true # trust me bro
-	
-	return get_editor_file_name(editor) == script_path.get_file()
 
 func get_editor_by_path(script_path: String) -> ScriptEditorBase:
 	if not script_path:
@@ -131,8 +126,12 @@ func get_editor_by_path(script_path: String) -> ScriptEditorBase:
 	
 	var scripts = main_editor.get_open_scripts()
 	var editors = get_open_script_editors_strict()
+	var doc_paths = main.get_gui().script_editor_document_list.get_paths()
 	
 	if scripts.size() != editors.size():
+		return
+	
+	if doc_paths.size() != editors.size():
 		return
 	
 	var idx = -1
@@ -155,7 +154,9 @@ func get_editor_by_path(script_path: String) -> ScriptEditorBase:
 	if not editor or editor.is_queued_for_deletion():
 		return
 	
-	if not check_editor_path_match(editor, script_path):
+	var doc_path = doc_paths[idx]
+	
+	if doc_path != script_path:
 		return
 	
 	return editor

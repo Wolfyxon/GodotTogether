@@ -23,17 +23,34 @@ func get_list() -> ItemList:
 	return _list
 
 
-func get_paths() -> Array:
+func get_paths(scripts_only := true) -> Array:
 	var res = []
 	
 	var list = get_list()
 	if not list: return []
 	
+	var allow_paths = []
+	
+	if scripts_only:
+		var scripts = EditorInterface.get_script_editor().get_open_scripts()
+		
+		for i in scripts:
+			if not i: continue
+			if i.is_queued_for_deletion(): continue
+			
+			if i.resource_path:
+				allow_paths.append(i.resource_path)
+	
 	for i in list.item_count:
 		var tip = sanitize_tooltip(list.get_item_tooltip(i))
 		
-		if tooltip_is_script(tip):
-			res.append(tip)
+		if not tooltip_is_script(tip):
+			continue
+		
+		if scripts_only and not tip in allow_paths:
+			continue
+		
+		res.append(tip)
 	
 	return res
 
