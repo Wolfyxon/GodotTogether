@@ -115,7 +115,7 @@ func _on_btn_editors_and_scripts_pressed() -> void:
 			printerr("Missing editor for %s" % script)
 			continue
 		
-		print("%s: %s" % [script, editor])
+		print("%s\n%s\n" % [script, editor])
 	
 		var script2 = main.get_gui().script_editor_mgr.get_script_from_editor(editor)
 		
