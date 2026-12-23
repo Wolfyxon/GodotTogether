@@ -2254,6 +2254,7 @@ func test_script_editor():
 	
 	var scripts = EditorInterface.get_script_editor().get_open_scripts()
 	var editors = editor_mgr.get_open_script_editors_strict()
+	var doc_paths = main.get_gui().script_editor_document_list.get_paths()
 	
 	if scripts.size() != editors.size():
 		printerr("Scripts & editors size mismatch")
@@ -2267,6 +2268,17 @@ func test_script_editor():
 			printerr(i)
 		
 		return false
+	
+	if doc_paths.size() != editors.size():
+		printerr("DocumentList paths size mismatch")
+		
+		printerr("Paths from DocumentList (%s)" % doc_paths.size())
+		for i in doc_paths:
+			printerr(i)
+		
+		printerr("Editors (%s):" % editors.size())
+		for i in editors:
+			printerr(i)
 	
 	if not editors:
 		push_warning("No script editors are open. Test cannot continue.")

@@ -23,6 +23,28 @@ func get_list() -> ItemList:
 	return _list
 
 
+func get_paths() -> Array:
+	var res = []
+	
+	var list = get_list()
+	if not list: return []
+	
+	for i in list.item_count:
+		var tip = sanitize_tooltip(list.get_item_tooltip(i))
+		
+		if tooltip_is_script(tip):
+			res.append(tip)
+	
+	return res
+
+
+func tooltip_is_script(tooltip: String) -> bool:
+	return tooltip.begins_with("res://")
+
+
+func sanitize_tooltip(tooltip: String) -> String:
+	return tooltip.replace("(*)", "")
+
 func get_item_index_of_path(path: String) -> int:
 	var list = get_list()
 	
@@ -30,9 +52,9 @@ func get_item_index_of_path(path: String) -> int:
 		return -1
 		
 	for i in list.item_count:
-		var tip = list.get_item_tooltip(i)
+		var tip = sanitize_tooltip(list.get_item_tooltip(i))
 		
-		if not tip.begins_with("res://"):
+		if not tooltip_is_script(tip):
 			continue
 		
 		if tip == path:
