@@ -413,7 +413,7 @@ func setup_connection_method() -> bool:
 	
 	set_session_init_cover("Initializing Steam...")
 	
-	var status = main.steam.setup()
+	var status = await main.steam.setup()
 	
 	if status != GDTSteam.SetupStatus.OK:
 		await get_tree().process_frame

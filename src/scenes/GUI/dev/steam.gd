@@ -34,7 +34,7 @@ func _process(_delta: float) -> void:
 		$userCount.text = "Users in lobby: <no lobby>"
 
 func _on_btn_start_pressed() -> void:
-	var status = main.steam.setup()
+	var status = await main.steam.setup()
 	var status_str = GDTSteam.setup_status_to_string(status)
 	
 	if status == GDTSteam.SetupStatus.OK:

@@ -64,11 +64,11 @@ const JOIN_RESULT_MAP = {
 	JoinResult.RATE_LIMIT: "You are being rate limited by Steam. Wait a bit."
 }
 
-const APP_ID_GODOT = 404790 
-const APP_ID_SPACEWAR = 480
+const APP_ID_GODOT: int = 404790 
+const APP_ID_SPACEWAR: int = 480
 
-const APP_ID = 480
-const INIT_META = "_initialized"
+const APP_ID: int = APP_ID_SPACEWAR
+const INIT_META: String = "_initialized"
 
 @onready var installer: GDTSteamInstaller = null
 
@@ -153,6 +153,7 @@ func create_peer() -> MultiplayerPeer:
 	return peer
 
 func setup() -> SetupStatus:
+	await setup_env()
 	setup_project_settings()
 	last_status = setup_steam_api()
 	
@@ -171,6 +172,17 @@ func setup_signals() -> void:
 		steam.join_requested: _join_requested,
 		steam.lobby_joined: _lobby_joined
 	})
+
+func setup_env() -> void:
+	# Env variables sometimes don't get changed in time
+	_set_app_id_env()
+	await get_tree().process_frame
+	_set_app_id_env()
+	await get_tree().process_frame
+
+func _set_app_id_env() -> void:
+	OS.set_environment("SteamAppId", str(APP_ID))
+	OS.set_environment("SteamGameId", str(APP_ID))
 
 func setup_project_settings() -> void:
 	var settings = get_settings_singletonn()
