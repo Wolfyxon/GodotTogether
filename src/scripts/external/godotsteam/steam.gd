@@ -64,6 +64,9 @@ const JOIN_RESULT_MAP = {
 	JoinResult.RATE_LIMIT: "You are being rate limited by Steam. Wait a bit."
 }
 
+const APP_ID_GODOT = 404790 
+const APP_ID_SPACEWAR = 480
+
 const APP_ID = 480
 const INIT_META = "_initialized"
 
@@ -362,7 +365,8 @@ func get_friend_lobbies() -> Array:
 		res.append({
 			"user_id": id,
 			"user_name": steam.getFriendPersonaName(id),
-			"lobby_id": lobby_id
+			"lobby_id": lobby_id,
+			"app_id": game_info["id"]
 		})
 	
 	return res
