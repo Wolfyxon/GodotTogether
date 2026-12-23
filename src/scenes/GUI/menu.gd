@@ -298,7 +298,7 @@ func join_steam(lobby_id: int) -> void:
 	
 	_handle_connecting()
 
-func _host_steam() -> void:	
+func _host_steam() -> void:
 	var max_clients = host_settings.max_users_input.value
 	
 	set_session_init_cover("Connecting to Steam...")
@@ -423,7 +423,7 @@ func setup_connection_method() -> bool:
 		main_menu()
 		gui.alert(GDTSteam.setup_status_to_string(status), "Failed to initialize Steam")
 		return false
-		
+	
 	set_session_init_cover()
 	return true
 
@@ -504,10 +504,8 @@ func _on_update_timeout() -> void:
 		$session/top/restart.visible = main.get_settings().get_setting("dev/restart_broadcast")
 
 func _on_join_pressed() -> void:
-	if not await session_start_menu():
+	if not await session_start_menu("join"):
 		return
-	
-	$sessionInit/start/join.show()
 	
 	if main.connection_method == GodotTogether.ConnectionMethod.ENET:
 		$sessionInit/start/join/steam.hide()
@@ -516,6 +514,10 @@ func _on_join_pressed() -> void:
 		steam_lobbies.load_lobbies()
 		$sessionInit/start/join/steam.show()
 		$sessionInit/start/join/enet.hide()
+
+func _on_host_pressed() -> void:
+	if not await session_start_menu("host"):
+		return
 
 func _update_connection_method(index: int) -> void:
 	if not main: return
