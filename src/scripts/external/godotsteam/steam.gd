@@ -421,6 +421,20 @@ func is_friend(steam_id: int) -> bool:
 	
 	return rel in [steam.FRIEND_RELATION_FRIEND, steam.FRIEND_RELATION_IGNORED]
 
+func get_sdk_path_in_exe_dir() -> String:
+	var path = OS.get_executable_path().get_base_dir()
+	var dir = DirAccess.open(path)
+	
+	if not dir:
+		GDTUtils.printerr_stack("Unable to access Godot's executable path")
+		return ""
+	
+	for i in dir.get_files():
+		if i == "steam_api64.dll" or i == "steam_api.dll":
+			return path + "/" + i
+			
+	return ""
+
 static func setup_status_to_string(status: SetupStatus) -> String:
 	if status < 0 or status > SetupStatus.size():
 		return "Unknown error"
