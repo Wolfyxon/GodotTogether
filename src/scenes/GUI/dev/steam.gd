@@ -21,6 +21,7 @@ func _on_visibility_changed() -> void:
 		is_set_up = true
 		main.settings.make_setting_control($showOtherApps, "dev/steam/show_other_app_lobbies")
 
+
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree(): return
 	if not main: return
@@ -32,6 +33,10 @@ func _process(_delta: float) -> void:
 		$userCount.text = "Users in lobby: %s" % count
 	else:
 		$userCount.text = "Users in lobby: <no lobby>"
+		
+	$envAppId.text = "SteamAppId: %s" % OS.get_environment("SteamAppId")
+	$envGameId.text = "SteamAppId: %s" % OS.get_environment("SteamGameId")
+
 
 func _on_btn_start_pressed() -> void:
 	var status = await main.steam.setup()

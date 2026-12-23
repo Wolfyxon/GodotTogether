@@ -50,7 +50,7 @@ offset_bottom = 774.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 100
+scroll_vertical = 392
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -329,9 +329,11 @@ text = "Dump node classes"
 
 [node name="sync" type="FoldableContainer" parent="main/scroll/vbox" unique_id=1652322024]
 layout_mode = 2
+folded = true
 title = "Sync"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/sync" unique_id=786792079]
+visible = false
 layout_mode = 2
 script = ExtResource("5_govu4")
 
@@ -762,11 +764,9 @@ text = "Test error spam"
 
 [node name="steam" type="FoldableContainer" parent="main/scroll/vbox" unique_id=256812078]
 layout_mode = 2
-folded = true
 title = "Steam addon"
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll/vbox/steam" unique_id=183063328]
-visible = false
 layout_mode = 2
 script = ExtResource("10_51x1g")
 
@@ -785,6 +785,14 @@ text = "Addon version: "
 [node name="appId" type="Label" parent="main/scroll/vbox/steam/vbox" unique_id=1183730685]
 layout_mode = 2
 text = "App ID: error"
+
+[node name="envAppId" type="Label" parent="main/scroll/vbox/steam/vbox" unique_id=861306879]
+layout_mode = 2
+text = "SteamAppId:"
+
+[node name="envGameId" type="Label" parent="main/scroll/vbox/steam/vbox" unique_id=756937243]
+layout_mode = 2
+text = "SteamGameId:"
 
 [node name="setupStatus" type="Label" parent="main/scroll/vbox/steam/vbox" unique_id=1042542415]
 layout_mode = 2
