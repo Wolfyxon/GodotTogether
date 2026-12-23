@@ -157,7 +157,7 @@ func create_peer() -> MultiplayerPeer:
 func setup() -> SetupStatus:
 	await setup_env()
 	setup_project_settings()
-	last_status = setup_steam_api()
+	last_status = await setup_steam_api()
 	
 	if last_status == SetupStatus.OK:
 		setup_signals()
@@ -229,7 +229,10 @@ func setup_steam_api() -> SetupStatus:
 		return SetupStatus.INTERNAL_ERROR
 	
 	steam.set_meta(INIT_META, true)
-	steam.run_callbacks()
+	
+	for i in 5:
+		steam.run_callbacks()
+		await get_tree().process_frame
 	
 	var id = get_app_id()
 	
