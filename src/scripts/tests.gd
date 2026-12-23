@@ -304,6 +304,7 @@ func test_internals() -> bool:
 		gui.scene_editor_tabs,
 		gui.scene_tree_editor,
 		gui.fs_dock_ext,
+		gui.script_editor_document_list,
 		gui.external_file_change_dialog,
 		gui.external_script_change_dialog,
 		

@@ -11,6 +11,7 @@ var alert_heat := 0
 
 var user_list_dock: GDTUserListDock = null
 var script_editor_mgr: GDTScriptEditorManager = null
+var script_editor_document_list := GDTDocumentList.new()
 
 var scene_tree_editor = GDTSceneTreeEditor.new()
 var scene_editor_tabs = GDTEditorSceneTabs.new()

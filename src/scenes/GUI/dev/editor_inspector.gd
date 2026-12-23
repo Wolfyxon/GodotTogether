@@ -26,6 +26,11 @@ func _ready() -> void:
 		return current.get_parent()
 	)
 	
+	register_dynamic_node(
+		"Script editor document list",
+		main.get_gui().script_editor_document_list.get_wrapped_node
+	)
+	
 	register_node("FS dock", EditorInterface.get_file_system_dock())
 	register_node("Inspector", EditorInterface.get_inspector())
 	register_node("2D editor viewport", EditorInterface.get_editor_viewport_2d())
