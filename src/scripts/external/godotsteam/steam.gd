@@ -74,6 +74,9 @@ const INIT_META: String = "_initialized"
 
 @onready var installer: GDTSteamInstaller = null
 
+var dll_fix_attempted: bool = false
+var has_gdextension_error: bool = false
+
 var last_status = SetupStatus.NOT_STARTED
 var last_shutdown_time: float = 0.0
 var current_lobby_id: int = 0
@@ -90,13 +93,18 @@ func _ready() -> void:
 	installer.main = main
 	add_child(installer)
 	
+	if main.logger:
+		main.logger.got_known_error.connect(_logger_error)
+	
 	report_ready()
+
 
 func _exit_tree() -> void:
 	if installer:
 		installer.queue_free()
 	
 	leave_lobby()
+	
 
 func _process(_delta: float) -> void:
 	if is_ready():
@@ -104,6 +112,32 @@ func _process(_delta: float) -> void:
 		if not steam: return
 		
 		steam.run_callbacks()
+
+
+func _logger_error(err: GDTLogger.KnownError) -> void:
+	if err != GDTLogger.KnownError.STEAM_GDEXTENSION_FAIL:
+		return
+	
+	has_gdextension_error = true
+	
+	if dll_fix_attempted:
+		return
+	
+	dll_fix_attempted = true
+	
+	if not try_fix_dll():
+		return
+	
+	if not await main.get_gui().confirm(
+		GDTUtils.join([
+			"Steam API failed to load and GodotTogether attempted to fix it by disabling the original DLL file.",
+			"A restart is required to try loading it again.",
+			"Continue?"
+		], "\n")
+	):
+		return
+	
+	EditorInterface.restart_editor()
 
 func _steam_shutting_down() -> void:
 	# This signal fires twice for some reason
@@ -126,18 +160,22 @@ func _steam_shutting_down() -> void:
 	if gui:
 		gui.alert(msg)
 
+
 func _invitied(inviter: int, lobby: int, _game: int) -> void:
 	print("[GodotTogether:Steam] You were invited by %s to lobby %s" % [inviter, lobby])
+
 
 func _join_requested(lobby_id: int, _friend_id: int) -> void:
 	print("[GodotTogether:Steam] You are requesting to join lobby %s" % lobby_id)
 	lobby_join_request.emit(lobby_id)
+
 
 func _lobby_joined(lobby: int, permissions: int, locked: bool, response: int) -> void:
 	print(
 		"[GodotTogether:Steam] Lobby join result %s perms %s locked %s res %s" % 
 		[lobby, permissions, locked, response]
 	)
+
 
 func leave_lobby():
 	var steam = get_singleton()
@@ -150,9 +188,11 @@ func leave_lobby():
 		peer.close()
 		peer = null
 
+
 func create_peer() -> MultiplayerPeer:
 	peer = ClassDB.instantiate("SteamMultiplayerPeer")
 	return peer
+
 
 func setup() -> SetupStatus:
 	await setup_env()
@@ -170,6 +210,7 @@ func setup() -> SetupStatus:
 	
 	return last_status
 
+
 func setup_signals() -> void:
 	var steam = get_singleton()
 	if not steam: return
@@ -181,6 +222,7 @@ func setup_signals() -> void:
 		steam.lobby_joined: _lobby_joined
 	})
 
+
 func setup_env() -> void:
 	# Env variables sometimes don't get changed in time
 	_set_app_id_env()
@@ -188,9 +230,11 @@ func setup_env() -> void:
 	_set_app_id_env()
 	await get_tree().process_frame
 
+
 func _set_app_id_env() -> void:
 	OS.set_environment("SteamAppId", str(APP_ID))
 	OS.set_environment("SteamGameId", str(APP_ID))
+
 
 func setup_project_settings() -> void:
 	var settings = get_settings_singletonn()
@@ -203,6 +247,7 @@ func setup_project_settings() -> void:
 	
 	if settings.max_channels < min_channels:
 		settings.max_channels = min_channels
+
 
 func setup_steam_api() -> SetupStatus:
 	if not is_installed_enabled(): 
@@ -250,6 +295,7 @@ func setup_steam_api() -> SetupStatus:
 	
 	return SetupStatus.OK
 
+
 func create_lobby_async(max_clients := 10) -> Result:
 	var steam = get_singleton()
 	
@@ -283,6 +329,7 @@ func create_lobby_async(max_clients := 10) -> Result:
 	multiplayer.multiplayer_peer = peer
 	
 	return Result.OK
+
 
 func join_lobby_async(lobby_id: int) -> JoinResult:
 	var steam = get_singleton()
@@ -421,6 +468,7 @@ func is_friend(steam_id: int) -> bool:
 	
 	return rel in [steam.FRIEND_RELATION_FRIEND, steam.FRIEND_RELATION_IGNORED]
 
+
 func get_sdk_path_in_exe_dir() -> String:
 	var path = OS.get_executable_path().get_base_dir()
 	var dir = DirAccess.open(path)
@@ -435,11 +483,42 @@ func get_sdk_path_in_exe_dir() -> String:
 			
 	return ""
 
+
+func is_steam_engine_version() -> bool:
+	var info = Engine.get_version_info()
+	return "build" in info and info["build"] == "steam"
+
+
+func try_fix_dll() -> bool:
+	dll_fix_attempted = true
+	
+	print("[GodotTogether] Trying to fix Steam SDK load errors")
+	
+	var path = get_sdk_path_in_exe_dir()
+	
+	if not path:
+		printerr("Steam API DLL not found next to executable. Can't fix.")
+		return false
+	
+	var new_path = path + ".gdt_disabled"
+	var err = DirAccess.rename_absolute(path, new_path)
+	
+	if err != OK:
+		printerr("Can't rename %s to %s: %s" % [path, new_path.get_file(), error_string(err)])
+		return false
+	
+	print("[GodotTogether] Renamed %s to %s" % [path, new_path.get_file()])
+	print("[GodotTogether] Steam API fix attempted. Restart required.")
+	
+	return true
+
+
 static func setup_status_to_string(status: SetupStatus) -> String:
 	if status < 0 or status > SetupStatus.size():
 		return "Unknown error"
 	
 	return SETUP_STATUS_MAP[status]
+
 
 static func join_result_to_string(result: JoinResult) -> String:
 	if result in JOIN_RESULT_MAP:
