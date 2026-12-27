@@ -249,6 +249,12 @@ tooltip_text = "Show developer menu button next to the settings button"
 text = "Show dev menu button on top"
 metadata/setting = "dev/menu_button"
 
+[node name="disableSteamSdkFix" type="CheckButton" parent="main/scroll/vbox" unique_id=1625207604]
+layout_mode = 2
+tooltip_text = "Show developer menu button next to the settings button"
+text = "Disable Steam SDK auto fix"
+metadata/setting = "dev/steam/disable_sdk_fix"
+
 [node name="devActions" type="HBoxContainer" parent="main/scroll/vbox" unique_id=559797859]
 layout_mode = 2
 tooltip_text = "Do not use when using the plugin normally. This is meant for easier development. 

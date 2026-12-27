@@ -124,6 +124,9 @@ func _logger_error(err: GDTLogger.KnownError) -> void:
 	if pause_dll_fix:
 		return
 	
+	if main.get_settings() and main.get_settings().get_setting("dev/steam/disable_sdk_fix"):
+		return
+	
 	if dll_fix_attempted:
 		return
 	

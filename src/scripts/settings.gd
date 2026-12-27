@@ -55,7 +55,8 @@ const _DEFAULT_DATA = {
 		# Everything here should be false by default
 		
 		"steam": {
-			"show_other_app_lobbies": false
+			"show_other_app_lobbies": false,
+			"disable_sdk_fix": false
 		},
 		
 		"save_unchanged_settings": false,
