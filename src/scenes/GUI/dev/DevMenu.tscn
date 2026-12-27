@@ -50,7 +50,7 @@ offset_bottom = 774.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=790521226]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 100
+scroll_vertical = 462
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=1419736378]
 layout_mode = 2
@@ -710,11 +710,15 @@ text = "Version name: error"
 
 [node name="protocol" type="Label" parent="main/scroll/vbox/info/vbox" unique_id=1957073327]
 layout_mode = 2
-text = "Protocol version: ?"
+text = "Protocol version: error"
 
 [node name="dev" type="Label" parent="main/scroll/vbox/info/vbox" unique_id=869376440]
 layout_mode = 2
 text = "Is dev (source code) version: error"
+
+[node name="steam" type="Label" parent="main/scroll/vbox/info/vbox" unique_id=1073855283]
+layout_mode = 2
+text = "Is steam version: error"
 
 [node name="diskSpace" type="Label" parent="main/scroll/vbox/info/vbox" unique_id=622436966]
 layout_mode = 2
@@ -797,6 +801,10 @@ text = "SteamGameId:"
 [node name="setupStatus" type="Label" parent="main/scroll/vbox/steam/vbox" unique_id=1042542415]
 layout_mode = 2
 text = "Setup status: unknown"
+
+[node name="gdextensionError" type="Label" parent="main/scroll/vbox/steam/vbox" unique_id=1244128785]
+layout_mode = 2
+text = "GDExtension error: false"
 
 [node name="username" type="Label" parent="main/scroll/vbox/steam/vbox" unique_id=1559317757]
 layout_mode = 2

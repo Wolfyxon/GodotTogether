@@ -13,6 +13,7 @@ func _on_visibility_changed() -> void:
 	$version.text = "Addon version: %s" % main.steam.get_addon_version()
 	$appId.text = "App ID: %s" % main.steam.get_app_id()
 	$setupStatus.text = "Setup status: %s (%s)" % [main.steam.last_status, GDTSteam.SetupStatus.keys()[main.steam.last_status]]
+	$gdextensionError.text = "GDExtension error: %s" % main.steam.has_gdextension_error
 	
 	if main.steam.is_ready():
 		$username.text = "Username: %s" % main.steam.get_local_username()

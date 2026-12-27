@@ -34,6 +34,7 @@ func _ready() -> void:
 	
 	$main/scroll/vbox/info/vbox/version.text = "Version name: %s" % main.get_plugin_version()
 	$main/scroll/vbox/info/vbox/protocol.text = "Protocol version: %s" % main.PROTOCOL_VERSION
+	$main/scroll/vbox/info/vbox/steam.text = "Is Steam version: %s" % main.steam.is_steam_engine_version()
 	$main/scroll/vbox/info/vbox/dev.text = "Is dev (source code) version: %s" % main.is_dev_version()
 	
 	var res_dir = DirAccess.open("res://")
