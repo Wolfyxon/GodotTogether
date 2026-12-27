@@ -18,14 +18,15 @@ borderless = false
 script = ExtResource("1_b5wo4")
 
 [node name="main" type="VBoxContainer" parent="." unique_id=1100841752]
-offset_left = 25.0
-offset_top = 25.0
-offset_right = 775.0
-offset_bottom = 675.0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 774.0
+offset_bottom = 674.0
 
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=1872551780]
 layout_mode = 2
 size_flags_vertical = 3
+scroll_vertical = 1013
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=2043902136]
 layout_mode = 2
@@ -231,10 +232,10 @@ vertical_alignment = 2
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="lblDev" type="Label" parent="main/scroll/vbox" unique_id=1573509755]
+[node name="lblAdvanced" type="Label" parent="main/scroll/vbox" unique_id=1573509755]
 layout_mode = 2
 theme_type_variation = &"HeaderSmall"
-text = "Developer"
+text = "Advanced"
 
 [node name="unitTests" type="CheckButton" parent="main/scroll/vbox" unique_id=951601083]
 layout_mode = 2
