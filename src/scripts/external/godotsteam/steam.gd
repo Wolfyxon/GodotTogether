@@ -75,6 +75,7 @@ const INIT_META: String = "_initialized"
 @onready var installer: GDTSteamInstaller = null
 
 var dll_fix_attempted: bool = false
+var pause_dll_fix: bool = false
 var has_gdextension_error: bool = false
 
 var last_status = SetupStatus.NOT_STARTED
@@ -119,6 +120,9 @@ func _logger_error(err: GDTLogger.KnownError) -> void:
 		return
 	
 	has_gdextension_error = true
+	
+	if pause_dll_fix:
+		return
 	
 	if dll_fix_attempted:
 		return
@@ -490,6 +494,10 @@ func is_steam_engine_version() -> bool:
 
 
 func try_fix_dll() -> bool:
+	if not has_gdextension_error:
+		print("[GodotTogether] Steam SDK fix not needed. Reporting success.")
+		return true
+	
 	dll_fix_attempted = true
 	
 	print("[GodotTogether] Trying to fix Steam SDK load errors")

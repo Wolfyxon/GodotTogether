@@ -37,22 +37,58 @@ func install() -> void:
 		
 	await install_existing()
 
+
 func install_existing() -> void:
 	var gui = main.get_gui()
+	var tree = get_tree()
 	
 	var verify_err = verify_download()
 	
 	if verify_err:
 		gui.alert(verify_err, "Downloaded file is invalid")
 		return
-		
+	
+	main.steam.pause_dll_fix = true
+	
 	var unzip_err = await unzip()
 	
 	if unzip_err:
+		main.steam.pause_dll_fix = false
 		gui.alert(unzip_err, "Unpacking failed")
 		return
 	
-	gui.alert("Steam addon installed successfully. \nRestart Godot if you encounter issues.")
+	for i in 5:
+		await tree.process_frame
+	
+	main.editor_node.force_filesystem_scan()
+	
+	for i in 5:
+		await tree.process_frame
+	
+	if main.steam.has_gdextension_error:
+		fix_sdk()
+	else:
+		gui.alert("Steam addon installed successfully. \nRestart Godot if you encounter issues.")
+
+
+func fix_sdk() -> void:
+	if not main.steam.try_fix_dll():
+		main.get_gui().alert(GDTUtils.join([
+			"Godot is unable to load GodotSteam and the attempted fix failed.",
+			"Check the console for errors."
+		]), "\n")
+		return
+	
+	if await main.get_gui().confirm(GDTUtils.join([
+		"Steam API had errors that had to be fixed.",
+		"Godot now needs to restart.",
+		"Continue?"
+	], "\n")):
+		EditorInterface.restart_editor()
+		return
+	
+	await get_tree().create_timer(10).timeout
+	main.steam.pause_dll_fix = false
 
 func download() -> String:
 	var dir_err = GDTUpdater.prepare_dir()
@@ -101,6 +137,7 @@ func download() -> String:
 	
 	return ""
 
+
 func delete_download() -> void:
 	var path = GDTUpdater.ROOT + "/" + GDTUpdater.DOWNLOAD_DIR 
 	
@@ -113,6 +150,7 @@ func delete_download() -> void:
 		return
 		
 	dir.remove(DOWNLOAD_FILE)
+
 
 func verify_download() -> String:
 	if not FileAccess.file_exists(DOWNLOAD_PATH):
@@ -141,6 +179,7 @@ func verify_download() -> String:
 		return "Addon not found in the ZIP"
 	
 	return ""
+
 
 func unzip() -> String:
 	var files = zip.get_files()
@@ -195,6 +234,7 @@ func unzip() -> String:
 	await tree.process_frame
 	
 	return ""
+
 
 static func addon_exists() -> bool:
 	return DirAccess.open("res://addons/" + ADDON_DIR_NAME) != null
