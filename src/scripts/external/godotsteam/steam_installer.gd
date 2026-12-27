@@ -82,7 +82,9 @@ func fix_sdk() -> void:
 	if await main.get_gui().confirm(GDTUtils.join([
 		"Steam API had errors that had to be fixed.",
 		"Godot now needs to restart.",
-		"Continue?"
+		"(This is normal if you installed Godot from Steam).",
+		"",
+		"Restart now?"
 	], "\n")):
 		EditorInterface.restart_editor()
 		return

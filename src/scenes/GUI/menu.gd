@@ -400,8 +400,7 @@ func setup_connection_method() -> bool:
 		if await main.get_gui().confirm(GDTUtils.join([
 			"GodotSteam needs to be installed. Install now?",
 			"",
-			"NOTE: No legitimate application that uses",
-			"Steam's online connectivity would ever ask for your password."
+			"No plugin will ever ask for your password!"
 		], "\n")):
 			main.steam.installer.install()
 		
