@@ -230,7 +230,10 @@ func unzip() -> String:
 			await tree.process_frame
 	
 	await tree.process_frame
-	prog.queue_free()
+	
+	if prog and not prog.is_queued_for_deletion():
+		prog.queue_free()
+	
 	await tree.process_frame
 	
 	return ""
