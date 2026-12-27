@@ -8,7 +8,8 @@ signal error_spam_detected
 enum KnownError {
 	UNKNOWN,
 	RPC_CHECKSUM,
-	DOWNLOAD_FUNCTION_RELOADED
+	DOWNLOAD_FUNCTION_RELOADED,
+	STEAM_GDEXTENSION_FAIL
 }
 
 const MATCH_MAP = {
@@ -17,7 +18,10 @@ const MATCH_MAP = {
 	],
 	KnownError.DOWNLOAD_FUNCTION_RELOADED: [
 		"Canceling suspended execution of \"download_project_files\" due to a script reload."
-	]
+	],
+	KnownError.STEAM_GDEXTENSION_FAIL: [
+		"Can't open GDExtension dynamic library: 'res://addons/godotsteam/godotsteam.gdextension'"
+	],
 }
 
 const FRAME_RESOLUTION = 10
@@ -34,33 +38,18 @@ func _init() -> void:
 	GDTUtils.get_tree().process_frame.connect(_process)
 
 
-func attach() -> void:
-	OS.add_logger(self)
-
-
-func detach() -> void:
-	OS.remove_logger(self)
-
-
 func _log_error(
 	_function: String, 
 	_file: String, 
 	_line: int, 
 	code: String, 
-	_rationale: String, 
+	rationale: String, 
 	_editor_notify: bool, 
 	_error_type: int, 
 	_script_backtraces: Array[ScriptBacktrace]
 ) -> void:
-	var err = get_error_for_message(code)
-	
-	_err_mutex.lock()
-	errors_last_frame += 1
-	
-	if err != KnownError.UNKNOWN:
-		got_known_error.emit(err)
-	
-	_err_mutex.unlock()
+	process_error_message(code)
+	process_error_message(rationale)
 
 
 func _process() -> void:
@@ -73,6 +62,26 @@ func _process() -> void:
 	if not was_spamming_errors and is_spamming_errors():
 		was_spamming_errors = true
 		error_spam_detected.emit()
+
+
+func attach() -> void:
+	OS.add_logger(self)
+
+
+func detach() -> void:
+	OS.remove_logger(self)
+
+
+func process_error_message(text: String) -> void:
+	var err = get_error_for_message(text)
+	
+	_err_mutex.lock()
+	errors_last_frame += 1
+	
+	if err != KnownError.UNKNOWN:
+		got_known_error.emit(err)
+	
+	_err_mutex.unlock()
 
 
 func get_avg_errors_per_frame() -> float:
