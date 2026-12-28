@@ -24,6 +24,8 @@ func _ready() -> void:
 		if i.has_meta("setting"):
 			register_control(i)
 	
+	$main/scroll.scroll_vertical = 0
+	
 	$main/scroll/vbox/devActions/btnRunTests.pressed.connect(gui.main.tests.run_tests)
 	$main/scroll/vbox/devActions/btnDevMenu.pressed.connect(gui.open_dev_menu)
 	
