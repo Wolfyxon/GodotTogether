@@ -42,7 +42,7 @@ enum JoinResult {
 }
 
 const SETUP_STATUS_MAP = {
-	SetupStatus.OK: "Ok",
+	SetupStatus.OK: "Steam started successfully",
 	SetupStatus.INTERNAL_ERROR: "Internal error. Steam may not be installed or your antivirus is blocking the addon.",
 	SetupStatus.NOT_STARTED: "Setup not started",
 	SetupStatus.NOT_AVAILABLE: "Steam addon is not available",
@@ -52,7 +52,7 @@ const SETUP_STATUS_MAP = {
 }
 
 const JOIN_RESULT_MAP = {
-	JoinResult.OK: "Ok",
+	JoinResult.OK: "Joined successfully",
 	JoinResult.NOT_FOUND: "Lobby not found",
 	JoinResult.NOT_ALLOWED: "Not allowed",
 	JoinResult.FULL: "Lobby is full",
