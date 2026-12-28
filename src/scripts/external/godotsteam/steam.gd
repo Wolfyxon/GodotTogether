@@ -209,7 +209,14 @@ func setup() -> SetupStatus:
 	if last_status == SetupStatus.OK:
 		setup_signals()
 	
+	if last_status != SetupStatus.OK:
+		return last_status
+	
 	var id = get_app_id()
+	
+	if id == 0:
+		GDTUtils.printerr_stack("App ID is 0")
+		return SetupStatus.INTERNAL_ERROR
 	
 	if id != APP_ID:
 		GDTUtils.printerr_stack("App ID mismatch %s != %s" % [id, APP_ID])
