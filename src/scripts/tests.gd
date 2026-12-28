@@ -264,6 +264,26 @@ func test_ui() -> bool:
 			printerr("Settings window should be hidden or it will cause a flash")
 			return false
 	
+	var settings_vbox = settings.get_node_or_null("main/scroll/vbox")
+	
+	if not settings_vbox:
+		return false
+	
+	var tooltips = []
+	
+	for i in GDTUtils.get_descendants(settings_vbox):
+		if not i is Control:
+			continue
+			
+		if not i.tooltip_text:
+			continue
+			
+		if i.tooltip_text in tooltips:
+			printerr("Duplicate tooltip for %s" % settings_vbox.get_path_to(i))
+			return false
+		
+		tooltips.append(i.tooltip_text)
+	
 	return true
 
 
