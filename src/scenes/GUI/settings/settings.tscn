@@ -26,7 +26,7 @@ offset_bottom = 674.0
 [node name="scroll" type="ScrollContainer" parent="main" unique_id=1872551780]
 layout_mode = 2
 size_flags_vertical = 3
-scroll_vertical = 1013
+scroll_vertical = 100
 
 [node name="vbox" type="VBoxContainer" parent="main/scroll" unique_id=2043902136]
 layout_mode = 2
@@ -251,7 +251,7 @@ metadata/setting = "dev/menu_button"
 
 [node name="disableSteamSdkFix" type="CheckButton" parent="main/scroll/vbox" unique_id=1625207604]
 layout_mode = 2
-tooltip_text = "Show developer menu button next to the settings button"
+tooltip_text = "Disables automatic fixing of the Steam API DLL on Windows."
 text = "Disable Steam SDK auto fix"
 metadata/setting = "dev/steam/disable_sdk_fix"
 
