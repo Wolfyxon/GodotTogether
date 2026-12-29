@@ -1,7 +1,7 @@
 # Security policy
 ## Reporting vulnerabilities
 If you want to report a security vulnerability, **do not use issues** as it will be **publicly visible**.  
-Please use the [security advisories](https://github.com/Wolfyxon/GodotTogether/security/advisories/new) or contact me at wolfyxon@gmail.com instead.
+Please use the [security advisories](https://github.com/Wolfyxon/GodotTogether/security/advisories/new) or contact me using [other methods provided on my website](https://wolfyxon.github.io/contact).
 
 ### Supported versions 
 - ✅ Current source code
