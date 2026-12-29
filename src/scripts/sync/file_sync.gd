@@ -256,7 +256,7 @@ func _do_download_project_files(server_info: GDTServerAuthResponse) -> bool:
 			await tree.create_timer(0.1).timeout
 		
 		# TODO: Cleanup this stairy spaghetti
-		for attempt in 3:
+		for attempt in max(8, int(file_size / float(1024 * 1024 * 4))):
 			if not main.is_session_active():
 				return false
 			
