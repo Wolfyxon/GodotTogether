@@ -3,7 +3,6 @@ extends PopupPanel
 class_name GDTDevMenu
 
 var main: GodotTogether = null
-
 var test_user: GDTUser = null
 
 func _ready() -> void:
@@ -41,6 +40,16 @@ func _ready() -> void:
 	
 	if res_dir:
 		$main/scroll/vbox/info/vbox/diskSpace.text = "Supports disk space check: %s" % (res_dir.get_space_left() > 0)
+
+
+func _get(prop: StringName) -> Variant:
+	var st = Engine.get_singleton(prop)
+	
+	if st:
+		return st
+	
+	return
+
 
 func register_settings(nodes: Array) -> void:
 	for i in nodes:
