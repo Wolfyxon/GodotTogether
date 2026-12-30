@@ -5,6 +5,8 @@ A plugin for real-time collaboration over the network for Godot Engine.
 [Troubleshooting](https://github.com/Wolfyxon/GodotTogether/wiki/Troubleshooting) |
 [Report bugs](https://github.com/wolfyxon/godotTogether/issues/) |
 
+**[Download](https://github.com/Wolfyxon/GodotTogether/releases/latest)**
+
 ![3D editing](.github/media/3d.gif)
 ![Script editing](.github/media/script.gif)
 
