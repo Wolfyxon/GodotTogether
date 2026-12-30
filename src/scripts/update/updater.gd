@@ -16,6 +16,9 @@ const GITHUB_REPO = "Wolfyxon/GodotTogether"
 const GITHUB_RELEASE_URL = "https://api.github.com/repos/%s/releases/latest" % GITHUB_REPO
 const GITHUB_SOURCE_URL = "https://github.com/%s/archive/refs/heads/main.zip" % GITHUB_REPO
 
+const BUILD_PATH = "res://addons/GodotTogether/build/GodotTogether.zip"
+const BUILD_SIG_PATH = "res://addons/GodotTogether/build/release.gdsig"
+
 const GITHUB_AUTHOR_ID = 58263600
 
 # DO NOT TOUCH
@@ -74,7 +77,7 @@ func sign_hash(private_key_text: String, hash_text: String) -> PackedByteArray:
 	
 	var hash_buf = hash_text.hex_decode()
 	
-	if hash_buf.is_empty():
+	if not hash_buf:
 		printerr("Unable to decode hash")
 		return []
 	
@@ -89,6 +92,11 @@ func sign_data(private_key_text: String, data: PackedByteArray) -> PackedByteArr
 
 func verify_hash(hash_str: String, signature_buf: PackedByteArray) -> bool:
 	var hash_buf = hash_str.hex_decode()
+	
+	if not hash_buf:
+		GDTUtils.printerr_stack("Unable to decode hash")
+		return false
+	
 	var key = get_key()
 	
 	if not key:
@@ -98,6 +106,72 @@ func verify_hash(hash_str: String, signature_buf: PackedByteArray) -> bool:
 
 func verify_data(data: PackedByteArray, signature_buf: PackedByteArray) -> bool:
 	return verify_hash(GDTUtils.sha256_of_buffer(data), signature_buf)
+
+func sign_build(
+	private_key_text: String, 
+	zip_path := BUILD_PATH, 
+	sig_path := BUILD_SIG_PATH
+) -> bool:
+	if not private_key_text:
+		GDTUtils.printerr_stack("Invalid key")
+		return false
+	
+	if not FileAccess.file_exists(zip_path):
+		GDTUtils.printerr_stack("%s not found" % zip_path)
+		return false
+	
+	var build_hash = FileAccess.get_sha256(zip_path)
+	
+	if not build_hash:
+		GDTUtils.printerr_stack("Unable to get build hash")
+		return false
+	
+	var sig_buf = main.updater.sign_hash(private_key_text, build_hash)
+	
+	if not sig_buf:
+		GDTUtils.printerr_stack("Unable to sign. Key may be invalid")
+		return false
+	
+	if not verify_hash(build_hash, sig_buf):
+		GDTUtils.printerr_stack("Created signature is invalid (did not write yet)")
+		return false
+	
+	var f = FileAccess.open(sig_path, FileAccess.WRITE)
+	
+	if not f:
+		GDTUtils.printerr_stack("Unable to open signature file %s" % sig_path)
+		return false
+	
+	if not f.store_buffer(sig_buf):
+		GDTUtils.printerr_stack("Unable to write signature buffer")
+		return false
+	
+	f.close()
+	
+	if not verify_build(zip_path, sig_path):
+		GDTUtils.printerr_stack("Created signature is invalid after writing")
+		return false
+	
+	return true
+
+func verify_build(
+	zip_path := BUILD_PATH, 
+	sig_path := BUILD_SIG_PATH
+) -> bool:
+	var sig_buf = FileAccess.get_file_as_bytes(sig_path)
+	
+	if not sig_buf:
+		GDTUtils.printerr_stack("Unable to read created signature")
+		return false
+	
+	var zip_hash = FileAccess.get_sha256(zip_path)
+	
+	if not zip_hash:
+		GDTUtils.printerr_stack("Failed to get build hash")
+		return false
+	
+	return verify_hash(zip_hash, sig_buf)
+
 
 func check_cached() -> GDTUpdateCheckResult:
 	var cached = main.get_settings().get_update_cache()
