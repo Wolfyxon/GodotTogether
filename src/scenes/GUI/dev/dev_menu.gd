@@ -43,13 +43,10 @@ func _ready() -> void:
 
 
 func _get(prop: StringName) -> Variant:
-	var st = Engine.get_singleton(prop)
-	
-	if st:
-		return st
+	if Engine.has_singleton(prop):
+		return Engine.get_singleton(prop)
 	
 	return
-
 
 func register_settings(nodes: Array) -> void:
 	for i in nodes:
