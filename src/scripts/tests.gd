@@ -12,7 +12,7 @@ enum TestResult {
 const TEST_FLAG = "--gdt-run-tests"
 
 const TEST_TEXT_FILES = [
-	"CONTRIBUTING.md",
+	"plugin.cfg",
 	"src/scripts/GodotTogether.gd",
 	"install_instructions.txt",
 	
