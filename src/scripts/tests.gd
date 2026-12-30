@@ -2340,30 +2340,38 @@ func test_script_editor():
 	return true
 
 
-func test_fs_dock() -> bool:
+func test_fs_dock() -> TestResult:
 	var dock = main.get_gui().fs_dock_ext
 	
 	if not dock:
 		printerr("fs_dock_ext is null")
-		return false
+		return TestResult.ERR
 	
 	if not dock.get_tree_node():
 		printerr("FS dock tree node not found")
-		return false
+		return TestResult.ERR
 	
 	if not dock.get_tree_root():
 		printerr("FS dock tree root not found")
-		return false
+		return TestResult.ERR
+	
+	var res = TestResult.OK
 	
 	for i in TEST_TEXT_FILES:
 		var path = main.TARGET_PLUGIN_PATH + "/" + i
 		var item = dock.get_file_item(path)
 		
+		
 		if not item:
+			if not FileAccess.file_exists(path):
+				push_warning("Test will be incomplete because of missing %s" % path)
+				res = TestResult.WARN
+				continue
+			
 			printerr("File item not found for: %s" % path) 
-			return false
+			return TestResult.ERR
 	
-	return true
+	return res
 
 
 func test_env() -> TestResult:
