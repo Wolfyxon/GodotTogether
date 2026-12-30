@@ -517,6 +517,9 @@ func write_file(
 	
 	if offset != 0:
 		if not await wait_for_file_size(path, offset):
+			if not main.is_session_active():
+				return
+			
 			var size = FileAccess.get_size(path)
 			
 			GDTUtils.printerr_stack(
