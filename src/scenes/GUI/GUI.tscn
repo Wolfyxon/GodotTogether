@@ -224,7 +224,7 @@ selected = 0
 item_count = 2
 popup/item_0/text = "IP & Port"
 popup/item_0/id = 0
-popup/item_1/text = "Steam"
+popup/item_1/text = "Steam (alpha!)"
 popup/item_1/id = 1
 
 [node name="sep" type="Control" parent="mainMenu/main/sessionInit/pre" unique_id=634257283]
