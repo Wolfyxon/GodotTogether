@@ -134,6 +134,9 @@ func _enter_tree() -> void:
 	
 	post_check_components()
 	
+	if GDTCommandLine.is_signing_mode():
+		updater.sign_build_cmdline()
+	
 
 
 func _exit_tree() -> void:

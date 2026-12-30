@@ -11,19 +11,20 @@ ESSENTIAL_ROOT_PATHS := src plugin.cfg .gitignore install_instructions.txt LICEN
 CMD_HANDLER_SCRIPT := addons/GodotTogether/src/scripts/cmdline.gd
 CMD_FLAGS := --path "$(realpath ../../)" --editor --headless --no-header --script $(CMD_HANDLER_SCRIPT)
 
-.PHONY: release release-check build-dir pack test clean
+GDT_PRIVATE_KEY_PATH ?=
 
-release: release-check pack
-	#cd $(BUILD_ROOT_DIR) && zip -r ../$(ZIP_PATH) $(BUILD_DIR_STRUCTURE)
-	
-	@echo ""
-	@echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-	@echo " Make sure create a .gdsig signature if you're publishing this!"
-	@echo " Otherwise auto update will NOT work!"
-	@echo ""
-	@echo "Also make sure the plugin version is valid and not 'unreleased'."
-	@echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-	@echo ""
+.PHONY: release pre-sign-check sign release-check build-dir pack test clean
+
+release: pre-sign-check release-check pack sign
+	@echo "Successfully built in release mode"
+
+pre-sign-check:
+	@test -n "$(GDT_PRIVATE_KEY_PATH)" || (echo "error: GDT_PRIVATE_KEY_PATH is not set" >&2; exit 1)
+	@test -f "$(GDT_PRIVATE_KEY_PATH)" || (echo "error: GDT_PRIVATE_KEY_PATH: file not found: $(GDT_PRIVATE_KEY_PATH)" >&2; exit 1)
+
+sign: pre-sign-check pack
+	godot $(CMD_FLAGS) --gdt-sign-build --gdt-no-update-check
+	@echo "Build signed successfully"
 
 release-check:
 	godot $(CMD_FLAGS) --gdt-run-tests --gdt-test-env --gdt-no-update-check --gdt-release-check

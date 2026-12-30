@@ -173,6 +173,34 @@ func verify_build(
 	return verify_hash(zip_hash, sig_buf)
 
 
+func sign_build_cmdline() -> void:
+	var tree = get_tree()
+	
+	if not tree:
+		GDTUtils.printerr_stack("tree is null")
+		return
+	
+	var key_path = GDTCommandLine.get_signing_key_env()
+	
+	if not key_path:
+		printerr("Signing key env variable not set")
+		tree.quit(1)
+		return
+	
+	var key_text = FileAccess.get_file_as_string(key_path)
+
+	if not key_text:
+		printerr("Unable to read private key file")
+		tree.quit(1)
+		return
+	
+	if not sign_build(key_text):
+		printerr("Failed to sign build")
+		return
+		
+	print("[GodotTogether] Build signed successfully")
+	tree.quit()
+
 func check_cached() -> GDTUpdateCheckResult:
 	var cached = main.get_settings().get_update_cache()
 	
