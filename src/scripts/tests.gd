@@ -26,13 +26,14 @@ var fail_count: int = 0
 var warn_count: int = 0
 var skip_count: int = 0
 
-var test_times = {}
-var longest_test_name = 0
-var running_on_start = false
-var current_runs = 0
+var test_times: Dictionary = {}
+var longest_test_name: int = 0
+var running_on_start: bool = false
+var quit_on_finish: bool = false
+var current_runs: int = 0
 
 var scene_instance: Node = null
-var created_nodes = []
+var created_nodes: Array = []
 
 
 func _ready() -> void:
@@ -180,6 +181,15 @@ func run_tests() -> void:
 		scene_instance.queue_free()
 		
 	current_runs -= 1
+	
+	if quit_on_finish:
+		print("Testing complete. Quitting!")
+		var code = 0
+		
+		if fail_count != 0:
+			code = 1
+			
+		get_tree().quit(code)
 
 
 func reset() -> void:

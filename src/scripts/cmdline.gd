@@ -4,6 +4,7 @@ class_name GDTCommandLine
 
 const TESTS_FLAG = "--gdt-run-tests"
 const TEST_ENV_FLAG = "--gdt-test-env"
+const RELEASE_CHECK_FLAG = "--gdt-release-check"
 
 const TIMEOUT = 10
 
@@ -14,8 +15,8 @@ var start = 0
 func _init() -> void:
 	start = Time.get_unix_time_from_system()
 	
-	if is_test_mode():
-		print("[GodotTogether] Test mode enabled! Plugin will start after waiting.")
+	if is_test_mode() or is_release_check_mode():
+		print("[GodotTogether] Command line mode! Plugin will start after waiting.")
 		timeout_scheduled = true
 		await create_timer(3).timeout
 		
@@ -27,7 +28,7 @@ func _process(_delta: float) -> bool:
 		return false
 	
 	if Time.get_unix_time_from_system() > start + TIMEOUT:
-		printerr("[GodotTogether] Test mode timeout. Quitting.")
+		printerr("[GodotTogether] Command line timeout. Quitting.")
 		quit(1)
 		return true
 	
@@ -60,3 +61,7 @@ static func is_test_mode() -> bool:
 
 static func should_prepare_test_environment() -> bool:
 	return TEST_ENV_FLAG in OS.get_cmdline_args()
+
+
+static func is_release_check_mode() -> bool:
+	return RELEASE_CHECK_FLAG in OS.get_cmdline_args()

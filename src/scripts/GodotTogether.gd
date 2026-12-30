@@ -105,9 +105,21 @@ func _enter_tree() -> void:
 	
 	await get_tree().process_frame
 	
+	if GDTCommandLine.is_release_check_mode():
+		print("[GodotTogether] Performing release check")
+		
+		if get_plugin_version() == "unreleased":
+			printerr("Plugin version can't be 'unreleased' on release")
+			get_tree().quit(1)
+			return
+		
+		print("[GodotTogether] Build check ok")
+	
 	var is_test_mode = GDTCommandLine.is_test_mode()
-
+	
 	if is_test_mode:
+		tests.quit_on_finish = true
+		
 		if GDTCommandLine.should_prepare_test_environment():
 			tests.prepare_test_environment()
 			await get_tree().process_frame
@@ -122,14 +134,6 @@ func _enter_tree() -> void:
 	
 	post_check_components()
 	
-	if is_test_mode:
-		await tests.wait_for_finish()
-		var code = 0
-		
-		if tests.fail_count != 0:
-			code = 1
-		
-		get_tree().quit(code)
 
 
 func _exit_tree() -> void:

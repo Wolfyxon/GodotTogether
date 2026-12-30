@@ -11,10 +11,10 @@ ESSENTIAL_ROOT_PATHS := src plugin.cfg .gitignore install_instructions.txt LICEN
 CMD_HANDLER_SCRIPT := addons/GodotTogether/src/scripts/cmdline.gd
 CMD_FLAGS := --path "$(realpath ../../)" --editor --headless --no-header --script $(CMD_HANDLER_SCRIPT)
 
-.PHONY: release build test clean
+.PHONY: release release-check build-dir pack test clean
 
-release: build
-	cd $(BUILD_ROOT_DIR) && zip -r ../$(ZIP_PATH) $(BUILD_DIR_STRUCTURE)
+release: release-check pack
+	#cd $(BUILD_ROOT_DIR) && zip -r ../$(ZIP_PATH) $(BUILD_DIR_STRUCTURE)
 	
 	@echo ""
 	@echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
@@ -25,11 +25,17 @@ release: build
 	@echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 	@echo ""
 
-build: clean
+release-check:
+	godot $(CMD_FLAGS) --gdt-run-tests --gdt-test-env --gdt-no-update-check --gdt-release-check
+
+build-dir: clean
 	mkdir -p $(BUILD_FILES_DIR)
 	touch $(BUILD_ROOT_DIR)/.gdignore
 	
 	cp -r $(ESSENTIAL_ROOT_PATHS) $(BUILD_FILES_DIR)
+
+pack: build-dir
+	cd $(BUILD_ROOT_DIR) && zip -r ../$(ZIP_PATH) $(BUILD_DIR_STRUCTURE)
 
 test:
 	godot $(CMD_FLAGS) --gdt-run-tests --gdt-test-env --gdt-no-update-check
