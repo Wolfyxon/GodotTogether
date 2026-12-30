@@ -106,7 +106,7 @@ func _query_update() -> void:
 		gui.alert(res.error, "Failed to check for updates")
 		return
 	
-	if await gui.confirm("Download and install the latest update?"):
+	if await gui.confirm("Download and install version %s?" % res.version):
 		main.updater.begin_update()
 
 func _host() -> void:
