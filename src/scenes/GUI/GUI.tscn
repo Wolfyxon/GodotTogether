@@ -91,7 +91,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 26.0
 offset_top = 26.0
-offset_right = 50.0
+offset_right = -26.0
 offset_bottom = -26.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -123,7 +123,7 @@ flat = true
 
 [node name="update" type="Button" parent="mainMenu/main/topBar" unique_id=852543716]
 layout_mode = 2
-text = "Update to v.0.0.0 error"
+text = "Update!"
 
 [node name="versionWarning" type="Label" parent="mainMenu/main/topBar" unique_id=1312654565]
 layout_mode = 2

@@ -87,13 +87,12 @@ func _process(_delta: float) -> void:
 func _settings_changed() -> void:
 	$topBar/devMenu.visible = main.get_settings().get_setting("dev/menu_button")
 
-func _update_available(update: GDTUpdateCheckResult) -> void:
-	update_btn.text = "Update to v.%s" % update.version
+func _update_available(_update: GDTUpdateCheckResult) -> void:
 	update_btn.visible = true
 	update_btn.pressed.connect(_query_update)
 	
 func _query_update() -> void:
-	var alert = gui.alert("Ensuring this is the latest update...")
+	var alert = gui.alert("Ensuring the latest update...")
 	var res = await main.updater.check()
 	
 	if alert and not alert.is_queued_for_deletion():
