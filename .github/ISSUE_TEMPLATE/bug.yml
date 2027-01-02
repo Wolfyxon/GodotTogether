@@ -29,6 +29,18 @@ body:
     validations:
       required: true
 
+	- type: dropdown
+	 id: connection-methods
+	 attributes:
+		label: How are you connecting?
+		description: The methods of connections that you observed are affected by this issue, if related.
+		multiple: true
+		options:
+		  - N/A
+		  - Local network or port forwarding
+		  - Steam
+		  - VPN tunnelling (like Tailscale or Zerotier)
+
   - type: textarea
     id: other-plugins
     attributes:
@@ -45,7 +57,7 @@ body:
     attributes:
       label: Godot version
       description: The version of Godot you're running
-      placeholder: ex. v4.4.1.stable.arch_linux
+      placeholder: ex. v4.4.1-stable
     validations:
       required: true
 
