@@ -29,17 +29,17 @@ body:
     validations:
       required: true
 
-	- type: dropdown
-	 id: connection-methods
-	 attributes:
-		label: How are you connecting?
-		description: The methods of connections that you observed are affected by this issue, if related.
-		multiple: true
-		options:
-		  - "N/A"
-		  - Local network or port forwarding
-		  - Steam
-		  - VPN tunnelling (like Tailscale or Zerotier)
+  - type: dropdown
+    id: connection-methods
+    attributes:
+      label: How are you connecting?
+      description: The methods of connections that you observed are affected by this issue, if related.
+      multiple: true
+      options:
+        - "N/A"
+        - Local network or port forwarding
+        - Steam
+        - VPN tunnelling (like Tailscale or Zerotier)
 
   - type: textarea
     id: other-plugins
