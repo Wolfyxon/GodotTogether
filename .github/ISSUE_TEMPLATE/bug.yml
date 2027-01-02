@@ -36,7 +36,7 @@ body:
 		description: The methods of connections that you observed are affected by this issue, if related.
 		multiple: true
 		options:
-		  - N/A
+		  - "N/A"
 		  - Local network or port forwarding
 		  - Steam
 		  - VPN tunnelling (like Tailscale or Zerotier)
