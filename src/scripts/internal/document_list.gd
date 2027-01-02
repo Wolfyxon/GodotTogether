@@ -62,6 +62,7 @@ func tooltip_is_script(tooltip: String) -> bool:
 func sanitize_tooltip(tooltip: String) -> String:
 	return tooltip.replace("(*)", "")
 
+
 func get_item_index_of_path(path: String) -> int:
 	var list = get_list()
 	

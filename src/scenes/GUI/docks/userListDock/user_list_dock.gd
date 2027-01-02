@@ -169,11 +169,13 @@ func update_status() -> void:
 	pending_list.visible = not gui.main.server.get_pending_users().is_empty()
 	user_count_label.text = str(gui.main.dual.users.size())
 
+
 func load_users(users: Array) -> void:
 	clear()
 	
 	for i in users:
 		add_user(i)
+
 
 func add_user(user: GDTUser) -> void:
 	var node = user_template.duplicate()
@@ -198,6 +200,7 @@ func add_user(user: GDTUser) -> void:
 	
 	update_status()
 
+
 func remove_user(user: GDTUser) -> void:
 	var node = get_control_of_user(user)
 
@@ -207,6 +210,7 @@ func remove_user(user: GDTUser) -> void:
 	remove_pending(user)
 	update_status()
 
+
 func remove_pending(user: GDTUser) -> void:
 	var node = get_control_of_pending(user)
 	
@@ -215,11 +219,13 @@ func remove_pending(user: GDTUser) -> void:
 		
 	update_status()
 
+
 func setup_menu(menu: MenuButton, user: GDTUser) -> void:
 	menu.get_popup().id_pressed.connect(_user_action.bind(user))
 	
 	if not gui.main.server.is_active() or user.type == GDTUser.Type.HOST:
 		menu.get_popup().set_item_disabled(UserAction.KICK, true)
+
 
 func update_user_control(node: Control, user: GDTUser) -> void:
 	var color_rect: ColorRect = node.get_node("vbox/hbox/color")
@@ -267,12 +273,14 @@ func update_user_control(node: Control, user: GDTUser) -> void:
 		status_btn.disabled = true
 		status_btn.icon = IMG_IDLE
 
+
 func get_control_of_user(user: GDTUser) -> Control:
 	for i in user_list.get_children():
 		if i.has_meta("user_id") and i.get_meta("user_id") == user.id:
 			return i
 	
 	return
+
 
 func add_pending(user: GDTUser) -> void:
 	var node = pending_template.duplicate()
@@ -289,12 +297,14 @@ func add_pending(user: GDTUser) -> void:
 	pending_list.add_child(node)
 	update_status()
 
+
 func get_control_of_pending(user: GDTUser) -> Control:
 	for i in pending_list.get_children():
 		if i.has_meta("user_id") and i.get_meta("user_id") == user.id:
 			return i
 	
 	return
+
 
 func clear() -> void:
 	user_count_label.text = "0"

@@ -6,12 +6,15 @@ const TOOL_ANNOTATION = "@tool"
 
 var already_warned = []
 
+
 func _ready() -> void:
 	main.session_started.connect(reset)
 	report_ready()
 
+
 func reset() -> void:
 	already_warned.clear()
+
 
 func check_for_tool_script(path: String, buffer: PackedByteArray) -> void:
 	if path in already_warned:
@@ -35,6 +38,7 @@ func check_for_tool_script(path: String, buffer: PackedByteArray) -> void:
 		
 	already_warned.append(path)
 
+
 func sanitize_buffer(buf: PackedByteArray) -> PackedByteArray:
 	var text = buf.get_string_from_utf8()
 	
@@ -42,11 +46,13 @@ func sanitize_buffer(buf: PackedByteArray) -> PackedByteArray:
 	
 	return text.to_utf8_buffer()
 
+
 func sanitize_gdscript(code: String) -> String:
 	if main.get_settings().get_setting("security/sanitize_tool_scripts"):
 		code = detool_code(code)
 	
 	return code
+
 
 static func is_script_line_ignored(line: String) -> bool:
 	var trimmed = line.strip_edges(true, false)
@@ -58,6 +64,7 @@ static func is_script_line_ignored(line: String) -> bool:
 		return true
 		
 	return false
+
 
 static func get_tool_annotation_indexes(lines: Array) -> Array:
 	var res = []
@@ -72,6 +79,7 @@ static func get_tool_annotation_indexes(lines: Array) -> Array:
 			res.append(line_i)
 	
 	return res
+
 
 static func detool_code(source: String) -> String:
 	# TODO: Replace this with something more efficient. 

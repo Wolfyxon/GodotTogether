@@ -146,6 +146,7 @@ func _logger_error(err: GDTLogger.KnownError) -> void:
 	
 	EditorInterface.restart_editor()
 
+
 func _steam_shutting_down() -> void:
 	# This signal fires twice for some reason
 	var now = Time.get_unix_time_from_system()
@@ -387,17 +388,21 @@ func join_lobby_async(lobby_id: int) -> JoinResult:
 	
 	return JoinResult.OK
 
+
 func addon_exists() -> bool:
 	return GDTSteamInstaller.addon_exists()
 
+
 func is_installed_enabled() -> bool:
 	return Engine.has_singleton("Steam")
+
 
 func get_addon_version() -> String:
 	var steam = get_singleton()
 	if not steam: return ""
 	
 	return steam.get_godotsteam_version()
+
 
 func get_app_id() -> int:
 	var steam = get_singleton()
@@ -406,6 +411,7 @@ func get_app_id() -> int:
 	if not steam.has_meta(INIT_META): return 0
 	
 	return steam.getAppID()
+
 
 func get_local_username() -> String:
 	var steam = get_singleton()
@@ -416,6 +422,7 @@ func get_local_username() -> String:
 	
 	return steam.getFriendPersonaName(steam.current_steam_id)
 
+
 func get_username(steam_id: int) -> String:
 	var steam = get_singleton()
 	
@@ -425,8 +432,10 @@ func get_username(steam_id: int) -> String:
 	
 	return steam.getFriendPersonaName(steam_id)
 
+
 func is_ready() -> bool:
 	return last_status == SetupStatus.OK
+
 
 func get_singleton() -> Object:
 	if not is_installed_enabled(): 
@@ -434,11 +443,13 @@ func get_singleton() -> Object:
 	
 	return Engine.get_singleton("Steam")
 
+
 func get_settings_singletonn() -> Object:
 	if not is_installed_enabled(): 
 		return
 		
 	return Engine.get_singleton("SteamProjectSettings")
+
 
 func get_friend_lobbies() -> Array:
 	var res = []
@@ -470,6 +481,7 @@ func get_friend_lobbies() -> Array:
 		})
 	
 	return res
+
 
 func is_friend(steam_id: int) -> bool:
 	var steam = get_singleton()

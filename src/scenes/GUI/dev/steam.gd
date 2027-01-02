@@ -47,12 +47,14 @@ func _on_btn_start_pressed() -> void:
 		_on_visibility_changed()
 	
 	main.get_gui().alert(status_str)
-	
+
+
 func _on_btn_download_install_pressed() -> void:
 	if not await main.get_gui().confirm("Download and install GodotSteam?"):
 		return
 	
 	main.steam.installer.install()
+
 
 func _on_btn_install_existing_pressed() -> void:
 	main.steam.installer.install_existing()

@@ -8,6 +8,7 @@ signal lobby_join_request
 
 var main: GodotTogether = null
 
+
 func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -15,6 +16,7 @@ func _ready() -> void:
 	if not main: return
 	
 	templ.visible = false
+
 
 func load_lobbies() -> void:
 	if not main: return
@@ -34,12 +36,14 @@ func load_lobbies() -> void:
 		
 		no_lobbies.hide()
 
+
 func clear() -> void:
 	for i in get_children():
 		if i != templ and i != no_lobbies and i is Control:
 			i.queue_free()
 			
 	no_lobbies.show()
+
 
 func _on_refresh_timer_timeout() -> void:
 	if not is_visible_in_tree(): return

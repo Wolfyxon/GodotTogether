@@ -3,6 +3,7 @@ extends VBoxContainer
 
 var main: GodotTogether = null
 
+
 func _process(_delta: float) -> void:
 	if not main: return
 	if not visible: return
@@ -49,7 +50,7 @@ func _process(_delta: float) -> void:
 		main.mp_override.debug_packet_loss_max = $packetLossCountRange/max.value
 		
 		main.mp_override.debug_block_poll = $disablePoll.button_pressed
-		
+
 
 func _on_visibility_changed() -> void:
 	if not main: return
@@ -63,10 +64,12 @@ func _on_visibility_changed() -> void:
 	
 	$rpcChecksum.text = text
 
+
 func _on_ignore_alive_ping_pressed() -> void:
 	if not main: return
 	
 	main.client.ignore_alive_ping = $ignoreAlivePing.button_pressed
+
 
 func _on_btn_rpc_config_pressed() -> void:
 	if not main: return
@@ -94,11 +97,14 @@ func _on_btn_rpc_config_pressed() -> void:
 		
 		print("")
 
+
 func _on_btn_copy_rpc_global_pressed() -> void:
 	DisplayServer.clipboard_set(str(main.get_global_rpc_checksum()))
 
+
 func _on_btn_copy_rpc_all_pressed() -> void:
 	DisplayServer.clipboard_set($rpcChecksum.text)
+
 
 func _on_btn_ping_pressed() -> void:
 	main.server._c2s_connection_alive.rpc_id(1)

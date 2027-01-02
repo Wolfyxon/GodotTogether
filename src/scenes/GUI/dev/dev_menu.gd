@@ -48,12 +48,14 @@ func _get(prop: StringName) -> Variant:
 	
 	return
 
+
 func register_settings(nodes: Array) -> void:
 	for i in nodes:
 		if not i.has_meta("setting"):
 			continue
 		
 		main.get_settings().make_setting_control(i, i.get_meta("setting"))
+
 
 func fill_main() -> void:
 	var list = $main/scroll/vbox
@@ -66,6 +68,7 @@ func fill_main() -> void:
 			if first and "main" in first:
 				first.main = main
 
+
 # For use in the code executor
 func inspect_tree(node: Node = GDTUtils.get_root()) -> void:
 	if not node:
@@ -74,11 +77,13 @@ func inspect_tree(node: Node = GDTUtils.get_root()) -> void:
 		
 	main.get_gui().scene_tree_editor.load_tree(node)
 
+
 func _on_btn_file_tree_pressed() -> void:
 	var paths = GDTFiles.get_file_tree()
 	
 	for i in paths:
 		print(i)
+
 
 func _on_btn_unsafe_file_tree_pressed() -> void:
 	var paths = GDTFiles.get_file_tree("res://", true)
@@ -86,11 +91,13 @@ func _on_btn_unsafe_file_tree_pressed() -> void:
 	for i in paths:
 		print(i)
 
+
 func _on_btn_scanned_files_pressed() -> void:
 	var paths = main.file_sync.file_mod_times
 	
 	for i in paths:
 		print(i)
+
 
 func _on_btn_node_data_pressed() -> void:
 	for node in main.node_sync.node_data_dict:
@@ -98,12 +105,14 @@ func _on_btn_node_data_pressed() -> void:
 		print(main.node_sync.node_data_dict[node])
 		print("")
 
+
 func _on_btn_userdata_pressed() -> void:
 	for i: GDTUser in main.dual.users:
 		print("-- %s: %s --" % [i.id, i.name])
 		print(JSON.stringify(i.to_dict(), "  "))
 	
 	print("Total: %s" % main.dual.users.size())
+
 
 func _on_btn_execute_pressed() -> void:
 	var expr = Expression.new()
@@ -123,9 +132,11 @@ func _on_btn_execute_pressed() -> void:
 	
 	print("Took: %s s" % str(end - start)) # why doesn't it automatically convert  to string here?
 
+
 func _on_btn_alert_spam_pressed() -> void:
 	for i in 1000:
 		main.get_gui().alert(str(i))
+
 
 func _on_btn_progress_pressed() -> void:
 	var prog = main.get_gui().progress()
@@ -143,6 +154,7 @@ func _on_btn_progress_pressed() -> void:
 	if prog and not prog.is_queued_for_deletion() and prog.is_inside_tree():
 		printerr("Progress window still active. Deleting.")
 		prog.queue_free()
+
 
 func _on_btn_test_chunk_tool_script_pressed() -> void:
 	# Decrease CHUNK_SIZE before using!
@@ -243,6 +255,7 @@ func _on_btn_disclaimer_pressed() -> void:
 	main.get_settings().set_setting("seen/disclaimer", false)
 	main.restart()
 
+
 func _on_btn_caret_pressed() -> void:
 	if not test_user:
 		printerr("test user is null")
@@ -252,6 +265,7 @@ func _on_btn_caret_pressed() -> void:
 	
 	if not main.script_sync.get_user_caret(test_user.id):
 		main.script_sync.create_user_caret(test_user)
+
 
 func _on_btn_scene_tree_pressed() -> void:
 	var scene = EditorInterface.get_edited_scene_root()

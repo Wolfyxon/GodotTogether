@@ -14,6 +14,7 @@ func _process(_delta: float) -> void:
 	_process_mouse()
 	_process_scale()
 
+
 func _process_script() -> void:
 	var user = get_user()
 	if not user: return
@@ -48,14 +49,17 @@ func _process_script() -> void:
 	global_position = edit.global_position + Vector2(local_pos)
 	visible = true
 
+
 func _process_mouse() -> void:
 	var mouse = get_global_mouse_position()
 	$usernameContainer.visible = global_position.distance_to(mouse) < 75
+
 
 func _process_scale() -> void:
 	var font_scale = main.get_gui().script_editor_mgr.get_font_scale()
 	
 	scale = Vector2(font_scale, font_scale)
+
 
 func set_user(user: GDTUser) -> void:
 	$color.color = user.color
@@ -63,6 +67,7 @@ func set_user(user: GDTUser) -> void:
 	$usernameContainer/label.text = user.name
 	
 	user_ref = weakref(user)
+
 
 func get_user() -> GDTUser:
 	if not user_ref:

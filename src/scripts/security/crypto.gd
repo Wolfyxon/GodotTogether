@@ -16,8 +16,10 @@ func _ready() -> void:
 	rotate_global_seed()
 	report_ready()
 
+
 func reset() -> void:
 	own_key = null
+
 
 func generate_rsa_async(size: int) -> CryptoKey:
 	var data = {
@@ -39,17 +41,20 @@ func generate_rsa_async(size: int) -> CryptoKey:
 	
 	return data.key
 
+
 func generate_key() -> void:
 	own_key = await generate_rsa_async(KEY_SIZE)
 
 	if not own_key:
 		GDTUtils.printerr_stack("Failed to geneate RSA%s key" % KEY_SIZE)
 
+
 func get_public_key_string() -> String:
 	if not own_key:
 		return ""
 	
 	return own_key.save_to_string(true)
+
 
 func get_server_key() -> CryptoKey:
 	if not main:
@@ -66,11 +71,13 @@ func get_server_key() -> CryptoKey:
 	
 	return
 
+
 func constant_time_compare_str(trusted_str: String, received_str: String) -> bool:
 	var trusted_buf = trusted_str.to_utf8_buffer()
 	var received_buf = received_str.to_utf8_buffer()
 	
 	return Crypto.new().constant_time_compare(trusted_buf, received_buf)
+
 
 func rotate_global_seed() -> void:
 	var arr = Crypto.new().generate_random_bytes(int(32.0 / 8.0)).to_int32_array()
@@ -80,6 +87,7 @@ func rotate_global_seed() -> void:
 		return
 	
 	seed(arr[0])
+
 
 func encrypt_dict(key: CryptoKey, dict: Dictionary) -> Array:
 	if not dict:
@@ -109,6 +117,7 @@ func encrypt_dict(key: CryptoKey, dict: Dictionary) -> Array:
 		chunks.append(chunk)
 	
 	return chunks
+
 
 func decrypt_dict(key: CryptoKey, chunks: Array) -> Dictionary:
 	if key.is_public_only():

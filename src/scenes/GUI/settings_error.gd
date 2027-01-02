@@ -8,6 +8,7 @@ class_name GDTSettingsErrorGUI
 
 var gui: GodotTogetherGUI
 
+
 func update() -> void:
 	var settings = gui.main.get_settings()
 	
@@ -15,8 +16,10 @@ func update() -> void:
 	error_label.text = "Error: %s" % settings.error_message
 	line_label.text = "Line: %s" % settings.error_line
 
+
 func _on_show_file_pressed() -> void:
 	OS.shell_show_in_file_manager(GDTSettings.get_absolute_path())
+
 
 func _on_reset_pressed() -> void:
 	if not gui: return
@@ -27,6 +30,7 @@ func _on_reset_pressed() -> void:
 	],"\n")):
 		gui.main.get_settings().reset_settings()
 		gui.main.restart()
+
 
 func _on_restart_pressed() -> void:
 	if not gui: return

@@ -11,6 +11,7 @@ func _on_visibility_changed() -> void:
 	
 	load_check_data()
 
+
 func load_check_data() -> void:
 	var res = main.updater.latest_result
 	if not res: return
@@ -29,6 +30,7 @@ func load_check_data() -> void:
 	$latestVersion.text = "Latest version: %s" % res.version
 	$url/value.text = res.download_url
 
+
 func _on_btn_source_pressed() -> void:
 	if not main: return
 	
@@ -46,6 +48,7 @@ func _on_btn_source_pressed() -> void:
 	
 	main.updater.begin_source_code_update()
 
+
 func _on_btn_sign_pressed() -> void:
 	var private_key = $keyInput.text
 	
@@ -56,6 +59,7 @@ func _on_btn_sign_pressed() -> void:
 		main.get_gui().alert("Signature created and verified twice at \n%s" % main.updater.BUILD_SIG_PATH)
 	else:
 		main.get_gui().alert("Failed to sign build. Check console")
+
 
 func _on_btn_verify_pressed() -> void:
 	if not FileAccess.file_exists(main.updater.BUILD_PATH):
@@ -70,6 +74,7 @@ func _on_btn_verify_pressed() -> void:
 		main.get_gui().alert("Signature OK")
 	else:
 		main.get_gui().alert("Verification failed")
+
 
 func _on_btn_clear_update_data_pressed() -> void:
 	main.get_settings().clear_update_cache()

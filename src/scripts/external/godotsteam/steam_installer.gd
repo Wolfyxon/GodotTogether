@@ -92,6 +92,7 @@ func fix_sdk() -> void:
 	await get_tree().create_timer(10).timeout
 	main.steam.pause_dll_fix = false
 
+
 func download() -> String:
 	var dir_err = GDTUpdater.prepare_dir()
 	

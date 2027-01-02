@@ -22,6 +22,7 @@ var external_script_change_dialog = GDTExternalScriptChangeDialog.new()
 
 @onready var dev_menu: GDTDevMenu = $DevMenu
 
+
 func _ready() -> void:
 	var menu_window = get_menu_window()
 	var menu = get_menu()
@@ -57,14 +58,17 @@ func _ready() -> void:
 	setup_docks()
 	report_ready()
 
+
 func _process(_delta: float) -> void:
 	scene_editor_tabs.update()
 	
 	if not Engine.is_editor_hint():
 		get_menu_window().visible = true
 
+
 func force_open_file(path: String) -> void:
 	fs_dock_ext.open_file(path)
+
 
 func open_dev_menu() -> void:
 	# It doesn't wanna open sometimes
@@ -72,6 +76,7 @@ func open_dev_menu() -> void:
 	dev_menu.popup_centered()
 	await get_tree().process_frame
 	dev_menu.popup_centered()
+
 
 func cleanup() -> void:
 	scene_editor_tabs.clear_colors()
@@ -83,6 +88,7 @@ func cleanup() -> void:
 		
 	if scene_tree_editor.tree_was_loaded:
 		scene_tree_editor.reload_tree()
+
 
 func setup_docks() -> void:
 	var scene = load(USER_LIST_DOCK_PATH)
@@ -96,11 +102,14 @@ func setup_docks() -> void:
 	
 	main.add_dock(user_list_dock)
 
+
 func get_menu() -> GDTMenu:
 	return get_menu_window().get_menu()
 
+
 func get_menu_window() -> GDTMenuWindow:
 	return $mainMenu
+
 
 func add_window(window: Window) -> void:
 	var menu_w = get_menu_window()
@@ -114,10 +123,12 @@ func add_window(window: Window) -> void:
 	else:
 		add_child(window)
 
+
 func open_menu() -> void:
 	var window = get_menu_window()
 	window.popup()
 	window.checked_reflow()
+
 
 func progress(description := "Please wait...") -> GDTProgressPopup:
 	var progress_window_scene = load("res://addons/GodotTogether/src/scenes/GUI/ProgressPopup.tscn")
@@ -133,6 +144,7 @@ func progress(description := "Please wait...") -> GDTProgressPopup:
 	popup.popup_centered()
 	
 	return popup
+
 
 func alert(text: String, title := "GodotTogether") -> AcceptDialog:
 	if alert_heat > 5:
@@ -159,6 +171,7 @@ func alert(text: String, title := "GodotTogether") -> AcceptDialog:
 	
 	return popup
 
+
 func confirm(text: String) -> bool:
 	var p := ConfirmationDialog.new()
 	p.dialog_text = text
@@ -178,8 +191,10 @@ func confirm(text: String) -> bool:
 	
 	return p.get_meta("status")
 
+
 func visuals_available() -> bool:
 	return main or not Engine.is_editor_hint() 
+
 
 func is_2d_scene_editor_open() -> bool:
 	var vp = EditorInterface.get_editor_viewport_2d()
@@ -194,15 +209,18 @@ func is_2d_scene_editor_open() -> bool:
 		
 	return parent.is_visible_in_tree()
 
+
 func _alert_closed(window: Window) -> void:
 	alert_heat = max(alert_heat - 5, 0)
 	
 	if window and not window.is_queued_for_deletion():
 		window.queue_free()
 
+
 func _on_alert_cooldown_timeout() -> void:
 	if alert_heat > 0:
 		alert_heat -= 1
+
 
 func _on_dev_menu_popup_hide() -> void:
 	var menu_window = get_menu_window()
